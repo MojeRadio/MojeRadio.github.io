@@ -976,7 +976,6 @@ html.ios #modalBg .modal { height: 100%; max-height: 100%; }
   .stationRow.drop-before { box-shadow: inset 0 2px 0 var(--accent); }
   .stationRow.drop-after { box-shadow: inset 0 -2px 0 var(--accent); }
   #stationList.filtering .folderBody { display: block !important; }
-  #stationList.dragActive #stationListMore > summary { visibility: hidden; }
   #folderNewRow { display: none; gap: 6px; margin: 0 0 6px; }
   #folderNewRow.open { display: flex; }
   .stationRow { display: flex; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid rgba(128,128,128,0.2); }
@@ -1027,7 +1026,6 @@ html.ios #modalBg .modal { height: 100%; max-height: 100%; }
   .stationRow .dragHandle { flex-shrink: 0; display: flex; align-items: center; justify-content: center; cursor: grab; color: var(--fg); padding: 2px; }
   .stationRow .dragHandle:active { cursor: grabbing; }
   #stationList.filtering .dragHandle { visibility: hidden; pointer-events: none; }
-  #stationList.filtering #stationListMore > summary { display: none; }
   .stationRow.dragging { opacity: 0.45; }
   .stationRow.drag-over { box-shadow: inset 0 2px 0 var(--accent), inset 0 -2px 0 var(--accent); }
   .stationRow .iconBtn { background: none; border: none; cursor: pointer; padding: 5px; display: flex; align-items: center; justify-content: center; border-radius: 8px; }
@@ -1117,20 +1115,35 @@ html.ios #modalBg .modal { height: 100%; max-height: 100%; }
   #searchBtn { height: auto; }
   #searchClearBtn { height: auto; align-self: stretch; }
   .devLogDetails { margin: 8px 0; }
-  #app #manualAddToggleBtn { width: auto; margin: 0; padding: 6px 0; border: none !important; background: none !important; box-shadow: none !important; border-radius: 0; text-align: left; font-size: 15px; opacity: 0.85; color: inherit; cursor: pointer; }
   .manualChev { display: inline-block; vertical-align: middle; margin: 0 0 1px 7px; opacity: 0.7; transition: transform 0.2s ease; }
-  #manualAddToggleBtn.open .manualChev { transform: rotate(180deg); opacity: 1; }
-  #app #manualAddToggleBtn.open { opacity: 1; }
   #langToggleBtn .langIcon { display: inline-block; vertical-align: middle; margin: 0 8px 1px 0; opacity: 0.8; }
   /* Експорт/Імпорт: стрілочка справа (як біля ручного пошуку) і виділений фон, коли спойлер відкритий. */
-  #exportDetails[open] > summary { opacity: 1 !important; }
-  #exportDetails[open] .exportChev { transform: rotate(180deg); opacity: 1; }
+  #exportDetails[open] > summary, #savedStationsDetails[open] > summary, #manualAddDetails[open] > summary { opacity: 1 !important; }
+  #exportDetails[open] .exportChev, #savedStationsDetails[open] > summary .exportChev, #manualAddDetails[open] > summary .exportChev { transform: rotate(180deg); opacity: 1; }
   .exportBody { padding: 2px 0 0; }
-  #exportDetails > summary { padding-left: 2px; }
-  #exportDetails[open] { background: rgba(128,128,128,0.14); border-radius: 10px; padding: 4px 10px 10px; }
+  #exportDetails > summary, #savedStationsDetails > summary, #manualAddDetails > summary { padding-left: 2px; }
+  #exportDetails[open], #savedStationsDetails[open], #manualAddDetails[open] { background: rgba(128,128,128,0.14); border-radius: 10px; padding: 4px 10px 10px; }
+  /* Анімація стрілочки при закритті спойлера + підсвітка кружечка сторінки під час перетягування станції. */
+  #exportDetails .exportChev, #savedStationsDetails > summary .exportChev, #manualAddDetails > summary .exportChev { transition: transform 0.22s ease, opacity 0.22s ease; }
+  #exportDetails.closing .exportChev, #savedStationsDetails.closing > summary .exportChev, #manualAddDetails.closing > summary .exportChev { transform: none !important; }
+  /* Спойлери «Експорт/Імпорт» і «Резервний пошук»: поля вводу — прозоре затемнення без власного кольору, кнопки — у кольорі фону спойлера. */
+  #app #manualAddDetails input:not([type="file"]), #app #manualAddDetails select { background: var(--modalbg); border: 1px solid rgba(128,128,128,0.35); }
+  /* Пошук нових станцій: те саме поле (рядок пошуку й фільтри жанру/країни). */
+  #app #addForm .searchFiltersRow select { background: var(--modalbg) !important; border: 1px solid rgba(128,128,128,0.35); }
+  /* Рядок «Пошук нових станцій» — трохи темніший за решту полів; кнопка пошуку — акцентного кольору, виділяється серед полів. */
+  #app #addForm #searchQuery { background: linear-gradient(rgba(0,0,0,0.12), rgba(0,0,0,0.12)), var(--modalbg) !important; border: 1px solid rgba(128,128,128,0.35); }
+  #app #addForm #searchBtn { background: var(--modalbtn, var(--accent)) !important; color: #fff; border: none; }
+  #app #addForm #searchBtn:active { filter: brightness(0.9); }
+  /* Збережені станції: кнопки сортування та «Нова папка» — у кольорі фону спойлера, як інші кнопки. */
+  #app #savedStationsDetails #stationSortBtn, #app #savedStationsDetails #folderNewBtn { background: rgba(128,128,128,0.14) !important; }
+  #app #savedStationsDetails #stationSortBtn:active, #app #savedStationsDetails #folderNewBtn:active { background: rgba(128,128,128,0.26) !important; }
+  #app #exportDetails .ghostBtn, #app #manualAddDetails .ghostBtn, #app #manualAddDetails .icon-actions button { background: rgba(128,128,128,0.14); }
+  #app #exportDetails .ghostBtn:active, #app #manualAddDetails .ghostBtn:active, #app #manualAddDetails .icon-actions button:active { background: rgba(128,128,128,0.26); }
+  #stationsDots .dot.dragOver, #app.neumorphic #stationsDots .dot.dragOver { opacity: 1; transform: scale(1.9); }
+  /* Під час перетягування / повзунків вимикаємо «гумовий» ефект країв екрана. */
+  html.noBounce, html.noBounce body, html.noBounce .modalScroll, html.noBounce #stations, html.noBounce #stationsWrap { overscroll-behavior: none !important; }
   #langToggleBtn.open .manualChev { transform: rotate(180deg); opacity: 1; }
   #langFields { background: rgba(128,128,128,0.14); border-radius: 10px; padding: 6px 10px; margin-top: 6px; }
-  #manualAddFields { background: rgba(128,128,128,0.14); border-radius: 10px; padding: 10px; margin-top: 6px; }
   .exportSummary { list-style: none; }
   .exportSummary::-webkit-details-marker { display: none; }
   .devLogDetails summary { cursor: pointer; font-size: 13px; padding: 6px 0; }
@@ -1148,7 +1161,6 @@ html.ios #modalBg .modal { height: 100%; max-height: 100%; }
   #app.panel-side #addForm > * { flex: 0 0 auto; }
   #app.panel-side #addForm > .searchResultsWrap:has(> .searchResults > *) { flex: 1 1 auto; min-height: 260px; }
   #app.panel-side .searchResultsWrap:has(> .searchResults > *) > .searchResults { position: absolute; inset: 0; max-height: none; }
-  #app.panel-side #manualAddToggleBtn { align-self: flex-start; }
   .searchResultsWrap::before, .searchResultsWrap::after {
     content: ""; position: absolute; left: 0; right: 0; height: 16px; pointer-events: none; z-index: 2;
     opacity: 0; transition: opacity 0.25s ease;
@@ -1472,6 +1484,21 @@ html.ios #modalBg .modal { height: 100%; max-height: 100%; }
   #sunCityList .scItem:hover { background: rgba(128,128,128,0.18); }
   #sunCityList .scItem.sel { background: rgba(128,128,128,0.28); font-weight: 600; }
 
+  /* Власні випадні списки (як «Часовий пояс») замість рідних <select> */
+  .csBtn { flex: none; box-sizing: border-box; width: 6.6em; max-width: 100%; display: flex; align-items: center; text-align: left; cursor: pointer; font-family: inherit; white-space: nowrap; overflow: hidden; padding: 6px 24px 6px 8px; border-radius: 8px; border: 1px solid rgba(128,128,128,0.35); background-color: var(--modalbg); color: var(--modaltext); font-size: 14px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23888' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 8px center; background-size: 10px 6px; }
+  .csBtn .scTxt { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  html.lc .csBtn { padding: 4px 22px 4px 6px; font-size: 12px; }
+  .csBtn[data-for="searchGenreFilter"], .csBtn[data-for="searchCountryFilter"] { width: auto; flex: 1 1 0; min-width: 0; max-width: none; padding: 6px 24px 6px 8px; font-size: 12.5px; }
+  .csBtn[data-for="eqPresetSelect"] { width: auto; min-width: 7em; }
+  .csBtn[data-for="editFolder"] { width: 100%; max-width: none; padding: 3px 28px 3px 12px; font-size: 13.5px; background-color: rgba(128,128,128,0.12); border-color: rgba(128,128,128,0.3); }
+  #csList { position: fixed; z-index: 3000; box-sizing: border-box; width: 240px; max-width: calc(100vw - 16px); max-height: 280px; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 4px; border-radius: 10px; border: 1px solid rgba(128,128,128,0.35); background-color: var(--modalbg); color: var(--modaltext); box-shadow: 0 8px 24px rgba(0,0,0,0.35); }
+  #csList[hidden] { display: none; }
+  #csList .scItem { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 7px; cursor: pointer; font-size: 14px; }
+  #csList .scItem:hover { background: rgba(128,128,128,0.18); }
+  #csList .scItem.sel { background: rgba(128,128,128,0.28); font-weight: 600; }
+  #csList .scTxt { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #visitorCountHint { -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; }
+
   #eqControls { display: none; margin-top: 8px; padding: 8px 4px; background: rgba(128,128,128,0.08); border-radius: 10px; }
   #eqControls.visible { display: block; }
   #eqControls .eq-band { display: flex; align-items: center; gap: 6px; margin-bottom: 3px; font-size: 11px; }
@@ -1622,7 +1649,9 @@ html.ios #modalBg .modal { height: 100%; max-height: 100%; }
   #app.list-mode #stationsWrap.shadow-top::before { opacity: 1; }
   #app.list-mode #stationsWrap.shadow-bottom::after { opacity: 1; }
   #app:not(.neumorphic):not(.darkRowTheme) #stations:not(.altStyle):not(.listStyle) .stationsPage { background: rgba(255,255,255,0.10); }
-  #app:not(.neumorphic):has(#stations:not(.altStyle)) #logoWrap { scale: 0.72; }
+  #app:not(.neumorphic) #logoWrap { scale: 0.72; }
+  #app:not(.neumorphic):not(.landscape) #logoWrap.vizLogo { scale: 0.8 !important; }
+  #app:not(.neumorphic):has(#stations:not(.altStyle)) #logoWrap { scale: 0.58; }
   #app.neumorphic { background: var(--g2) !important; }
   /* Коли панель налаштувань відкрита (жестом або кнопкою), головний контент плавно зсувається вправо, щоб панель ніби вилазила з-під нього. */
   #app.drawer-active > #headerBand,
@@ -2036,9 +2065,6 @@ html.lc .tabs button {
   #app #airplayBtn.castOn { color: var(--accent); }
   .switchRow label[for="powerSaveToggle"], .switchRow label[for="eqToggle"], .switchRow label[for="loudnessToggle"], .switchRow label[for="sunCityBtn"] { font-weight: 700; }
   /* Відкритий спойлер виділяється разом із назвою опції: заголовок і вміст — один суцільний блок. */
-  #app #manualAddToggleBtn.open { width: 100%; box-sizing: border-box; padding: 6px 10px; background: rgba(128,128,128,0.14) !important; border-radius: 10px 10px 0 0 !important; }
-  #app.panel-side #manualAddToggleBtn.open { align-self: stretch; }
-  #manualAddFields { margin-top: -8px; border-radius: 0 0 10px 10px; padding-top: 4px; }
   #langToggleBtn.open { background: rgba(128,128,128,0.14) !important; border-color: transparent !important; border-radius: 10px 10px 0 0 !important; box-shadow: none !important; }
   #langFields { margin-top: 0; border-radius: 0 0 10px 10px; }
   /* iOS: коли тягнеш бічну панель, WebKit гасить розмиття шапки і вона ставала занадто прозорою —
@@ -2052,9 +2078,82 @@ html.lc .tabs button {
   #app.theme-switching #headerBand { background: var(--headerbg, var(--g1)) !important; }
   html.ios #app.theme-switching #headerBand { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
 .ffOff { display: none !important; }
+
+  /* ===== Адаптивна тема: фон із лого станції ===== */
+  #adaptiveBg { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 0; overflow: hidden; pointer-events: none; background: #10131f; }
+  html.adaptive-on #adaptiveBg { display: block; }
+  #adaptiveBg .abL { position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.9s ease; will-change: opacity; }
+  #adaptiveBg .abL.on { opacity: 1; }
+  html.ps-anim-off #adaptiveBg .abL { transition: none; }
+  #app.adaptive { background: transparent !important; z-index: 1; }
+  #app.adaptive { --accent: var(--abAccent, #6a7087) !important; --modalbtn: var(--abAccent, #5a6072) !important; }
+  #app.adaptive { --modalbg: var(--abModal, #14161d) !important; }
+  #app.adaptive .modal { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  #app.adaptive.list-mode:not(.neumorphic) #volRow { background: color-mix(in srgb, var(--abVol, #23262f) 55%, transparent); }
+  #app.adaptive .tabs { background: transparent; }
+  #app.adaptive #headerBand { background: rgba(8, 10, 20, 0.30) !important; box-shadow: none; }
+  #app.adaptive.power-save #headerBand, #app.adaptive.ps-noblur #headerBand { background: rgba(8, 10, 20, 0.50) !important; }
+  #app.adaptive #playBtn, #app.adaptive #playBtn.is-showing-pause { background: var(--abPlay, var(--accent)); }
+  #app.adaptive #playBtn.paused-attn, #app.adaptive.power-save #playBtn.paused-attn, #app.adaptive.ps-noanim #playBtn.paused-attn { background: var(--abPlayAttn, var(--attn)); }
+  /* Адаптивна тема + список: нейтральна шапка (без синюватого відтінку кольору звичайної теми) */
+  #app.hdr-glass.adaptive.list-mode:not(.neumorphic) #headerBand { background: rgba(8, 10, 20, 0.30) !important; }
+  #app.adaptive.list-mode.power-save:not(.neumorphic) #headerBand, #app.adaptive.list-mode.ps-noblur:not(.neumorphic) #headerBand { background: rgba(8, 10, 20, 0.50) !important; }
+  /* Список: слайдер гучності зберігає blur під час жесту до бокового меню (решта blur на цей час вимикається заради продуктивності) */
+  #app.drawer-nofx.list-mode:not(.neumorphic) #volRow { backdrop-filter: blur(13px) saturate(1.4) !important; -webkit-backdrop-filter: blur(13px) saturate(1.4) !important; }
+  /* Те саме для шапки: blur не зникає під час жесту (крім режимів економії, де blur вимкнено навмисно). */
+  html:not(.ps-blur-off) #app.drawer-nofx.list-mode:not(.neumorphic):not(.power-save):not(.ps-noblur) #headerBand { backdrop-filter: blur(13px) saturate(2.1) !important; -webkit-backdrop-filter: blur(13px) saturate(2.1) !important; }
+  /* Випадні списки з'являються й зникають плавно */
+  @keyframes csIn { from { opacity: 0; transform: translateY(-6px) scale(0.97); } to { opacity: 1; transform: none; } }
+  @keyframes csOut { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(-4px) scale(0.98); } }
+  #csList:not([hidden]), #sunCityList:not([hidden]) { animation: csIn 0.18s cubic-bezier(0.2, 0.8, 0.2, 1); transform-origin: top center; }
+  #csList.out, #sunCityList.out { animation: csOut 0.14s ease-in forwards; pointer-events: none; }
+  html.ps-anim-off #csList, html.ps-anim-off #sunCityList { animation: none !important; }
+  /* Новорічний настрій (1 грудня – 7 січня): сніг, покров на Play, гірлянда під шапкою */
+  #snowCv { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; z-index: 4; display: none; }
+  #app.snow-on #snowCv { display: block; }
+  #playBtn { position: relative; }
+  #volRow { position: relative; } /* для замету; у list-mode його перекриває position:absolute з вищою специфічністю */
+  #snowDrift { position: absolute; left: 0; bottom: calc(100% - 4px); width: 100%; height: 34px; pointer-events: none; display: none; }
+  #app.snow-on #snowDrift { display: block; }
+  #app.drawer-active > #snowCv { transition: translate 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
+  #app.drawer-active.drawer-dragging > #snowCv { transition: none; }
+  #garland { position: absolute; left: 0; right: 0; top: 100%; height: 18px; pointer-events: auto; cursor: pointer; -webkit-tap-highlight-color: transparent; display: none; }
+  #app.garland-on #garland { display: block; }
+  #garland svg { display: block; overflow: visible; }
+  /* Лампочки одного кольору мигають разом, а кольори перемикаються «бігом», як у справжньої гірлянди. */
+  #garland .gb { animation: gbTw 4.5s ease-in-out infinite; }
+  #garland .gb.c1 { animation-delay: -0.9s; } #garland .gb.c2 { animation-delay: -1.8s; }
+  #garland .gb.c3 { animation-delay: -2.7s; } #garland .gb.c4 { animation-delay: -3.6s; }
+  @keyframes gbTw { 0%, 100% { opacity: 0.3; } 40% { opacity: 1; } }
+  /* Режими гірлянди (перемикаються дотиком): 0 повільна хвиля кольорів, 1 усі разом «дихають», 2 через одну, 3 горить постійно, 4 плавне згасання хвилею, 5 випадкове м'яке мерехтіння. Усе без різких переходів. */
+  #garland[data-mode="3"] .gb { animation: none; opacity: 1; }
+  #garland[data-mode="6"] .gb { animation: none; opacity: 0.14; } /* 6 — зганені: лампочки видно, але не світяться */
+  @media (prefers-reduced-motion: no-preference) {
+    html:not(.ps-anim-off) #garland[data-mode="1"] .gb { animation: gbBreath 4s ease-in-out infinite; animation-delay: 0s; }
+    html:not(.ps-anim-off) #garland[data-mode="2"] .gb { animation: gbBreath 4s ease-in-out infinite; }
+    html:not(.ps-anim-off) #garland[data-mode="2"] .gb.p0 { animation-delay: 0s; }
+    html:not(.ps-anim-off) #garland[data-mode="2"] .gb.p1 { animation-delay: -2s; }
+    html:not(.ps-anim-off) #garland[data-mode="4"] .gb { animation: gbFade 2.8s ease-in-out infinite; }
+    html:not(.ps-anim-off) #garland[data-mode="4"] .gb.c0 { animation-delay: 0s; }
+    html:not(.ps-anim-off) #garland[data-mode="4"] .gb.c1 { animation-delay: -0.56s; }
+    html:not(.ps-anim-off) #garland[data-mode="4"] .gb.c2 { animation-delay: -1.12s; }
+    html:not(.ps-anim-off) #garland[data-mode="4"] .gb.c3 { animation-delay: -1.68s; }
+    html:not(.ps-anim-off) #garland[data-mode="4"] .gb.c4 { animation-delay: -2.24s; }
+    html:not(.ps-anim-off) #garland[data-mode="5"] .gb { animation: gbBreath var(--rt, 3.5s) ease-in-out infinite; animation-delay: var(--rd, 0s); }
+  }
+  @keyframes gbBreath { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+  @keyframes gbFade { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+  html.ps-anim-off #garland .gb { animation: none; }
+  @media (prefers-reduced-motion: reduce) { #garland .gb { animation: none; } }
+  #adaptiveThemeRow > label { flex: 0 1 auto; }
+  #adaptiveThemeRow > .newBadge { margin-left: -4px; }
+  #adaptiveThemeRow > input.switch { margin-left: auto; }
+  .newBadge { display: inline-block; margin-left: 8px; padding: 1px 7px; border-radius: 99px; background: var(--modalbtn, var(--accent)); color: #fff; font-size: 10px; font-weight: 700; letter-spacing: 0.6px; line-height: 1.5; vertical-align: middle; }
+  .adaptiveLock { opacity: 0.38; pointer-events: none; filter: grayscale(0.5); }
 </style>
 </head>
 <body>
+<div id="adaptiveBg" aria-hidden="true"><div class="abL"></div><div class="abL"></div></div>
 <div id="app">
   <div id="statusBarZone"></div>
   <div id="installBanner" style="display:none;">
@@ -2147,7 +2246,8 @@ html.lc .tabs button {
       <div class="modalScroll">
         <div id="tabStations" class="tabPane">
           <div style="margin-bottom:6px;">
-  <div style="font-weight:600; opacity:0.9; padding:4px 0;" data-i18n="addedStationsSummary">Збережені станції</div>
+  <details id="savedStationsDetails" class="animSpoiler" style="margin-top:2px; margin-bottom:6px;">
+    <summary class="exportSummary" style="cursor:pointer; font-size:15px; font-weight:600; opacity:0.85; padding:4px 0;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block; vertical-align:middle; margin:0 6px 2px 2px;" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg><span data-i18n="addedStationsSummary" style="vertical-align:middle;">Збережені станції</span><svg class="manualChev exportChev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
   <div id="stationTopRow" style="display:flex; gap:6px; align-items:center; margin: 2px 0 6px;">
     <div id="stationFilterWrap" style="display:none; flex:1 1 0; min-width:0;">
       <div style="position:relative;">
@@ -2166,7 +2266,8 @@ html.lc .tabs button {
       <button type="button" class="primaryBtn" id="folderNewOk" style="padding:5px 12px;">OK</button>
     </div>
   <div id="stationList"></div>
-  <details id="exportDetails" style="margin-top:6px; margin-bottom:6px;">
+  </details>
+  <details id="exportDetails" class="animSpoiler" style="margin-top:6px; margin-bottom:6px;">
     <summary class="exportSummary" style="cursor:pointer; font-size:15px; font-weight:600; opacity:0.85; padding:4px 0;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block; vertical-align:middle; margin:0 6px 2px 2px;" aria-hidden="true"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/><polyline points="9 14 12 11 15 14"/><line x1="12" y1="11" x2="12" y2="18"/></svg><span data-i18n="stationListExportSummary" style="vertical-align:middle;">Експорт/Імпорт станцій</span><svg class="manualChev exportChev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
     <div class="exportBody">
     <div class="hint" id="syncQrFileHint" style="margin:0 0 10px; line-height:1.5;" data-i18n="syncQrFileHint">QR-код — швидке перенесення станцій та улюблених пісень. Файл — для всіх інших параметрів: налаштувань, статистики, еквалайзера.</div>
@@ -2200,8 +2301,9 @@ html.lc .tabs button {
               </div>
             </div>
             <div class="searchResultsWrap" id="searchResultsWrap"><div class="searchResults" id="searchResults"></div></div>
-            <button class="ghostBtn" id="manualAddToggleBtn"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block; vertical-align:middle; margin:0 6px 2px 2px;" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span data-i18n="manualAddTitle" style="vertical-align:middle;">Резервний пошук / додати вручну</span><svg class="manualChev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
-            <div id="manualAddFields" style="display:none;">
+            <details id="manualAddDetails" class="animSpoiler" style="margin-top:6px; margin-bottom:6px;">
+            <summary class="exportSummary" style="cursor:pointer; font-size:15px; font-weight:600; opacity:0.85; padding:4px 0;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block; vertical-align:middle; margin:0 6px 2px 2px;" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span data-i18n="manualAddTitle" style="vertical-align:middle;">Резервний пошук / додати вручну</span><svg class="manualChev exportChev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
+            <div id="manualAddFields" style="display:flex; flex-direction:column; gap:8px; padding-top:4px;">
               <div class="hint" style="font-size:11px;" id="reserveSearchHintEl">Якщо станцію не вдалось знайти автоматично: перейди на {site}, знайди потрібну хвилю і скопіюй її назву та посилання у поля нижче.</div>
               <div style="display:flex; align-items:center; gap:8px; margin:8px 0;">
                 <span style="opacity:0.6; font-weight:700;">1.</span>
@@ -2228,6 +2330,7 @@ html.lc .tabs button {
                 </div>
               </div>
             </div>
+          </details>
             <div class="hint touch-only" id="longPressHint" data-i18n="longPressHint">Довге натискання на станцію на гол. екрані — редагування.</div>
             <div class="hint desktop-only" id="desktopStationHint" data-i18n="desktopStationHint">Права кнопка миші по станції — редагування; перетягніть станцію, щоб змінити порядок.</div>
           </div>
@@ -2260,7 +2363,7 @@ html.lc .tabs button {
   </div>
 </div>
           <div id="paramList"></div>
-          <details style="margin-top:12px;">
+          <details class="animSpoiler" style="margin-top:12px;">
             <summary style="cursor:pointer; font-size:12.5px; opacity:0.8;" data-i18n="otherParamsSummary">Інші параметри (read only)</summary>
             <div id="otherParamsList" class="hint" style="margin-top:8px;">—</div>
           </details>
@@ -2335,6 +2438,13 @@ html.lc .tabs button {
             <div id="autoThemeOptions" style="display:none;">
               <div class="radioLine"><input type="radio" name="autoThemeMode" id="autoThemeDevice"><label for="autoThemeDevice" data-i18n="autoThemeDevice">За темою пристрою</label></div>
               <div class="radioLine"><input type="radio" name="autoThemeMode" id="autoThemeTime"><label for="autoThemeTime" data-i18n="autoThemeTime">За часом доби (схід/захід сонця, Варшава)</label></div>
+            </div>
+            <div class="switchRow" id="adaptiveThemeRow" style="margin-top:8px;"><svg class="swIcon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r="1"/><circle cx="17.5" cy="10.5" r="1"/><circle cx="8.5" cy="7.5" r="1"/><circle cx="6.5" cy="12.5" r="1"/><path d="M12 2a10 10 0 0 0 0 20c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.3-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.4c3 0 5.4-2.4 5.4-5.4C22.8 5.5 17.9 2 12 2z"/></svg><label for="adaptiveThemeToggle" data-i18n="adaptiveThemeLabel">Адаптивна тема</label><span class="newBadge" id="adaptiveNewBadge" style="display:none;">NEW</span><input type="checkbox" id="adaptiveThemeToggle" class="switch"></div>
+            <div id="adaptiveThemeOptions">
+              <div class="hint" data-i18n="adaptiveThemeHint">Фон підлаштовується під лого поточної станції.</div>
+            </div>
+            <div id="festiveBlock" style="display:none; margin-top:8px;">
+              <div class="checkLine"><input type="checkbox" id="festiveToggle"><label for="festiveToggle" data-i18n="festiveLabel">Святковий настрій</label><span class="newBadge" id="festiveNewBadge" style="display:none; margin-left:0;">NEW</span></div>
             </div>
           </div>
 
@@ -2418,7 +2528,7 @@ html.lc .tabs button {
 
           <a class="ghostBtn" id="contactLink" href="mailto:tsuand@gmail.com" style="display:flex; align-items:center; justify-content:center; gap:8px; margin-top:14px;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg><span data-i18n="contactLabel">Контакт з розробником</span></a>
           <!-- УВАГА: версія вказується у ДВОХ місцях — тут і в const APP_VERSION (JS). Міняти обидва. -->
-          <div class="hint" id="versionLine" style="margin-top:12px;">Версія 3.57</div>
+          <div class="hint" id="versionLine" style="margin-top:12px;">Версія 3.60</div>
           <div class="authorLine">ATsuAnd © 2026</div>
         </div>
 
@@ -2474,9 +2584,9 @@ html.lc .tabs button {
             <span class="title" data-i18n="visualsTitle">Візуалізація та вигляд</span>
             <div class="checkLine" id="forceTouchModeRow" style="display:none;"><input type="checkbox" id="forceTouchModeToggle"><label for="forceTouchModeToggle" data-i18n="forceTouchModeLabel">Мобільний вигляд</label></div>
             <div class="checkLine" id="forceDesktopModeRow" style="display:none;"><input type="checkbox" id="forceDesktopModeToggle"><label for="forceDesktopModeToggle" data-i18n="forceDesktopModeLabel">Десктопний вигляд</label></div>
-            <div class="checkLine" id="hoverPreviewRow"><input type="checkbox" id="hoverPreviewToggle"><label for="hoverPreviewToggle" data-i18n="hoverPreviewLabel">Підказка з назвою пісні при наведенні мишки</label></div>
+            <div class="checkLine" id="hoverPreviewRow"><input type="checkbox" id="hoverPreviewToggle"><label for="hoverPreviewToggle" data-i18n="hoverPreviewLabel">Назва пісні при наведенні мишки на кнопки станцій</label></div>
             <div class="checkLine"><input type="checkbox" id="realVizToggle"><label for="realVizToggle" data-i18n="realVizLabel">Вимкнути псевдо-візуалізатор</label></div>
-            <div class="checkLine" id="showVolIOSRow" style="display:none;"><input type="checkbox" id="showVolIOSToggle"><label for="showVolIOSToggle" data-i18n="showVolIOSLabel">Показувати слайдер гучності на iOS</label></div>
+            <div class="checkLine" id="showVolIOSRow"><input type="checkbox" id="showVolIOSToggle"><label for="showVolIOSToggle" data-i18n="showVolIOSLabel">Показувати слайдер гучності на iOS</label></div>
             <div class="checkLine"><input type="checkbox" id="hideCapsToggle"><label for="hideCapsToggle" data-i18n="hideCapsLabel">Вимкнути додаткові ефекти візуалізатора</label></div>
             <div class="alt-style-container" id="altStyleContainer">
               <div class="checkLine"><input type="checkbox" id="altStationStyleToggle"><label for="altStationStyleToggle" data-i18n="altStationStyleLabel">Заокруглені кнопки станцій</label></div>
@@ -2492,7 +2602,7 @@ html.lc .tabs button {
               <div class="checkLine"><input type="checkbox" id="forceLandscapeToggle"><label for="forceLandscapeToggle" data-i18n="devForceLandscapeLabel">Примусовий горизонтальний вид</label></div>
               <div class="checkLine"><input type="checkbox" id="forcePortraitToggle"><label for="forcePortraitToggle" data-i18n="devForcePortraitLabel">Примусовий вертикальний вид</label></div>
               <div class="checkLine"><input type="checkbox" id="devToastsToggle"><label for="devToastsToggle" data-i18n="devToastsLabel">Показувати спливаючі логи подій</label></div>
-              <details id="devLogDetails" class="devLogDetails">
+              <details id="devLogDetails" class="devLogDetails animSpoiler">
                 <summary><span data-i18n="devLogsTitle">Останні логи</span></summary>
                 <div class="devLogTools">
                   <button class="ghostBtn" id="devLogCopyBtn" data-i18n="devLogsCopy">Копіювати</button>
@@ -2728,14 +2838,14 @@ html.lc .tabs button {
 <script>
 // ===================== i18n =====================
 const I18N = {
-  uk: { shareSyncChunkNote:"QR-коди — по одному на частину списку (скануйте по черзі). Посилання нижче містить усі станції одразу.", shareSyncPart:"Частина {i} з {n}", shareSyncLinkAria:"Посилання для синхронізації", hsTitle:"Статистика користувачів", hsLoading:"Завантаження…", hsLoadFail:"Не вдалось завантажити статистику", hsTotalToday:"Всього сьогодні", hsLast7Card:"Останні 7 днів", hsPeriodNote:"Усі розділи нижче (крім графіка «Останні 7 днів») — за період: {p}", hsPwaApp:"Як додаток (PWA)", hsPwaBrowser:"У браузері (URL)", hsP7:"7 днів", hsP30:"30 днів", hsP90:"90 днів", hsPAll:"Весь час", hsPeriodCard:"За період", hsSince:"з {d}", hsToday:"Сьогодні", hsYesterday:"Вчора", hsSecDays:"Останні 7 днів", hsSecHours:"По годинах", hsSecDow:"Дні тижня", hsSecSession:"Тривалість сесії (скільки слухають за раз)", hsSecDevices:"Пристрої", hsSecPwa:"Як встановлено", hsSecOs:"ОС", hsSecBrowsers:"Браузери", hsSecLangs:"Мови", hsSecCountries:"Країни", hsSecCities:"Міста", hsSecAsn:"Провайдери (ASN)", hsSecNet:"Мережа", hsSecErrs:"Обриви потоку за сесію", hsSecStations:"Станції", hsSecNs:"Кількість станцій у користувача", hsSecTheme:"Тема оформлення", hsOtherBrowser:"Інший", hsOtherOs:"Інша", hsDevMobile:"Телефон", hsDevTablet:"Планшет", hsDevDesktop:"Комп'ютер", hsNetEth:"Дротова (Ethernet)", hsNetMobile:"Мобільна", hsYandex:"Яндекс Браузер", hsDow:"Пн,Вт,Ср,Чт,Пт,Сб,Нд", hsSess0:"менше 1 год", hsSess1:"1–2 год", hsSess2:"2–3 год", hsSess3:"3–4 год", hsSess4:"4–8 год", hsSess5:"8+ год", moreWord:"Ще", appName:"моє радіо", installBanner:"Встановити застосунок", installIosTitle:"Встановлення на iPhone / iPad", installIosText:"1. Натисніть кнопку «Поділитися» (квадрат зі стрілкою вгору) у браузері.\n2. Оберіть «Додати на головний екран».\n3. Натисніть «Додати».", installOk:"Зрозуміло", stationFilterPh:"Пошук серед моїх станцій", stationFilterEmpty:"Нічого не знайдено", versionChecking:"Перевіряю оновлення…", versionLatest:"У вас остання актуальна версія", versionCheckFail:"Не вдалося перевірити оновлення", versionNewBtn:"Доступна нова версія {v} — натисни, щоб оновити", pipWord:"Міні-плеєр поверх вікон",copyTip:"Копіювати",colorAutoBtn:"Авто з іконки", colorAutoFailToast:"Не вдалось визначити колір з іконки", chooseStation:"Оберіть станцію знизу", buffering:"Буферизація...", playPrompt:"Натисни play, щоб продовжити", noUrl:"Немає посилання — додай його в меню", copied:"Скопійовано", copiedSongName:"Скопійовано назву пісні", linkCopiedToast:"Посилання скопійовано", stopped:"Оберіть станцію знизу", cantPlay:"Не вдалось відтворити потік", streamUrlPlaceholder:"Посилання на потік", stationIconAlt:"іконка станції", resetAllConfirmText:"Точно скинути все?", resetStatsConfirmText:"Точно скинути статистику?", historyExportedToast:"Історію експортовано", resetDoneToast:"Скинуто до заводських налаштувань — перезавантаження...", versionLabel:"Версія", bitrateLabel:"Бітрейт", kbUnit:"КБ", syncStatusOk:"успішно ", syncStatusFail:"помилка ", syncLoadFailToast:"Не вдалось завантажити файл — навіть через резервні проксі. Пробую далі у фоні.", syncNoStationsToast:"Файл завантажено, але станцій не знайдено — перевір формат", syncUpdatedToast:"Список станцій оновлено", syncParseErrorToast:"Помилка обробки файлу", addedStationsSummary:"Збережені станції", otherParamsSummary:"Інші параметри (read only)", cancelWord:"Скасувати", iconChangedToast:"Іконку змінено", clearHistoryConfirm:"Очистити всю історію пісень?", clearFavoritesConfirm:"Очистити всі улюблені пісні?", favoritesCleared:"Улюблені очищено", deleteStationConfirm:"Видалити станцію «{name}»?", messageUnderTitleLabel:"Текст під назвою пісні", manualTrackTitleLabel:"Ручна назва треку", stopWordsLabel:"Стоп-слова в назві пісні", manualWord:"вручну", stopWordsPlaceholder:"реклама, autopromocja, ...", backupSearchLabel:"Резервний пошук", backupSearchPlaceholder:"https://streamurl.link/", chooseIconForStation:"Оберіть іконку для станції:", copyFailedToast:"Не вдалось скопіювати", historyCleared:"Історію очищено", statsResetToast:"Статистику прослуховування скинуто", connOffline:"Немає з'єднання з інтернетом", connRetrying:"Зв'язок зі станцією втрачено · спроба {n}/{max}", connSlow:"Станція не відповідає · спроба {n}/{max}", connFailed:"Не вдалося відновити потік — натисніть ⟳, щоб спробувати знову", streamLostRetrying:"Втрата потоку — спроба відновлення ", offlineToast:"Немає мережі — відновлю потік, щойно зʼявиться звʼязок", onlineToast:"Мережу відновлено — підключаюсь знову", devErrLogTitle:"Збережені помилки", recoverFailedToast:"Не вдалось відновити потік", storageFullToast:"Не вдається зберегти налаштування — сховище браузера переповнене", sleepTimerStoppedToast:"Сон-таймер: зупинено", openSystemSoundSettingsToast:"Відкрийте системні налаштування звуку вручну", deletedToast:"Видалено", enterNameUrlToast:"Введіть назву та посилання", simDropSentToast:"Симуляція обриву відправлена", noStationsInFileToast:"У файлі не знайдено станцій", addedToast:"Додано: ", cantReadFileToast:"Не вдалось прочитати файл — перевір формат", searchingIconToast:"Шукаю іконку...", iconUploadedToast:"Іконку завантажено", iconRemovedToast:"Іконку видалено", noSuccessfulSyncToast:"Ще немає жодної успішної синхронізації для відновлення", stationNotInSyncToast:"Станцію не знайдено в останній синхронізації", restoredFromSyncToast:"Відновлено з останньої успішної синхронізації", noSourceToast:"Немає джерела для визначення", titleNotFoundToast:"Не вдалось знайти назву пісні", savedToast:"Збережено: ", sessionUsageResetToast:"Використання за сесію скинуто", updatingToast:"Оновлення...", updatedWord:"оновлено", stationExistsToast:"Така станція вже є у списку", chooseThemeTitle:"Оберіть тему кольору", confirmWord:"Готово", searchingSongTitleToast:"Шукаю назву пісні...", messagePlaceholder:"текст повідомлення", manualTrackPlaceholder:"назва треку вручну", lastSuccessLabel:"востаннє вдало", iconNotFoundToast:"Не вдалось знайти іконку", iconWord:"Іконка", chooseOptionToast:"Оберіть варіант", iconUrlPromptLabel:"Адреса іконки:", iconFetchShort:"знайти", iconUrlApply:"Вставити адресу іконки", httpsFirstLabel:"Спершу пробувати http → https напряму замість проксі", prevNextLabel:"Показувати кнопки перемикання станції", refreshWord:"оновити", menuWord:"меню", shareWord:"Поділитись", muteWord:"звук", prevStationWord:"попередня станція", playWord:"грати", nextStationWord:"наступна станція", stopWord:"стоп", resetWord:"скинути", prevPageWord:"Попередня сторінка", nextPageWord:"Наступна сторінка", uploadWord:"Завантажити", removeWord:"Видалити", tooltipReload:"Перезапустити потік", tooltipMenu:"Меню: станції та налаштування", tooltipStop:"Зупинити і скинути", tooltipPrevStation:"Попередня станція", tooltipNextStation:"Наступна станція", tooltipShare:"Поділитись станцією", tooltipMute:"Увімкнути / вимкнути звук", iconManualSearchPlaceholder:"або впишіть назву станції вручну",
-    tabOptions:"Опції", sortDefault:"Довільний порядок", sortAsc:"За алфавітом (А-Я)", sortDesc:"За алфавітом (Я-А)", tabStations:"Станції", hoverPreviewLabel:"Підказка з назвою пісні при наведенні мишки",
+  uk: { shareSyncChunkNote:"QR-коди — по одному на частину списку (скануйте по черзі). Посилання нижче містить усі станції одразу.", shareSyncPart:"Частина {i} з {n}", shareSyncLinkAria:"Посилання для синхронізації", hsTitle:"Статистика користувачів", hsBackToStats:"← Статистика", hsLoading:"Завантаження…", hsLoadFail:"Не вдалось завантажити статистику", hsTotalToday:"Всього сьогодні", hsUniqToday:"Унікальних сьогодні", hsUniq7:"Унікальних за 7 днів", hsUniqPeriod:"Унікальних за період", hsPingsNote:"пінгів: {n}", hsLast7Card:"Останні 7 днів", hsPeriodNote:"Усі розділи нижче (крім графіка «Останні 7 днів») — за період: {p}", hsPwaApp:"Як додаток (PWA)", hsPwaBrowser:"У браузері (URL)", hsP7:"7 днів", hsP30:"30 днів", hsP90:"90 днів", hsPAll:"Весь час", hsPeriodCard:"За період", hsSince:"з {d}", hsToday:"Сьогодні", hsYesterday:"Вчора", hsSecDays:"Останні 7 днів", hsSecHours:"По годинах", hsSecDow:"Дні тижня", hsSecSession:"Тривалість сесії (скільки слухають за раз)", hsSecDevices:"Пристрої", hsSecPwa:"Як встановлено", hsSecOs:"ОС", hsSecBrowsers:"Браузери", hsSecLangs:"Мови", hsSecCountries:"Країни", hsSecCities:"Міста", hsSecAsn:"Провайдери (ASN)", hsSecNet:"Мережа", hsSecErrs:"Обриви потоку за сесію", hsSecStations:"Станції", hsSecNs:"Кількість станцій у користувача", hsSecTheme:"Тема оформлення", hsOtherBrowser:"Інший", hsOtherOs:"Інша", hsDevMobile:"Телефон", hsDevTablet:"Планшет", hsDevDesktop:"Комп'ютер", hsNetEth:"Дротова (Ethernet)", hsNetMobile:"Мобільна", hsYandex:"Яндекс Браузер", hsDow:"Пн,Вт,Ср,Чт,Пт,Сб,Нд", hsSess0:"менше 1 год", hsSess1:"1–2 год", hsSess2:"2–3 год", hsSess3:"3–4 год", hsSess4:"4–8 год", hsSess5:"8+ год", moreWord:"Ще", appName:"моє радіо", installBanner:"Встановити застосунок", installIosTitle:"Встановлення на iPhone / iPad", installIosText:"1. Натисніть кнопку «Поділитися» (квадрат зі стрілкою вгору) у браузері.\n2. Оберіть «Додати на головний екран».\n3. Натисніть «Додати».", installOk:"Зрозуміло", stationFilterPh:"Пошук серед моїх станцій", stationFilterEmpty:"Нічого не знайдено", versionChecking:"Перевіряю оновлення…", versionLatest:"У вас остання актуальна версія", versionCheckFail:"Не вдалося перевірити оновлення", versionNewBtn:"Доступна нова версія {v} — натисни, щоб оновити", pipWord:"Міні-плеєр поверх вікон",copyTip:"Копіювати",colorAutoBtn:"Авто з іконки", colorAutoFailToast:"Не вдалось визначити колір з іконки", chooseStation:"Оберіть станцію знизу", buffering:"Буферизація...", playPrompt:"Натисни play, щоб продовжити", noUrl:"Немає посилання — додай його в меню", copied:"Скопійовано", copiedSongName:"Скопійовано назву пісні", linkCopiedToast:"Посилання скопійовано", stopped:"Оберіть станцію знизу", cantPlay:"Не вдалось відтворити потік", streamUrlPlaceholder:"Посилання на потік", stationIconAlt:"іконка станції", resetAllConfirmText:"Точно скинути все?", resetStatsConfirmText:"Точно скинути статистику?", historyExportedToast:"Історію експортовано", resetDoneToast:"Скинуто до заводських налаштувань — перезавантаження...", versionLabel:"Версія", bitrateLabel:"Бітрейт", kbUnit:"КБ", syncStatusOk:"успішно ", syncStatusFail:"помилка ", syncLoadFailToast:"Не вдалось завантажити файл — навіть через резервні проксі. Пробую далі у фоні.", syncNoStationsToast:"Файл завантажено, але станцій не знайдено — перевір формат", syncUpdatedToast:"Список станцій оновлено", syncParseErrorToast:"Помилка обробки файлу", addedStationsSummary:"Збережені станції", otherParamsSummary:"Інші параметри (read only)", cancelWord:"Скасувати", iconChangedToast:"Іконку змінено", clearHistoryConfirm:"Очистити всю історію пісень?", clearFavoritesConfirm:"Очистити всі улюблені пісні?", favoritesCleared:"Улюблені очищено", deleteStationConfirm:"Видалити станцію «{name}»?", messageUnderTitleLabel:"Текст під назвою пісні", manualTrackTitleLabel:"Ручна назва треку", stopWordsLabel:"Стоп-слова в назві пісні", manualWord:"вручну", stopWordsPlaceholder:"реклама, autopromocja, ...", backupSearchLabel:"Резервний пошук", backupSearchPlaceholder:"https://streamurl.link/", chooseIconForStation:"Оберіть іконку для станції:", copyFailedToast:"Не вдалось скопіювати", historyCleared:"Історію очищено", statsResetToast:"Статистику прослуховування скинуто", connOffline:"Немає з'єднання з інтернетом", connRetrying:"Зв'язок зі станцією втрачено · спроба {n}/{max}", connSlow:"Станція не відповідає · спроба {n}/{max}", connFailed:"Не вдалося відновити потік — натисніть ⟳, щоб спробувати знову", streamLostRetrying:"Втрата потоку — спроба відновлення ", offlineToast:"Немає мережі — відновлю потік, щойно зʼявиться звʼязок", onlineToast:"Мережу відновлено — підключаюсь знову", devErrLogTitle:"Збережені помилки", recoverFailedToast:"Не вдалось відновити потік", storageFullToast:"Не вдається зберегти налаштування — сховище браузера переповнене", sleepTimerStoppedToast:"Сон-таймер: зупинено", openSystemSoundSettingsToast:"Відкрийте системні налаштування звуку вручну", deletedToast:"Видалено", enterNameUrlToast:"Введіть назву та посилання", simDropSentToast:"Симуляція обриву відправлена", noStationsInFileToast:"У файлі не знайдено станцій", addedToast:"Додано: ", cantReadFileToast:"Не вдалось прочитати файл — перевір формат", searchingIconToast:"Шукаю іконку...", iconUploadedToast:"Іконку завантажено", iconRemovedToast:"Іконку видалено", noSuccessfulSyncToast:"Ще немає жодної успішної синхронізації для відновлення", stationNotInSyncToast:"Станцію не знайдено в останній синхронізації", restoredFromSyncToast:"Відновлено з останньої успішної синхронізації", noSourceToast:"Немає джерела для визначення", titleNotFoundToast:"Не вдалось знайти назву пісні", savedToast:"Збережено: ", sessionUsageResetToast:"Використання за сесію скинуто", updatingToast:"Оновлення...", updatedWord:"оновлено", stationExistsToast:"Така станція вже є у списку", chooseThemeTitle:"Оберіть тему кольору", confirmWord:"Готово", searchingSongTitleToast:"Шукаю назву пісні...", messagePlaceholder:"текст повідомлення", manualTrackPlaceholder:"назва треку вручну", lastSuccessLabel:"востаннє вдало", iconNotFoundToast:"Не вдалось знайти іконку", iconWord:"Іконка", chooseOptionToast:"Оберіть варіант", iconUrlPromptLabel:"Адреса іконки:", iconFetchShort:"знайти", iconUrlApply:"Вставити адресу іконки", httpsFirstLabel:"Спершу пробувати http → https напряму замість проксі", prevNextLabel:"Показувати кнопки перемикання станції", refreshWord:"оновити", menuWord:"меню", shareWord:"Поділитись", muteWord:"звук", prevStationWord:"попередня станція", playWord:"грати", nextStationWord:"наступна станція", stopWord:"стоп", resetWord:"скинути", prevPageWord:"Попередня сторінка", nextPageWord:"Наступна сторінка", uploadWord:"Завантажити", removeWord:"Видалити", tooltipReload:"Перезапустити потік", tooltipMenu:"Меню: станції та налаштування", tooltipStop:"Зупинити і скинути", tooltipPrevStation:"Попередня станція", tooltipNextStation:"Наступна станція", tooltipShare:"Поділитись станцією", tooltipMute:"Увімкнути / вимкнути звук", iconManualSearchPlaceholder:"або впишіть назву станції вручну",
+    tabOptions:"Опції", sortDefault:"Довільний порядок", sortAsc:"За алфавітом (А-Я)", sortDesc:"За алфавітом (Я-А)", tabStations:"Станції", hoverPreviewLabel:"Назва пісні при наведенні мишки на кнопки станцій", adaptiveThemeLabel:"Адаптивна тема", festiveLabel:"Святковий настрій 🎄", adaptiveThemeHint:"Фон підлаштовується під лого поточної станції.",
 tabSync:"Синхр.", tabSyncLong:"Синхронізація", tabStats:"Статистика", tabStatsShort:"Статистика", tabAdvanced:"Ще", airplayWord:"AirPlay", castWord:"Google Cast", castConnectedToast:"Трансляція на «{name}»", castEndedToast:"Трансляцію завершено", castFailToast:"Chromecast не зміг відтворити цей потік", newIconLabel:"Іконка", desktopStationHint:"Права кнопка миші по станції — редагування; перетягніть станцію, щоб змінити порядок.", autoSwitchTitle:"Автоперемикання станції", autoSwitchLabel:"Перемикатись на іншу станцію в разі помилки", autoSwitchToast:"Станція «{from}» не відповідає (інтернет працює) — перемкнено на «{name}»", autoSwitchBackToast:"Станція «{name}» знову працює — повертаюсь", foldersTitle:"Папки станцій", foldersLabel:"Групувати станції в папки", newFolderBtn:"Нова папка", folderNamePh:"Назва папки", folderDefaultName:"Папка", noFolderWord:"Без папки", folderFieldLabel:"Папка", renameFolderTip:"Перейменувати папку", deleteFolderTip:"Видалити папку (станції лишаться)", scaleTitle:"Масштаб інтерфейсу", scaleHint:"Розмір кнопок і шрифтів на головному екрані", stationListExportSummary:"Експорт/Імпорт станцій", search:"Шукати", longPressHint:"Довге утримання станції — перетягніть, щоб змінити порядок.", longPressHintReorder:"Довге утримання станції — редагування (перетягування вимкнено).", gridLongPressEditLabel:"Довге утримування для редагування станції",
     syncEnableLabel:"Зв'язок додатку з сервером", syncFileDesc:"Посилання на файл, звідки береться список станцій і налаштування нижче, з сервера.", notSynced:"ще не синхронізовано",
     langTitle:"Мова (Language)", themeTitle:"Тема", centerElementTitle:"Елемент по центру", vizShowLabel:"Аудіо-візуалізатор", vizLogoLabel:"Показувати лого", pulseShowLabel:"Пульсуючий круг", logoShowLabel:"Лого станції", 
     wakeLockLabel:"Не вимикати екран під час гри", devForceLandscapeLabel:"Примусовий горизонтальний вид", devForcePortraitLabel:"Примусовий вертикальний вид", forceTouchModeLabel:"Бокова панель налаштувань", forceDesktopModeLabel:"Компактне вікно налаштувань", swipeLabel:"Перемикати станції свайпом",
     sleepLabel:"Сон-таймер",
-    visualsTitle:"Візуалізація та вигляд", devLogsTitle:"Останні логи", devLogsCopy:"Копіювати", devLogsClear:"Очистити", devLogsEmpty:"Поки що порожньо", devLogsCopied:"Логи скопійовано", devModeLabel:"Режим розробника", visitorCounterLabel:"Рахувати відвідування (лічильник)", visitorLegacyCounterLabel:"Використовувати старий лічильник (countapi)", realVizLabel:"Вимкнути псевдо-візуалізатор", blackWhiteLabel:"Кольорові кнопки станцій", devToastsLabel:"Показувати спливаючі логи подій", hideCapsLabel:"Вимкнути додаткові ефекти візуалізатора", showVolIOSLabel:"Показувати слайдер гучності на iOS", forceProxyLabel:"Завжди через CORS-проксі", altStationStyleLabel:"Заокруглені кнопки станцій", powerSaveLabel:"Енергозбереження", simDropLabel:"Симулювати обрив потоку", autoThemeLabel:"Автоматична зміна теми", autoThemeDevice:"За темою пристрою", autoThemeTime:"За часом доби (схід/захід сонця, Варшава)", statsSpoiler:"Статистика прослуховування", resetStatsLabel:"Скинути статистику", session:"Сесія", totalAllStations:"Загалом годин", showMoreStats:"Показати ще {n}", newVersionAvailable:"Доступна нова версія додатку", updateNowBtn:"Оновити", updateHideBtn:"Приховати", reserveSearchHint:"Якщо станцію не вдалось знайти автоматично: перейди на {site}, знайди потрібну хвилю і скопіюй її назву та посилання у поля нижче.", findStationOn:"Знайти станцію на: {site} ↗",
+    visualsTitle:"Візуалізація та вигляд", devLogsTitle:"Останні логи", devLogsCopy:"Копіювати", devLogsClear:"Очистити", devLogsEmpty:"Поки що порожньо", devLogsCopied:"Логи скопійовано", devModeLabel:"Режим розробника", visitorCounterLabel:"Рахувати відвідування (лічильник)", visitorLegacyCounterLabel:"Використовувати старий лічильник (countapi)", realVizLabel:"Вимкнути псевдо-візуалізатор", blackWhiteLabel:"Кольорові кнопки станцій", devToastsLabel:"Показувати спливаючі логи подій", hideCapsLabel:"Вимкнути додаткові ефекти візуалізатора", showVolIOSLabel:"Показувати слайдер гучності", forceProxyLabel:"Завжди через CORS-проксі", altStationStyleLabel:"Заокруглені кнопки станцій", powerSaveLabel:"Енергозбереження", simDropLabel:"Симулювати обрив потоку", autoThemeLabel:"Автоматична зміна теми", autoThemeDevice:"За темою пристрою", autoThemeTime:"За часом доби (схід/захід сонця, Варшава)", statsSpoiler:"Статистика прослуховування", resetStatsLabel:"Скинути статистику", session:"Сесія", totalAllStations:"Загалом годин", showMoreStats:"Показати ще {n}", newVersionAvailable:"Доступна нова версія додатку", updateNowBtn:"Оновити", updateHideBtn:"Приховати", reserveSearchHint:"Якщо станцію не вдалось знайти автоматично: перейди на {site}, знайди потрібну хвилю і скопіюй її назву та посилання у поля нижче.", findStationOn:"Знайти станцію на: {site} ↗",
     contactLabel:"Контакт з розробником", usedThisSession:"Використано за сесію", resetDefaultsLabel:"Скинути до заводських налаштувань", minutesWord:"хв", sleepUntil:"до", sleepCustom:"Своє…", visitorsToday:"Сьогодні", visitorsTotal:"Всього", visitorsUnavailable:"Візити: недоступно", appDataSize:"Дані додатку", loading:"...", exportBtn:"Експортувати все", importBtn:"Імпортувати все", restoreDefault:"Скинути до версії з файлу", manualStationsQ:"Зберегти станції та улюблені пісні?", keepManual:"Так, зберегти", removeManual:"Ні, повне скидання", searchNewStations:"Пошук нових станцій", editTitle:"Редагувати станцію", filterAnyGenre:"Будь-який жанр", filterAnyCountry:"Будь-яка країна", editSectionBasic:"Основне", editSectionIcon:"Іконка та інфо", editSectionTrack:"Назва треку, що грає",
     etOff:"Вимкнено (назва станції)", etAdmin:"З серверу адміністратора (якщо є)", etManual:"Вручну за посиланням", etIcy:"Автоматично з потоку (ICY)", etIcyHint:"Назва визначатиметься з метаданих самого аудіопотоку станції — окреме посилання не потрібне.",
     save:"Зберегти", deleteStation:"Видалити", phUrl:"Пряме посилання на потік (https://...)", phSearch:"Пошук у базі radio-browser.info",
@@ -2745,15 +2855,15 @@ tabSync:"Синхр.", tabSyncLong:"Синхронізація", tabStats:"Ст�
     searching:"Шукаю...", nothingFound:"Нічого не знайдено.", songHistoryTitle:"Історія пісень", recentSongsTitle:"Останні пісні", clearHistory:"Очистити історію", songFavoritesTitle:"Пісні, що сподобались", clearFavorites:"Очистити улюблені", exportFavorites:"Експортувати", viewTitle:"Вигляд станцій",
     loadMore:"Завантажити ще...",
     iconFetch:"Взяти з пошуку", country:"Країна", notDefined:"не визначено", addBtnWord:"+",
-    eqTitle:"Еквалайзер", loudnessTitle:"Вирівнювання гучності", sunCityLabel:"Часовий пояс", eqSystemLink:"Системний еквалайзер", eqManualMode:"Ручний режим", eqPresetMine:"Мій", eqPresetFlat:"Плоский", eqPresetBass:"Більше баса", eqPresetTreble:"Більше високих", eqPresetVocal:"Вокал", eqPresetSpeech:"Розмова", eqPresetPop:"Поп", eqPresetRock:"Рок", eqPresetJazz:"Джаз", eqPresetClassical:"Класика", eqPresetElectronic:"Електроніка", eqPresetHiphop:"Хіп-хоп", eqPresetSoft:"М'який звук", confirmShortWord:"Точно?", dragWord:"Перетягнути", noLinkSuffix:" (нема посилання)", editedManuallyTitle:"редаговано вручну", favRemoveTitle:"Видалити з обраних", favAddTitle:"Додати пісню до обраних", lastExportLabel:"Останній експорт: ", exportDoneTitle:"Експорт виконано", importDoneTitle:"Імпорт виконано", ioStationsLbl:"Станції", ioHistoryLbl:"Історія пісень", ioStatsLbl:"Статистика прослуховування", ioAddedLc:"додано", ioStatsStations:"станцій", ioNotInFile:"немає у файлі", shareSyncBtn:"Швидка синхронізація збережених станцій", shareSyncTitle:"Швидка синхронізація між пристроями",     shareSyncDesc:"Відскануйте QR-код або надішліть посилання на інший пристрій. Якщо станцій багато, перенесення відбудеться частинами (кількома QR-кодами) або одним посиланням. Дані передаються без сервера.", shareSyncTooBig:"Список завеликий для QR-коду. Скористайтеся посиланням нижче.", shareSyncCopied:"Посилання скопійовано", shareSyncEmpty:"Немає даних для перенесення", shareSyncBadFormat:"Не вдалося розпізнати дані", shareSyncQrError:"Не вдалося створити QR-код. Перевірте з'єднання з інтернетом.", shareSyncQrLoading:"Готую QR-код…", shareSyncTapHint:"Натисніть на QR-код, щоб збільшити", syncQrFileHint:"QR-код — швидке перенесення станцій та улюблених треків. Експорт/Імпорт — для перенесення всього, включаючи налаштування, статистику та еквалайзер.", importSyncTitle:"Імпортувати станції?", importOneTitle:"Додати станцію?", importOneDesc:"Додати станцію «{name}» до списку й увімкнути її?", importOneYes:"Додати й слухати", iconUrlShort:"лінк", iconUploadShort:"файл", syncImportPh:"Вставте посилання для імпорту", syncImportHint:"Імпорт: вставте посилання з кнопки «Поділитись» — додасться одна станція, або посилання швидкої синхронізації — усі станції одразу.", importSyncYes:"Імпортувати", importSyncSummary:"Буде додано нових: {n}. Оновлено існуючих: {u}. Улюблених пісень: {f}.", importSyncDone:"Імпортовано: {n} нових, {u} оновлено", importSyncNoStations:"У посиланні немає станцій", defaultIconName:"Стандартна", emptyValueWord:"(порожньо)", stationWordNum:"Станція ", resetSessionConfirm:"Скинути лічильник сесії?", confirmDeleteSongHistory:"Видалити цю пісню з історії?", confirmDeleteSongFavorite:"Видалити цю пісню з улюблених?", confirmDeleteStationStats:"Видалити «{name}» зі статистики?", songRemovedToast:"Пісню видалено з історії", favoriteRemovedToast:"Видалено з улюблених", stationStatsRemovedToast:"Станцію видалено зі статистики", resetSyncParamsTitle: "Скинути налаштування до значень за умовчанням?", resetSyncParamsDone: "Налаштування скинуто до стандартних" },
-  pl: { shareSyncChunkNote:"Kody QR — po jednym na część listy (skanuj je po kolei). Link poniżej zawiera wszystkie stacje naraz.", shareSyncPart:"Część {i} z {n}", shareSyncLinkAria:"Link do synchronizacji", hsTitle:"Statystyki użytkowników", hsLoading:"Ładowanie…", hsLoadFail:"Nie udało się wczytać statystyk", hsTotalToday:"Łącznie dziś", hsLast7Card:"Ostatnie 7 dni", hsPeriodNote:"Wszystkie sekcje poniżej (poza wykresem „Ostatnie 7 dni”) dotyczą okresu: {p}", hsPwaApp:"Jako aplikacja (PWA)", hsPwaBrowser:"W przeglądarce (URL)", hsP7:"7 dni", hsP30:"30 dni", hsP90:"90 dni", hsPAll:"Cały czas", hsPeriodCard:"Za okres", hsSince:"od {d}", hsToday:"Dziś", hsYesterday:"Wczoraj", hsSecDays:"Ostatnie 7 dni", hsSecHours:"Według godzin", hsSecDow:"Dni tygodnia", hsSecSession:"Czas sesji (jak długo słuchają jednorazowo)", hsSecDevices:"Urządzenia", hsSecPwa:"Sposób instalacji", hsSecOs:"System", hsSecBrowsers:"Przeglądarki", hsSecLangs:"Języki", hsSecCountries:"Kraje", hsSecCities:"Miasta", hsSecAsn:"Dostawcy (ASN)", hsSecNet:"Sieć", hsSecErrs:"Zerwania strumienia na sesję", hsSecStations:"Stacje", hsSecNs:"Liczba stacji u użytkownika", hsSecTheme:"Motyw", hsOtherBrowser:"Inna", hsOtherOs:"Inny", hsDevMobile:"Telefon", hsDevTablet:"Tablet", hsDevDesktop:"Komputer", hsNetEth:"Przewodowa (Ethernet)", hsNetMobile:"Komórkowa", hsYandex:"Yandex Browser", hsDow:"Pn,Wt,Śr,Czw,Pt,So,Nd", hsSess0:"poniżej 1 godz.", hsSess1:"1–2 godz.", hsSess2:"2–3 godz.", hsSess3:"3–4 godz.", hsSess4:"4–8 godz.", hsSess5:"8+ godz.", moreWord:"Więcej", appName:"moje radio", installBanner:"Zainstaluj aplikację", installIosTitle:"Instalacja na iPhonie / iPadzie", installIosText:"1. Naciśnij przycisk „Udostępnij” (kwadrat ze strzałką w górę) w przeglądarce.\n2. Wybierz „Dodaj do ekranu początkowego”.\n3. Naciśnij „Dodaj”.", installOk:"Rozumiem", stationFilterPh:"Szukaj wśród moich stacji", stationFilterEmpty:"Nic nie znaleziono", versionChecking:"Sprawdzam aktualizacje…", versionLatest:"Masz najnowszą wersję", versionCheckFail:"Nie udało się sprawdzić aktualizacji", versionNewBtn:"Dostępna nowa wersja {v} — naciśnij, aby zaktualizować", pipWord:"Mini odtwarzacz nad oknami",copyTip:"Kopiuj",colorAutoBtn:"Auto z ikony", colorAutoFailToast:"Nie udało się ustalić koloru z ikony", chooseStation:"Wybierz stację poniżej", buffering:"Buforowanie...", playPrompt:"Naciśnij play, aby kontynuować", noUrl:"Brak linku — dodaj go w menu", copied:"Skopiowano", copiedSongName:"Skopiowano nazwę utworu", linkCopiedToast:"Link skopiowany", stopped:"Wybierz stację poniżej", cantPlay:"Nie udało się odtworzyć strumienia", streamUrlPlaceholder:"Link do strumienia", stationIconAlt:"ikona stacji", resetAllConfirmText:"Na pewno zresetować wszystko?", resetStatsConfirmText:"Na pewno zresetować statystyki?", historyExportedToast:"Historia wyeksportowana", resetDoneToast:"Zresetowano do ustawień fabrycznych — ponowne ładowanie...", versionLabel:"Wersja", bitrateLabel:"Bitrate", kbUnit:"KB", syncStatusOk:"pomyślnie ", syncStatusFail:"błąd ", syncLoadFailToast:"Nie udało się pobrać pliku — nawet przez proxy zapasowe. Próbuję dalej w tle.", syncNoStationsToast:"Plik wczytany, ale nie znaleziono stacji — sprawdź format", syncUpdatedToast:"Lista stacji zaktualizowana", syncParseErrorToast:"Błąd przetwarzania pliku", addedStationsSummary:"Zapisane stacje", otherParamsSummary:"Inne parametry (read only)", cancelWord:"Anuluj", iconChangedToast:"Ikona zmieniona", clearHistoryConfirm:"Wyczyścić całą historię utworów?", scaleTitle:"Skala interfejsu", scaleHint:"Rozmiar przycisków i czcionek na ekranie głównym", clearFavoritesConfirm:"Wyczyścić wszystkie ulubione utwory?", favoritesCleared:"Ulubione wyczyszczone", deleteStationConfirm:"Usunąć stację «{name}»?", messageUnderTitleLabel:"Tekst pod tytułem utworu", manualTrackTitleLabel:"Ręczny tytuł utworu", stopWordsLabel:"Słowa stop w tytule utworu", manualWord:"ręcznie", stopWordsPlaceholder:"reklama, autopromocja, ...", backupSearchLabel:"Wyszukiwanie zapasowe", backupSearchPlaceholder:"https://streamurl.link/", chooseIconForStation:"Wybierz ikonę dla stacji:", copyFailedToast:"Nie udało się skopiować", historyCleared:"Historia wyczyszczona", statsResetToast:"Statystyki odsłuchu zresetowane", connOffline:"Brak połączenia z internetem", connRetrying:"Utracono połączenie ze stacją · próba {n}/{max}", connSlow:"Stacja nie odpowiada · próba {n}/{max}", connFailed:"Nie udało się przywrócić strumienia — naciśnij ⟳, aby spróbować ponownie", streamLostRetrying:"Utrata strumienia — próba przywrócenia ", offlineToast:"Brak sieci — wznowię strumień, gdy tylko wróci połączenie", onlineToast:"Sieć wróciła — łączę ponownie", devErrLogTitle:"Zapisane błędy", recoverFailedToast:"Nie udało się przywrócić strumienia", storageFullToast:"Nie można zapisać ustawień — pamięć przeglądarki jest pełna", sleepTimerStoppedToast:"Wyłącznik czasowy: zatrzymany", openSystemSoundSettingsToast:"Otwórz ręcznie systemowe ustawienia dźwięku", deletedToast:"Usunięto", enterNameUrlToast:"Wpisz nazwę i link", simDropSentToast:"Symulacja zerwania wysłana", noStationsInFileToast:"Nie znaleziono stacji w pliku", addedToast:"Dodano: ", cantReadFileToast:"Nie udało się odczytać pliku — sprawdź format", searchingIconToast:"Szukam ikony...", iconUploadedToast:"Ikona przesłana", iconRemovedToast:"Ikona usunięta", noSuccessfulSyncToast:"Jeszcze nie było udanej synchronizacji do przywrócenia", stationNotInSyncToast:"Nie znaleziono stacji w ostatniej synchronizacji", restoredFromSyncToast:"Przywrócono z ostatniej udanej synchronizacji", noSourceToast:"Brak źródła do wykrycia", titleNotFoundToast:"Nie udało się znaleźć tytułu utworu", savedToast:"Zapisano: ", sessionUsageResetToast:"Zużycie w tej sesji zresetowane", updatingToast:"Aktualizowanie...", updatedWord:"zaktualizowano", stationExistsToast:"Taka stacja już jest na liście", chooseThemeTitle:"Wybierz kolorystykę", confirmWord:"Gotowe", searchingSongTitleToast:"Szukam tytułu utworu...", messagePlaceholder:"tekst wiadomości", manualTrackPlaceholder:"ręczny tytuł utworu", lastSuccessLabel:"ostatnio udało się", iconNotFoundToast:"Nie udało się znaleźć ikony", iconWord:"Ikona", chooseOptionToast:"Wybierz opcję", iconUrlPromptLabel:"Adres ikony:", iconFetchShort:"znajdź", iconUrlApply:"Wklej adres ikony", httpsFirstLabel:"Najpierw próbować http → https bezpośrednio, zamiast przez proxy", prevNextLabel:"Pokazuj przyciski przełączania stacji", refreshWord:"odśwież", menuWord:"menu", shareWord:"Udostępnij", muteWord:"dźwięk", prevStationWord:"poprzednia stacja", playWord:"odtwórz", nextStationWord:"następna stacja", stopWord:"stop", resetWord:"resetuj", prevPageWord:"Poprzednia strona", nextPageWord:"Następna strona", uploadWord:"Prześlij", removeWord:"Usuń", tooltipReload:"Uruchom strumień ponownie", tooltipMenu:"Menu: stacje i ustawienia", tooltipStop:"Zatrzymaj i zresetuj", tooltipPrevStation:"Poprzednia stacja", tooltipNextStation:"Następna stacja", tooltipShare:"Udostępnij stację", tooltipMute:"Włącz / wyłącz dźwięk", iconManualSearchPlaceholder:"lub wpisz nazwę stacji ręcznie",
-    tabOptions:"Opcje", sortDefault:"Dowolna kolejność", sortAsc:"Alfabetycznie (A-Z)", sortDesc:"Alfabetycznie (Z-A)", tabStations:"Stacje", hoverPreviewLabel:"Podpowiedź z tytułem utworu po najechaniu",
+    eqTitle:"Еквалайзер", loudnessTitle:"Вирівнювання гучності", sunCityLabel:"Часовий пояс", eqSystemLink:"Системний еквалайзер", eqManualMode:"Ручний режим", eqPresetMine:"Мій", eqPresetFlat:"Плоский", eqPresetBass:"Більше басу", eqPresetTreble:"Більше високих", eqPresetVocal:"Вокал", eqPresetSpeech:"Розмова", eqPresetPop:"Поп", eqPresetRock:"Рок", eqPresetJazz:"Джаз", eqPresetClassical:"Класика", eqPresetElectronic:"Електроніка", eqPresetHiphop:"Хіп-хоп", eqPresetSoft:"М'який звук", confirmShortWord:"Точно?", dragWord:"Перетягнути", noLinkSuffix:" (нема посилання)", editedManuallyTitle:"редаговано вручну", favRemoveTitle:"Видалити з обраних", favAddTitle:"Додати пісню до обраних", lastExportLabel:"Останній експорт: ", exportDoneTitle:"Експорт виконано", importDoneTitle:"Імпорт виконано", ioStationsLbl:"Станції", ioHistoryLbl:"Історія пісень", ioStatsLbl:"Статистика прослуховування", ioAddedLc:"додано", ioStatsStations:"станцій", ioNotInFile:"немає у файлі", shareSyncBtn:"Швидка синхронізація збережених станцій", shareSyncTitle:"Швидка синхронізація між пристроями",     shareSyncDesc:"Відскануйте QR-код або надішліть посилання на інший пристрій. Якщо станцій багато, перенесення відбудеться частинами (кількома QR-кодами) або одним посиланням. Дані передаються без сервера.", shareSyncTooBig:"Список завеликий для QR-коду. Скористайтеся посиланням нижче.", shareSyncCopied:"Посилання скопійовано", shareSyncEmpty:"Немає даних для перенесення", shareSyncBadFormat:"Не вдалося розпізнати дані", shareSyncQrError:"Не вдалося створити QR-код. Перевірте з'єднання з інтернетом.", shareSyncQrLoading:"Готую QR-код…", shareSyncTapHint:"Натисніть на QR-код, щоб збільшити", syncQrFileHint:"QR-код — швидке перенесення станцій та улюблених треків. Експорт/Імпорт — для перенесення всього, включаючи налаштування, статистику та еквалайзер.", importSyncTitle:"Імпортувати станції?", importOneTitle:"Додати станцію?", importOneDesc:"Додати станцію «{name}» до списку й увімкнути її?", importOneYes:"Додати й слухати", iconUrlShort:"лінк", iconUploadShort:"файл", syncImportPh:"Вставте посилання для імпорту", syncImportHint:"Імпорт: вставте посилання з кнопки «Поділитись» — додасться одна станція, або посилання швидкої синхронізації — усі станції одразу.", importSyncYes:"Імпортувати", importSyncSummary:"Буде додано нових: {n}. Оновлено існуючих: {u}. Улюблених пісень: {f}.", importSyncDone:"Імпортовано: {n} нових, {u} оновлено", importSyncNoStations:"У посиланні немає станцій", defaultIconName:"Стандартна", emptyValueWord:"(порожньо)", stationWordNum:"Станція ", resetSessionConfirm:"Скинути лічильник сесії?", confirmDeleteSongHistory:"Видалити цю пісню з історії?", confirmDeleteSongFavorite:"Видалити цю пісню з улюблених?", confirmDeleteStationStats:"Видалити «{name}» зі статистики?", songRemovedToast:"Пісню видалено з історії", favoriteRemovedToast:"Видалено з улюблених", stationStatsRemovedToast:"Станцію видалено зі статистики", resetSyncParamsTitle: "Скинути налаштування до значень за умовчанням?", resetSyncParamsDone: "Налаштування скинуто до стандартних" },
+  pl: { shareSyncChunkNote:"Kody QR — po jednym na część listy (skanuj je po kolei). Link poniżej zawiera wszystkie stacje naraz.", shareSyncPart:"Część {i} z {n}", shareSyncLinkAria:"Link do synchronizacji", hsTitle:"Statystyki użytkowników", hsBackToStats:"← Statystyki", hsLoading:"Ładowanie…", hsLoadFail:"Nie udało się wczytać statystyk", hsTotalToday:"Łącznie dziś", hsUniqToday:"Unikalnych dziś", hsUniq7:"Unikalnych w 7 dni", hsUniqPeriod:"Unikalnych w okresie", hsPingsNote:"pingów: {n}", hsLast7Card:"Ostatnie 7 dni", hsPeriodNote:"Wszystkie sekcje poniżej (poza wykresem „Ostatnie 7 dni”) dotyczą okresu: {p}", hsPwaApp:"Jako aplikacja (PWA)", hsPwaBrowser:"W przeglądarce (URL)", hsP7:"7 dni", hsP30:"30 dni", hsP90:"90 dni", hsPAll:"Cały czas", hsPeriodCard:"Za okres", hsSince:"od {d}", hsToday:"Dziś", hsYesterday:"Wczoraj", hsSecDays:"Ostatnie 7 dni", hsSecHours:"Według godzin", hsSecDow:"Dni tygodnia", hsSecSession:"Czas sesji (jak długo słuchają jednorazowo)", hsSecDevices:"Urządzenia", hsSecPwa:"Sposób instalacji", hsSecOs:"System", hsSecBrowsers:"Przeglądarki", hsSecLangs:"Języki", hsSecCountries:"Kraje", hsSecCities:"Miasta", hsSecAsn:"Dostawcy (ASN)", hsSecNet:"Sieć", hsSecErrs:"Zerwania strumienia na sesję", hsSecStations:"Stacje", hsSecNs:"Liczba stacji u użytkownika", hsSecTheme:"Motyw", hsOtherBrowser:"Inna", hsOtherOs:"Inny", hsDevMobile:"Telefon", hsDevTablet:"Tablet", hsDevDesktop:"Komputer", hsNetEth:"Przewodowa (Ethernet)", hsNetMobile:"Komórkowa", hsYandex:"Yandex Browser", hsDow:"Pn,Wt,Śr,Czw,Pt,So,Nd", hsSess0:"poniżej 1 godz.", hsSess1:"1–2 godz.", hsSess2:"2–3 godz.", hsSess3:"3–4 godz.", hsSess4:"4–8 godz.", hsSess5:"8+ godz.", moreWord:"Więcej", appName:"moje radio", installBanner:"Zainstaluj aplikację", installIosTitle:"Instalacja na iPhonie / iPadzie", installIosText:"1. Naciśnij przycisk „Udostępnij” (kwadrat ze strzałką w górę) w przeglądarce.\n2. Wybierz „Dodaj do ekranu początkowego”.\n3. Naciśnij „Dodaj”.", installOk:"Rozumiem", stationFilterPh:"Szukaj wśród moich stacji", stationFilterEmpty:"Nic nie znaleziono", versionChecking:"Sprawdzam aktualizacje…", versionLatest:"Masz najnowszą wersję", versionCheckFail:"Nie udało się sprawdzić aktualizacji", versionNewBtn:"Dostępna nowa wersja {v} — naciśnij, aby zaktualizować", pipWord:"Mini odtwarzacz nad oknami",copyTip:"Kopiuj",colorAutoBtn:"Auto z ikony", colorAutoFailToast:"Nie udało się ustalić koloru z ikony", chooseStation:"Wybierz stację poniżej", buffering:"Buforowanie...", playPrompt:"Naciśnij play, aby kontynuować", noUrl:"Brak linku — dodaj go w menu", copied:"Skopiowano", copiedSongName:"Skopiowano nazwę utworu", linkCopiedToast:"Link skopiowany", stopped:"Wybierz stację poniżej", cantPlay:"Nie udało się odtworzyć strumienia", streamUrlPlaceholder:"Link do strumienia", stationIconAlt:"ikona stacji", resetAllConfirmText:"Na pewno zresetować wszystko?", resetStatsConfirmText:"Na pewno zresetować statystyki?", historyExportedToast:"Historia wyeksportowana", resetDoneToast:"Zresetowano do ustawień fabrycznych — ponowne ładowanie...", versionLabel:"Wersja", bitrateLabel:"Bitrate", kbUnit:"KB", syncStatusOk:"pomyślnie ", syncStatusFail:"błąd ", syncLoadFailToast:"Nie udało się pobrać pliku — nawet przez proxy zapasowe. Próbuję dalej w tle.", syncNoStationsToast:"Plik wczytany, ale nie znaleziono stacji — sprawdź format", syncUpdatedToast:"Lista stacji zaktualizowana", syncParseErrorToast:"Błąd przetwarzania pliku", addedStationsSummary:"Zapisane stacje", otherParamsSummary:"Inne parametry (read only)", cancelWord:"Anuluj", iconChangedToast:"Ikona zmieniona", clearHistoryConfirm:"Wyczyścić całą historię utworów?", scaleTitle:"Skala interfejsu", scaleHint:"Rozmiar przycisków i czcionek na ekranie głównym", clearFavoritesConfirm:"Wyczyścić wszystkie ulubione utwory?", favoritesCleared:"Ulubione wyczyszczone", deleteStationConfirm:"Usunąć stację «{name}»?", messageUnderTitleLabel:"Tekst pod tytułem utworu", manualTrackTitleLabel:"Ręczny tytuł utworu", stopWordsLabel:"Słowa stop w tytule utworu", manualWord:"ręcznie", stopWordsPlaceholder:"reklama, autopromocja, ...", backupSearchLabel:"Wyszukiwanie zapasowe", backupSearchPlaceholder:"https://streamurl.link/", chooseIconForStation:"Wybierz ikonę dla stacji:", copyFailedToast:"Nie udało się skopiować", historyCleared:"Historia wyczyszczona", statsResetToast:"Statystyki odsłuchu zresetowane", connOffline:"Brak połączenia z internetem", connRetrying:"Utracono połączenie ze stacją · próba {n}/{max}", connSlow:"Stacja nie odpowiada · próba {n}/{max}", connFailed:"Nie udało się przywrócić strumienia — naciśnij ⟳, aby spróbować ponownie", streamLostRetrying:"Utrata strumienia — próba przywrócenia ", offlineToast:"Brak sieci — wznowię strumień, gdy tylko wróci połączenie", onlineToast:"Sieć wróciła — łączę ponownie", devErrLogTitle:"Zapisane błędy", recoverFailedToast:"Nie udało się przywrócić strumienia", storageFullToast:"Nie można zapisać ustawień — pamięć przeglądarki jest pełna", sleepTimerStoppedToast:"Wyłącznik czasowy: zatrzymany", openSystemSoundSettingsToast:"Otwórz ręcznie systemowe ustawienia dźwięku", deletedToast:"Usunięto", enterNameUrlToast:"Wpisz nazwę i link", simDropSentToast:"Symulacja zerwania wysłana", noStationsInFileToast:"Nie znaleziono stacji w pliku", addedToast:"Dodano: ", cantReadFileToast:"Nie udało się odczytać pliku — sprawdź format", searchingIconToast:"Szukam ikony...", iconUploadedToast:"Ikona przesłana", iconRemovedToast:"Ikona usunięta", noSuccessfulSyncToast:"Jeszcze nie było udanej synchronizacji do przywrócenia", stationNotInSyncToast:"Nie znaleziono stacji w ostatniej synchronizacji", restoredFromSyncToast:"Przywrócono z ostatniej udanej synchronizacji", noSourceToast:"Brak źródła do wykrycia", titleNotFoundToast:"Nie udało się znaleźć tytułu utworu", savedToast:"Zapisano: ", sessionUsageResetToast:"Zużycie w tej sesji zresetowane", updatingToast:"Aktualizowanie...", updatedWord:"zaktualizowano", stationExistsToast:"Taka stacja już jest na liście", chooseThemeTitle:"Wybierz kolorystykę", confirmWord:"Gotowe", searchingSongTitleToast:"Szukam tytułu utworu...", messagePlaceholder:"tekst wiadomości", manualTrackPlaceholder:"ręczny tytuł utworu", lastSuccessLabel:"ostatnio udało się", iconNotFoundToast:"Nie udało się znaleźć ikony", iconWord:"Ikona", chooseOptionToast:"Wybierz opcję", iconUrlPromptLabel:"Adres ikony:", iconFetchShort:"znajdź", iconUrlApply:"Wklej adres ikony", httpsFirstLabel:"Najpierw próbować http → https bezpośrednio, zamiast przez proxy", prevNextLabel:"Pokazuj przyciski przełączania stacji", refreshWord:"odśwież", menuWord:"menu", shareWord:"Udostępnij", muteWord:"dźwięk", prevStationWord:"poprzednia stacja", playWord:"odtwórz", nextStationWord:"następna stacja", stopWord:"stop", resetWord:"resetuj", prevPageWord:"Poprzednia strona", nextPageWord:"Następna strona", uploadWord:"Prześlij", removeWord:"Usuń", tooltipReload:"Uruchom strumień ponownie", tooltipMenu:"Menu: stacje i ustawienia", tooltipStop:"Zatrzymaj i zresetuj", tooltipPrevStation:"Poprzednia stacja", tooltipNextStation:"Następna stacja", tooltipShare:"Udostępnij stację", tooltipMute:"Włącz / wyłącz dźwięk", iconManualSearchPlaceholder:"lub wpisz nazwę stacji ręcznie",
+    tabOptions:"Opcje", sortDefault:"Dowolna kolejność", sortAsc:"Alfabetycznie (A-Z)", sortDesc:"Alfabetycznie (Z-A)", tabStations:"Stacje", hoverPreviewLabel:"Tytuł utworu po najechaniu myszką na przyciski stacji", adaptiveThemeLabel:"Motyw adaptacyjny", festiveLabel:"Świąteczny nastrój 🎄", adaptiveThemeHint:"Tło dopasowuje się do logo bieżącej stacji.",
 tabSync:"Sync", tabSyncLong:"Synchronizacja", tabStats:"Statystyki", tabStatsShort:"Statystyki", tabAdvanced:"Więcej", airplayWord:"AirPlay", castWord:"Google Cast", castConnectedToast:"Transmisja na «{name}»", castEndedToast:"Transmisja zakończona", castFailToast:"Chromecast nie może odtworzyć tego strumienia", newIconLabel:"Ikona", desktopStationHint:"Prawy przycisk myszy na stacji — edycja; przeciągnij stację, aby zmienić kolejność.", autoSwitchTitle:"Automatyczna zmiana stacji", autoSwitchLabel:"Przełączaj na inną stację w razie błędu", autoSwitchToast:"Stacja «{from}» nie odpowiada (internet działa) — przełączono na «{name}»", autoSwitchBackToast:"Stacja «{name}» znów działa — wracam", foldersTitle:"Foldery stacji", foldersLabel:"Grupuj stacje w foldery", newFolderBtn:"Nowy folder", folderNamePh:"Nazwa folderu", folderDefaultName:"Folder", noFolderWord:"Bez folderu", folderFieldLabel:"Folder", renameFolderTip:"Zmień nazwę folderu", deleteFolderTip:"Usuń folder (stacje zostają)", stationListExportSummary:"Eksport/Import stacji", search:"Szukaj", longPressHint:"Długie przytrzymanie stacji — przeciągnij, aby zmienić kolejność.", longPressHintReorder:"Długie przytrzymanie stacji — edycja (przeciąganie wyłączone).", gridLongPressEditLabel:"Długie przytrzymanie do edycji stacji",
     syncEnableLabel:"Powiązanie aplikacji z serwerem", syncFileDesc:"Link do pliku, z którego pobierane są stacje i poniższe ustawienia z serwera.", notSynced:"jeszcze nie zsynchronizowano",
     langTitle:"Język (Language)", themeTitle:"Motyw", centerElementTitle:"Element na środku", vizShowLabel:"Wizualizator audio", vizLogoLabel:"Pokazuj logo", pulseShowLabel:"Pulsujące koło", logoShowLabel:"Logo stacji", 
     wakeLockLabel:"Nie wygaszaj ekranu podczas odtwarzania", devForceLandscapeLabel:"Wymuszony widok poziomy", devForcePortraitLabel:"Wymuszony widok pionowy", forceTouchModeLabel:"Boczny panel ustawień", forceDesktopModeLabel:"Kompaktowe okno ustawień", swipeLabel:"Zmiana stacji przesunięciem",
     sleepLabel:"Wyłącznik czasowy",
-    visualsTitle:"Wizualizacja i wygląd", devLogsTitle:"Ostatnie logi", devLogsCopy:"Kopiuj", devLogsClear:"Wyczyść", devLogsEmpty:"Na razie pusto", devLogsCopied:"Skopiowano logi", devModeLabel:"Tryb dewelopera", visitorCounterLabel:"Liczyć odwiedziny (licznik)", visitorLegacyCounterLabel:"Używać stary licznik (countapi)", realVizLabel:"Wyłącz pseudo-wizualizator", blackWhiteLabel:"Kolorowe przyciski stacji", devToastsLabel:"Pokazuj wyskakujące logi zdarzeń", hideCapsLabel:"Wyłącz dodatkowe efekty wizualizatora", showVolIOSLabel:"Pokazuj suwak głośności na iOS", forceProxyLabel:"Zawsze przez proxy CORS", altStationStyleLabel:"Zaokrąglone przyciski stacji", powerSaveLabel:"Oszczędzanie energii", simDropLabel:"Symuluj zerwanie strumienia", autoThemeLabel:"Automatyczna zmiana motywu", autoThemeDevice:"Wg motywu urządzenia", autoThemeTime:"Wg pory dnia (Warszawa)", statsSpoiler:"Statystyki odsłuchu", resetStatsLabel:"Zresetuj statystyki", session:"Sesja", totalAllStations:"Razem wszystkie stacje", showMoreStats:"Pokaż jeszcze {n}", newVersionAvailable:"Dostępna nowa wersja aplikacji", updateNowBtn:"Aktualizuj", updateHideBtn:"Ukryj", reserveSearchHint:"Jeśli stacji nie udało się znaleźć automatycznie: przejdź na {site}, znajdź stację i wklej jej nazwę oraz link poniżej.", findStationOn:"Znajdź stację na: {site} ↗",
+    visualsTitle:"Wizualizacja i wygląd", devLogsTitle:"Ostatnie logi", devLogsCopy:"Kopiuj", devLogsClear:"Wyczyść", devLogsEmpty:"Na razie pusto", devLogsCopied:"Skopiowano logi", devModeLabel:"Tryb dewelopera", visitorCounterLabel:"Liczyć odwiedziny (licznik)", visitorLegacyCounterLabel:"Używać stary licznik (countapi)", realVizLabel:"Wyłącz pseudo-wizualizator", blackWhiteLabel:"Kolorowe przyciski stacji", devToastsLabel:"Pokazuj wyskakujące logi zdarzeń", hideCapsLabel:"Wyłącz dodatkowe efekty wizualizatora", showVolIOSLabel:"Pokazuj suwak głośności", forceProxyLabel:"Zawsze przez proxy CORS", altStationStyleLabel:"Zaokrąglone przyciski stacji", powerSaveLabel:"Oszczędzanie energii", simDropLabel:"Symuluj zerwanie strumienia", autoThemeLabel:"Automatyczna zmiana motywu", autoThemeDevice:"Wg motywu urządzenia", autoThemeTime:"Wg pory dnia (Warszawa)", statsSpoiler:"Statystyki odsłuchu", resetStatsLabel:"Zresetuj statystyki", session:"Sesja", totalAllStations:"Razem wszystkie stacje", showMoreStats:"Pokaż jeszcze {n}", newVersionAvailable:"Dostępna nowa wersja aplikacji", updateNowBtn:"Aktualizuj", updateHideBtn:"Ukryj", reserveSearchHint:"Jeśli stacji nie udało się znaleźć automatycznie: przejdź na {site}, znajdź stację i wklej jej nazwę oraz link poniżej.", findStationOn:"Znajdź stację na: {site} ↗",
     contactLabel:"Kontakt z twórcą", usedThisSession:"Zużyto w tej sesji", resetDefaultsLabel:"Przywróć ustawienia fabryczne", minutesWord:"min", sleepUntil:"do", sleepCustom:"Własna…", visitorsToday:"Dzisiaj", visitorsTotal:"Razem", visitorsUnavailable:"Wizyty: niedostępne", appDataSize:"Dane aplikacji", loading:"...", exportBtn:"Eksportuj wszystko", importBtn:"Importuj wszystko", restoreDefault:"Zresetuj do wersji z pliku", manualStationsQ:"Zachować stacje i ulubione utwory?", keepManual:"Tak, zachowaj", removeManual:"Nie, pełny reset", searchNewStations:"Szukaj nowych stacji", editTitle:"Edytuj stację", filterAnyGenre:"Dowolny gatunek", filterAnyCountry:"Dowolny kraj", editSectionBasic:"Podstawowe", editSectionIcon:"Ikona i info", editSectionTrack:"Nazwa utworu",
     etOff:"Wyłączone (nazwa stacji)", etAdmin:"Z serwera administratora (jeśli jest)", etManual:"Ręcznie, wg linku", etIcy:"Automatycznie ze strumienia (ICY)", etIcyHint:"Tytuł będzie pobierany z metadanych samego strumienia audio stacji — osobny link nie jest potrzebny.",
     save:"Zapisz", deleteStation:"Usuń", phUrl:"Bezpośredni link do strumienia (https://...)", phSearch:"Szukaj w bazie radio-browser.info",
@@ -2764,14 +2874,14 @@ tabSync:"Sync", tabSyncLong:"Synchronizacja", tabStats:"Statystyki", tabStatsSho
     loadMore:"Załaduj więcej...",
     iconFetch:"Pobierz z wyszukiwania", country:"Kraj", notDefined:"nie określono", addBtnWord:"+",
     eqTitle:"Equalizer", loudnessTitle:"Wyrównanie głośności", sunCityLabel:"Strefa czasowa", eqSystemLink:"Systemowy equalizer", eqManualMode:"Tryb ręczny", eqPresetMine:"Mój", eqPresetFlat:"Płaski", eqPresetBass:"Więcej basu", eqPresetTreble:"Więcej wysokich", eqPresetVocal:"Wokal", eqPresetSpeech:"Mowa", eqPresetPop:"Pop", eqPresetRock:"Rock", eqPresetJazz:"Jazz", eqPresetClassical:"Klasyka", eqPresetElectronic:"Elektronika", eqPresetHiphop:"Hip-hop", eqPresetSoft:"Łagodny dźwięk", confirmShortWord:"Na pewno?", dragWord:"Przeciągnij", noLinkSuffix:" (brak linku)", editedManuallyTitle:"edytowano ręcznie", favRemoveTitle:"Usuń z ulubionych", favAddTitle:"Dodaj utwór do ulubionych", lastExportLabel:"Ostatni eksport: ", exportDoneTitle:"Eksport zakończony", importDoneTitle:"Import zakończony", ioStationsLbl:"Stacje", ioHistoryLbl:"Historia utworów", ioStatsLbl:"Statystyki odsłuchu", ioAddedLc:"dodano", ioStatsStations:"stacji", ioNotInFile:"brak w pliku", shareSyncBtn:"Szybka synchronizacja zapisanych stacji", shareSyncTitle:"Szybka synchronizacja między urządzeniami",     shareSyncDesc:"Zeskanuj kod QR lub wyślij link na inne urządzenie. Jeśli stacji jest dużo, transfer odbędzie się w częściach (kilka kodów QR) lub jednym linkiem. Dane są przekazywane bez serwera.", shareSyncTooBig:"Lista jest za duża dla kodu QR. Użyj linku poniżej.", shareSyncCopied:"Link skopiowany", shareSyncEmpty:"Brak danych do przeniesienia", shareSyncBadFormat:"Nie udało się rozpoznać danych", shareSyncQrError:"Nie udało się utworzyć kodu QR. Sprawdź połączenie z internetem.", shareSyncQrLoading:"Przygotowuję kod QR…", shareSyncTapHint:"Naciśnij kod QR, aby powiększyć", syncQrFileHint:"Kod QR — szybkie przeniesienie stacji i ulubionych utworów. Eksport/Import — dla przeniesienia wszystkiego, w tym ustawień, statystyk, equalizera.", importSyncTitle:"Zaimportować stacje?", importOneTitle:"Dodać stację?", importOneDesc:"Dodać stację «{name}» do listy i ją włączyć?", importOneYes:"Dodaj i słuchaj", iconUrlShort:"link", iconUploadShort:"plik", syncImportPh:"Wklej link do importu", syncImportHint:"Import: wklej link z przycisku „Udostępnij” — doda jedną stację, albo link szybkiej synchronizacji — wszystkie stacje naraz.", importSyncYes:"Importuj", importSyncSummary:"Nowe: {n}. Zaktualizowane: {u}. Ulubione utwory: {f}.", importSyncDone:"Zaimportowano: {n} nowych, {u} zaktualizowanych", importSyncNoStations:"Link nie zawiera stacji", defaultIconName:"Domyślna", emptyValueWord:"(puste)", stationWordNum:"Stacja ", resetSessionConfirm:"Zresetować licznik sesji?", confirmDeleteSongHistory:"Usunąć ten utwór z historii?", confirmDeleteSongFavorite:"Usunąć ten utwór z ulubionych?", confirmDeleteStationStats:"Usunąć «{name}» ze statystyk?", songRemovedToast:"Utwór usunięty z historii", favoriteRemovedToast:"Usunięto z ulubionych", stationStatsRemovedToast:"Stacja usunięta ze statystyk", resetSyncParamsTitle: "Przywróć ustawienia do wartości domyślnych", resetSyncParamsDone: "Ustawienia przywrócone do domyślnych" },
-  en: { shareSyncChunkNote:"QR codes — one per part of the list (scan them one by one). The link below contains all stations at once.", shareSyncPart:"Part {i} of {n}", shareSyncLinkAria:"Sync link", hsTitle:"User statistics", hsLoading:"Loading…", hsLoadFail:"Couldn't load statistics", hsTotalToday:"Total today", hsLast7Card:"Last 7 days", hsPeriodNote:"All sections below (except the “Last 7 days” chart) cover: {p}", hsPwaApp:"As an app (PWA)", hsPwaBrowser:"In browser (URL)", hsP7:"7 days", hsP30:"30 days", hsP90:"90 days", hsPAll:"All time", hsPeriodCard:"For period", hsSince:"since {d}", hsToday:"Today", hsYesterday:"Yesterday", hsSecDays:"Last 7 days", hsSecHours:"By hour", hsSecDow:"Days of week", hsSecSession:"Session length (how long they listen at once)", hsSecDevices:"Devices", hsSecPwa:"Install type", hsSecOs:"OS", hsSecBrowsers:"Browsers", hsSecLangs:"Languages", hsSecCountries:"Countries", hsSecCities:"Cities", hsSecAsn:"Providers (ASN)", hsSecNet:"Network", hsSecErrs:"Stream drops per session", hsSecStations:"Stations", hsSecNs:"Stations per user", hsSecTheme:"Theme", hsOtherBrowser:"Other", hsOtherOs:"Other", hsDevMobile:"Phone", hsDevTablet:"Tablet", hsDevDesktop:"Computer", hsNetEth:"Wired (Ethernet)", hsNetMobile:"Mobile", hsYandex:"Yandex Browser", hsDow:"Mon,Tue,Wed,Thu,Fri,Sat,Sun", hsSess0:"under 1 h", hsSess1:"1–2 h", hsSess2:"2–3 h", hsSess3:"3–4 h", hsSess4:"4–8 h", hsSess5:"8+ h", moreWord:"More", appName:"my radio", installBanner:"Install the app", installIosTitle:"Install on iPhone / iPad", installIosText:"1. Tap the Share button (square with an up arrow) in your browser.\n2. Choose “Add to Home Screen”.\n3. Tap “Add”.", installOk:"Got it", stationFilterPh:"Search my stations", stationFilterEmpty:"Nothing found", versionChecking:"Checking for updates…", versionLatest:"You have the latest version", versionCheckFail:"Couldn't check for updates", versionNewBtn:"New version {v} available — tap to update", pipWord:"Always-on-top mini player",copyTip:"Copy",colorAutoBtn:"Auto from icon", colorAutoFailToast:"Couldn't detect a color from the icon", chooseStation:"Choose a station below", buffering:"Buffering...", playPrompt:"Press play to continue", noUrl:"No link yet — add it in the menu", copied:"Copied", copiedSongName:"Song name copied", linkCopiedToast:"Link copied", stopped:"Choose a station below", cantPlay:"Could not play the stream", streamUrlPlaceholder:"Stream link", stationIconAlt:"station icon", resetAllConfirmText:"Really reset everything?", resetStatsConfirmText:"Really reset statistics?", historyExportedToast:"History exported", resetDoneToast:"Reset to factory settings — reloading...", versionLabel:"Version", bitrateLabel:"Bitrate", kbUnit:"KB", syncStatusOk:"success ", syncStatusFail:"error ", syncLoadFailToast:"Couldn't load the file — even via backup proxies. Still retrying in the background.", syncNoStationsToast:"File loaded, but no stations found — check the format", syncUpdatedToast:"Station list updated", syncParseErrorToast:"Error processing the file", addedStationsSummary:"Saved stations", otherParamsSummary:"Other parameters (read only)", cancelWord:"Cancel", iconChangedToast:"Icon changed", clearHistoryConfirm:"Clear the entire song history?", clearFavoritesConfirm:"Clear all liked songs?", favoritesCleared:"Favorites cleared", deleteStationConfirm:"Delete station «{name}»?", messageUnderTitleLabel:"Text under the song title", manualTrackTitleLabel:"Manual track title", stopWordsLabel:"Stop-words in the song title", manualWord:"manually", stopWordsPlaceholder:"reklama, autopromocja, ...", backupSearchLabel:"Backup search", backupSearchPlaceholder:"https://streamurl.link/", chooseIconForStation:"Choose an icon for the station:", copyFailedToast:"Couldn't copy", historyCleared:"History cleared", statsResetToast:"Listening stats reset", connOffline:"No internet connection", connRetrying:"Station connection lost · attempt {n}/{max}", connSlow:"Station not responding · attempt {n}/{max}", connFailed:"Couldn't restore the stream — press ⟳ to try again", streamLostRetrying:"Stream lost — attempting to reconnect ", offlineToast:"No network — I will resume the stream as soon as it is back", onlineToast:"Network is back — reconnecting", devErrLogTitle:"Saved errors", recoverFailedToast:"Couldn't recover the stream", storageFullToast:"Can't save settings — browser storage is full", sleepTimerStoppedToast:"Sleep timer: stopped", openSystemSoundSettingsToast:"Open your system sound settings manually", deletedToast:"Deleted", enterNameUrlToast:"Enter a name and link", simDropSentToast:"Dropout simulation sent", noStationsInFileToast:"No stations found in the file", addedToast:"Added: ", cantReadFileToast:"Couldn't read the file — check the format", searchingIconToast:"Searching for icon...", iconUploadedToast:"Icon uploaded", iconRemovedToast:"Icon removed", noSuccessfulSyncToast:"No successful sync yet to restore from", stationNotInSyncToast:"Station not found in the last sync", restoredFromSyncToast:"Restored from the last successful sync", noSourceToast:"No source to detect from", titleNotFoundToast:"Couldn't find the song title", savedToast:"Saved: ", sessionUsageResetToast:"Session usage reset", updatingToast:"Updating...", updatedWord:"updated", stationExistsToast:"This station is already in the list", chooseThemeTitle:"Choose a color theme", confirmWord:"Done", searchingSongTitleToast:"Searching for the song title...", messagePlaceholder:"message text", manualTrackPlaceholder:"manual track title", lastSuccessLabel:"last succeeded", iconNotFoundToast:"Couldn't find an icon", iconWord:"Icon", chooseOptionToast:"Choose an option", iconUrlPromptLabel:"Icon address:", iconFetchShort:"find", iconUrlApply:"Paste icon URL", httpsFirstLabel:"Try http → https directly first, instead of the proxy", prevNextLabel:"Show station switch buttons", refreshWord:"refresh", menuWord:"menu", shareWord:"Share", muteWord:"sound", prevStationWord:"previous station", playWord:"play", nextStationWord:"next station", stopWord:"stop", resetWord:"reset", prevPageWord:"Previous page", nextPageWord:"Next page", uploadWord:"Upload", removeWord:"Remove", tooltipReload:"Restart the stream", tooltipMenu:"Menu: stations and settings", tooltipStop:"Stop and reset", tooltipPrevStation:"Previous station", tooltipNextStation:"Next station", tooltipShare:"Share the station", tooltipMute:"Turn sound on / off", iconManualSearchPlaceholder:"or type a station name manually",
-    tabOptions:"Options", sortDefault:"Custom order", sortAsc:"Alphabetical (A-Z)", sortDesc:"Alphabetical (Z-A)", tabStations:"Stations", hoverPreviewLabel:"Hover tooltip with current song",
+  en: { shareSyncChunkNote:"QR codes — one per part of the list (scan them one by one). The link below contains all stations at once.", shareSyncPart:"Part {i} of {n}", shareSyncLinkAria:"Sync link", hsTitle:"User statistics", hsBackToStats:"← Statistics", hsLoading:"Loading…", hsLoadFail:"Couldn't load statistics", hsTotalToday:"Total today", hsUniqToday:"Unique today", hsUniq7:"Unique in 7 days", hsUniqPeriod:"Unique for period", hsPingsNote:"pings: {n}", hsLast7Card:"Last 7 days", hsPeriodNote:"All sections below (except the “Last 7 days” chart) cover: {p}", hsPwaApp:"As an app (PWA)", hsPwaBrowser:"In browser (URL)", hsP7:"7 days", hsP30:"30 days", hsP90:"90 days", hsPAll:"All time", hsPeriodCard:"For period", hsSince:"since {d}", hsToday:"Today", hsYesterday:"Yesterday", hsSecDays:"Last 7 days", hsSecHours:"By hour", hsSecDow:"Days of week", hsSecSession:"Session length (how long they listen at once)", hsSecDevices:"Devices", hsSecPwa:"Install type", hsSecOs:"OS", hsSecBrowsers:"Browsers", hsSecLangs:"Languages", hsSecCountries:"Countries", hsSecCities:"Cities", hsSecAsn:"Providers (ASN)", hsSecNet:"Network", hsSecErrs:"Stream drops per session", hsSecStations:"Stations", hsSecNs:"Stations per user", hsSecTheme:"Theme", hsOtherBrowser:"Other", hsOtherOs:"Other", hsDevMobile:"Phone", hsDevTablet:"Tablet", hsDevDesktop:"Computer", hsNetEth:"Wired (Ethernet)", hsNetMobile:"Mobile", hsYandex:"Yandex Browser", hsDow:"Mon,Tue,Wed,Thu,Fri,Sat,Sun", hsSess0:"under 1 h", hsSess1:"1–2 h", hsSess2:"2–3 h", hsSess3:"3–4 h", hsSess4:"4–8 h", hsSess5:"8+ h", moreWord:"More", appName:"my radio", installBanner:"Install the app", installIosTitle:"Install on iPhone / iPad", installIosText:"1. Tap the Share button (square with an up arrow) in your browser.\n2. Choose “Add to Home Screen”.\n3. Tap “Add”.", installOk:"Got it", stationFilterPh:"Search my stations", stationFilterEmpty:"Nothing found", versionChecking:"Checking for updates…", versionLatest:"You have the latest version", versionCheckFail:"Couldn't check for updates", versionNewBtn:"New version {v} available — tap to update", pipWord:"Always-on-top mini player",copyTip:"Copy",colorAutoBtn:"Auto from icon", colorAutoFailToast:"Couldn't detect a color from the icon", chooseStation:"Choose a station below", buffering:"Buffering...", playPrompt:"Press play to continue", noUrl:"No link yet — add it in the menu", copied:"Copied", copiedSongName:"Song name copied", linkCopiedToast:"Link copied", stopped:"Choose a station below", cantPlay:"Could not play the stream", streamUrlPlaceholder:"Stream link", stationIconAlt:"station icon", resetAllConfirmText:"Really reset everything?", resetStatsConfirmText:"Really reset statistics?", historyExportedToast:"History exported", resetDoneToast:"Reset to factory settings — reloading...", versionLabel:"Version", bitrateLabel:"Bitrate", kbUnit:"KB", syncStatusOk:"success ", syncStatusFail:"error ", syncLoadFailToast:"Couldn't load the file — even via backup proxies. Still retrying in the background.", syncNoStationsToast:"File loaded, but no stations found — check the format", syncUpdatedToast:"Station list updated", syncParseErrorToast:"Error processing the file", addedStationsSummary:"Saved stations", otherParamsSummary:"Other parameters (read only)", cancelWord:"Cancel", iconChangedToast:"Icon changed", clearHistoryConfirm:"Clear the entire song history?", clearFavoritesConfirm:"Clear all liked songs?", favoritesCleared:"Favorites cleared", deleteStationConfirm:"Delete station «{name}»?", messageUnderTitleLabel:"Text under the song title", manualTrackTitleLabel:"Manual track title", stopWordsLabel:"Stop-words in the song title", manualWord:"manually", stopWordsPlaceholder:"reklama, autopromocja, ...", backupSearchLabel:"Backup search", backupSearchPlaceholder:"https://streamurl.link/", chooseIconForStation:"Choose an icon for the station:", copyFailedToast:"Couldn't copy", historyCleared:"History cleared", statsResetToast:"Listening stats reset", connOffline:"No internet connection", connRetrying:"Station connection lost · attempt {n}/{max}", connSlow:"Station not responding · attempt {n}/{max}", connFailed:"Couldn't restore the stream — press ⟳ to try again", streamLostRetrying:"Stream lost — attempting to reconnect ", offlineToast:"No network — I will resume the stream as soon as it is back", onlineToast:"Network is back — reconnecting", devErrLogTitle:"Saved errors", recoverFailedToast:"Couldn't recover the stream", storageFullToast:"Can't save settings — browser storage is full", sleepTimerStoppedToast:"Sleep timer: stopped", openSystemSoundSettingsToast:"Open your system sound settings manually", deletedToast:"Deleted", enterNameUrlToast:"Enter a name and link", simDropSentToast:"Dropout simulation sent", noStationsInFileToast:"No stations found in the file", addedToast:"Added: ", cantReadFileToast:"Couldn't read the file — check the format", searchingIconToast:"Searching for icon...", iconUploadedToast:"Icon uploaded", iconRemovedToast:"Icon removed", noSuccessfulSyncToast:"No successful sync yet to restore from", stationNotInSyncToast:"Station not found in the last sync", restoredFromSyncToast:"Restored from the last successful sync", noSourceToast:"No source to detect from", titleNotFoundToast:"Couldn't find the song title", savedToast:"Saved: ", sessionUsageResetToast:"Session usage reset", updatingToast:"Updating...", updatedWord:"updated", stationExistsToast:"This station is already in the list", chooseThemeTitle:"Choose a color theme", confirmWord:"Done", searchingSongTitleToast:"Searching for the song title...", messagePlaceholder:"message text", manualTrackPlaceholder:"manual track title", lastSuccessLabel:"last succeeded", iconNotFoundToast:"Couldn't find an icon", iconWord:"Icon", chooseOptionToast:"Choose an option", iconUrlPromptLabel:"Icon address:", iconFetchShort:"find", iconUrlApply:"Paste icon URL", httpsFirstLabel:"Try http → https directly first, instead of the proxy", prevNextLabel:"Show station switch buttons", refreshWord:"refresh", menuWord:"menu", shareWord:"Share", muteWord:"sound", prevStationWord:"previous station", playWord:"play", nextStationWord:"next station", stopWord:"stop", resetWord:"reset", prevPageWord:"Previous page", nextPageWord:"Next page", uploadWord:"Upload", removeWord:"Remove", tooltipReload:"Restart the stream", tooltipMenu:"Menu: stations and settings", tooltipStop:"Stop and reset", tooltipPrevStation:"Previous station", tooltipNextStation:"Next station", tooltipShare:"Share the station", tooltipMute:"Turn sound on / off", iconManualSearchPlaceholder:"or type a station name manually",
+    tabOptions:"Options", sortDefault:"Custom order", sortAsc:"Alphabetical (A-Z)", sortDesc:"Alphabetical (Z-A)", tabStations:"Stations", hoverPreviewLabel:"Song title on mouse hover over station buttons", adaptiveThemeLabel:"Adaptive theme", festiveLabel:"Festive mood 🎄", adaptiveThemeHint:"The background follows the current station's logo.",
 tabSync:"Sync", tabSyncLong:"Synchronization", tabStats:"Statistics", tabStatsShort:"Statistics", tabAdvanced:"Advanced", airplayWord:"AirPlay", castWord:"Google Cast", castConnectedToast:"Casting to «{name}»", castEndedToast:"Casting stopped", castFailToast:"Chromecast could not play this stream", newIconLabel:"Icon", desktopStationHint:"Right-click a station to edit; drag a station to reorder.", autoSwitchTitle:"Automatic station switch", autoSwitchLabel:"Switch to another station on error", autoSwitchToast:"Station «{from}» is not responding (internet is fine) — switched to «{name}»", autoSwitchBackToast:"Station «{name}» works again — switching back", foldersTitle:"Station folders", foldersLabel:"Group stations into folders", newFolderBtn:"New folder", folderNamePh:"Folder name", folderDefaultName:"Folder", noFolderWord:"No folder", folderFieldLabel:"Folder", renameFolderTip:"Rename folder", deleteFolderTip:"Delete folder (stations are kept)", stationListExportSummary:"Export/Import stations", search:"Search", longPressHint:"Long-press a station and drag to reorder.", longPressHintReorder:"Long-press a station to edit (dragging is off).", gridLongPressEditLabel:"Long-press to edit station",
     syncEnableLabel:"Link between the app and the server", syncFileDesc:"Link to the file that stations and the settings below are pulled from the server.", notSynced:"not synced yet",
     langTitle:"Language", themeTitle:"Theme", centerElementTitle:"Center element", vizShowLabel:"Audio visualizer", vizLogoLabel:"Show logo", pulseShowLabel:"Pulsing circle", logoShowLabel:"Station logo", 
     wakeLockLabel:"Keep screen on while playing", devForceLandscapeLabel:"Force landscape layout", devForcePortraitLabel:"Force portrait layout", forceTouchModeLabel:"Side settings panel", scaleTitle:"Interface scale", scaleHint:"Size of buttons and fonts on the main screen", forceDesktopModeLabel:"Compact settings window", swipeLabel:"Swipe to change stations",
     sleepLabel:"Sleep timer",
-    visualsTitle:"Visuals & appearance", devLogsTitle:"Recent logs", devLogsCopy:"Copy", devLogsClear:"Clear", devLogsEmpty:"Nothing yet", devLogsCopied:"Logs copied", devModeLabel:"Developer mode", visitorCounterLabel:"Count visits (counter)", visitorLegacyCounterLabel:"Use legacy counter (countapi)", realVizLabel:"Turn off pseudo-visualizer", blackWhiteLabel:"Colored station buttons", devToastsLabel:"Show event log popups", hideCapsLabel:"Turn off extra visualizer effects", showVolIOSLabel:"Show volume slider on iOS", forceProxyLabel:"Always use CORS proxy", altStationStyleLabel:"Rounded station buttons", powerSaveLabel:"Power saving", simDropLabel:"Simulate stream drop", autoThemeLabel:"Automatic theme switching", autoThemeDevice:"By device theme", autoThemeTime:"By time of day (Warsaw)", statsSpoiler:"Listening statistics", resetStatsLabel:"Reset statistics", session:"session", totalAllStations:"All stations combined", showMoreStats:"Show {n} more", newVersionAvailable:"A new app version is available", updateNowBtn:"Update", updateHideBtn:"Hide", reserveSearchHint:"If a station could not be found automatically: go to {site}, find the station, and paste its name and link below.", findStationOn:"Find a station on: {site} ↗",
+    visualsTitle:"Visuals & appearance", devLogsTitle:"Recent logs", devLogsCopy:"Copy", devLogsClear:"Clear", devLogsEmpty:"Nothing yet", devLogsCopied:"Logs copied", devModeLabel:"Developer mode", visitorCounterLabel:"Count visits (counter)", visitorLegacyCounterLabel:"Use legacy counter (countapi)", realVizLabel:"Turn off pseudo-visualizer", blackWhiteLabel:"Colored station buttons", devToastsLabel:"Show event log popups", hideCapsLabel:"Turn off extra visualizer effects", showVolIOSLabel:"Show volume slider", forceProxyLabel:"Always use CORS proxy", altStationStyleLabel:"Rounded station buttons", powerSaveLabel:"Power saving", simDropLabel:"Simulate stream drop", autoThemeLabel:"Automatic theme switching", autoThemeDevice:"By device theme", autoThemeTime:"By time of day (Warsaw)", statsSpoiler:"Listening statistics", resetStatsLabel:"Reset statistics", session:"session", totalAllStations:"All stations combined", showMoreStats:"Show {n} more", newVersionAvailable:"A new app version is available", updateNowBtn:"Update", updateHideBtn:"Hide", reserveSearchHint:"If a station could not be found automatically: go to {site}, find the station, and paste its name and link below.", findStationOn:"Find a station on: {site} ↗",
     contactLabel:"Contact the developer", usedThisSession:"Used this session", resetDefaultsLabel:"Reset to factory settings", minutesWord:"min", sleepUntil:"until", sleepCustom:"Custom…", visitorsToday:"Today", visitorsTotal:"Total", visitorsUnavailable:"Visits: unavailable", appDataSize:"App data", loading:"...", exportBtn:"Export all", importBtn:"Import all", restoreDefault:"Reset to file version", manualStationsQ:"Keep stations and liked songs?", keepManual:"Yes, keep them", removeManual:"No, full reset", searchNewStations:"Search for new stations", editTitle:"Edit station", filterAnyGenre:"Any genre", filterAnyCountry:"Any country", editSectionBasic:"Basic info", editSectionIcon:"Icon & info", editSectionTrack:"Now-playing title",
     etOff:"Off (station name)", etAdmin:"From the admin server (if available)", etManual:"Manually, by link", etIcy:"Automatically from the stream (ICY)", etIcyHint:"The title will be read from the station's own audio stream metadata — no separate link needed.",
     save:"Save", deleteStation:"Delete", phUrl:"Direct stream link (https://...)", phSearch:"Search radio-browser.info",
@@ -2825,6 +2935,11 @@ const THEMES = [
   { id:"neuSageDark", name:{uk:"Neo Шавлія темна",en:"Neo Sage Dark",pl:"Neo Szałwia ciemna"}, pair:"neuSage", row:"dark", darkRow:true, bg:["#252824","#232623","#212422","#1f211f","#1d1f1d","#1b1d1b"], accent:"#95a692", attn:"#c99a7f", modalBg:"#252824", modalText:"#cdd6cb", neumorphic:true, neuShadowDark:"rgba(0,0,0,0.6)", neuShadowLight:"rgba(255,255,255,0.05)", neuSurface:"#2b2e2a", neuIconSurface:"#191b18" },
   { id:"neuAzureDark", name:{uk:"Neo Лазур темна",en:"Neo Azure Dark",pl:"Neo Lazur ciemny"}, pair:"neuAzure", row:"dark", darkRow:true, bg:["#19242e","#18222c","#17202a","#161f28","#141d27","#131b25"], accent:"#7399bc", attn:"#e0a24f", modalBg:"#19242e", modalText:"#c9def0", neumorphic:true, neuShadowDark:"rgba(0,0,0,0.6)", neuShadowLight:"rgba(255,255,255,0.06)", neuSurface:"#1d2934", neuIconSurface:"#0f161e" }
 ];
+// Адаптивна тема: за основу — ненеоморфна «Класична», фон прозорий (малює #adaptiveBg), без неоморфних елементів.
+const ADAPTIVE_THEME = Object.assign({}, THEMES[0], { id: "adaptive", name: { uk: "Адаптивна", en: "Adaptive", pl: "Adaptacyjny" }, neumorphic: false, darkRow: false, headerBg: "#10131f", modalBg: "#14161d", modalBtn: "#5a6072" });
+function adaptiveOn() { return !!(typeof state !== "undefined" && state && state.settings && state.settings.adaptiveTheme); }
+function activeTheme() { return adaptiveOn() ? ADAPTIVE_THEME : (THEMES.find(x => x.id === state.settings.theme) || THEMES[0]); }
+
 const SWATCHES = ["#4a8a4a","#c0562e","#3d6d94","#6b7d3d","#c99a2e","#4a5b94","#39827d","#543784","#893b7d","#95435d","#7e3a81","#3f9a76","#518a3c","#973c46","#409661","#7a408c","#494297","#45899b","#66893f","#9e9645"];
 
 // Схід/захід сонця рахуємо локально (формули NOAA) на кожен виклик — без мережі і без кешу, який старів би
@@ -2934,8 +3049,139 @@ function wantsDarkByTime() {
   if (t.polar) return t.polar === "night";
   return now < t.sunrise || now > t.sunset;
 }
+// ===================== Адаптивна тема: фон із лого станції =====================
+// Фон — градієнт з головного кольору лого станції (темний і приглушений, за будовою близький до темних тем).
+// Без лого / без кольору — стабільний випадковий відтінок (сіємо від назви станції).
+const AB = { cur: 0, key: "", token: 0 };
+const AB_HUE_MEMO = new Map();
+function abHash(str) { let h = 2166136261; for (let i = 0; i < str.length; i++) h = Math.imul(h ^ str.charCodeAt(i), 16777619); return h >>> 0; }
+function abRng(seed) { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+function abHexHsl(hex) {
+  const c = String(hex).replace("#", ""); if (c.length < 6) return null;
+  const r = parseInt(c.substr(0, 2), 16) / 255, g = parseInt(c.substr(2, 2), 16) / 255, b = parseInt(c.substr(4, 2), 16) / 255;
+  const mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn, l = (mx + mn) / 2; if (d < 0.02) return null;
+  let h; if (mx === r) h = ((g - b) / d + (g < b ? 6 : 0)); else if (mx === g) h = (b - r) / d + 2; else h = (r - g) / d + 4;
+  return { h: Math.round(h * 60) % 360, s: d / (1 - Math.abs(2 * l - 1)), l, h2: null };
+}
+// Світло-темний тон з обмеженням яскравості, щоб білий текст/іконки лишалися читабельними (жовті/зелені — темніші).
+function abHslToRgb(h, s, l) {
+  s /= 100; l /= 100;
+  const k = n => (n + h / 30) % 12, a = s * Math.min(l, 1 - l);
+  const f = n => l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1)));
+  return [f(0), f(8), f(4)];
+}
+function abLum(rgb) { const c = rgb.map(v => v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4)); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; }
+function abToneL(h, s, l, maxLum) { while (l > 18 && abLum(abHslToRgb(h, s, l)) > maxLum) l -= 2; return l; }
+function abSeedHue(seedStr) { return Math.floor(abRng(abHash(seedStr || "radio"))() * 360); }
+// Градієнт тієї ж будови, що й темні теми (6 зупинок: майже чорний верх → помітно світліший низ), але з відтінком лого.
+// Насиченість приглушена, а низ трохи світліший за темні теми, щоб колір лого ще читався.
+// Приглушена насиченість: спільна для градієнта фону й суцільної бічної панелі.
+function abSat(c) { return Math.min(46, Math.round(Math.max(35, Math.min(92, Math.round(c.s * 100))) * 0.6)); }
+function abModalColor(c) { return "hsl(" + c.h + " " + abSat(c) + "% 11%)"; }
+function abStops(c) {
+  const h = c.h, S = abSat(c), Lc = Math.max(32, Math.min(52, Math.round(c.l * 100)));
+  // Другий колір лише злегка зсуває відтінок донизу; без нього (або якщо він далеко, >90°) відтінок лишається точно як у лого.
+  let d = (c.h2 === null || c.h2 === undefined) ? 0 : (((c.h2 - h + 540) % 360) - 180);
+  d = Math.abs(d) > 90 ? 0 : Math.max(-45, Math.min(45, d));
+  const top = 12, bottom = Math.max(30, Math.min(40, Math.round(Lc * 0.62 + 8)));
+  const stops = [[0, 0, 0.9, 0], [22, 0.14, 0.9, 0], [45, 0.32, 0.95, 0.2], [68, 0.54, 1, 0.5], [85, 0.75, 1, 0.8], [100, 1, 1, 1]];
+  return stops.map(([pos, f, sf, t]) => {
+    const hh = Math.round((h + d * t + 360) % 360);
+    return [pos, "hsl(" + hh + " " + Math.round(S * sf) + "% " + Math.round(top + (bottom - top) * f) + "%)"];
+  });
+}
+function abColorGradient(c) { return "linear-gradient(180deg, " + abStops(c).map(([pos, col]) => col + " " + pos + "%").join(", ") + ")"; }
+// Точний домінантний колір лого: гістограма по 10° (згладжена), уточнення відтінку круговим середнім,
+// справжні насиченість і яскравість (раніше було лише 12 відер по 30° і фіксовані 42%/40%).
+function abAnalyze(px) {
+  const N = 36, bins = new Array(N).fill(0), pts = [];
+  for (let i = 0; i < px.length; i += 4) {
+    if (px[i + 3] < 200) continue;
+    const r = px[i] / 255, g = px[i + 1] / 255, b = px[i + 2] / 255, mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn;
+    if (d < 0.12 || l < 0.10 || l > 0.93) continue;
+    const chroma = 1 - Math.abs(2 * l - 1), sat = d / chroma;
+    let h; if (mx === r) h = ((g - b) / d + (g < b ? 6 : 0)); else if (mx === g) h = (b - r) / d + 2; else h = (r - g) / d + 4;
+    h = (h * 60) % 360;
+    const w = sat * chroma;
+    bins[Math.floor(h / 10) % N] += w; pts.push([h, sat, l, w]);
+  }
+  if (!pts.length) return null;
+  const sm = bins.map((_, i) => bins[(i + N - 1) % N] * 0.25 + bins[i] * 0.5 + bins[(i + 1) % N] * 0.25);
+  let p = 0; for (let i = 1; i < N; i++) if (sm[i] > sm[p]) p = i;
+  if (sm[p] < 2) return null; // безбарвне лого (біле/чорне/сіре)
+  const near = (center) => {
+    let sx = 0, sy = 0, ws = 0, ss = 0, ls = 0;
+    for (const [h, sat, l, w] of pts) {
+      let dh = Math.abs(h - center); if (dh > 180) dh = 360 - dh;
+      if (dh > 25) continue;
+      const a = h * Math.PI / 180; sx += Math.cos(a) * w; sy += Math.sin(a) * w; ws += w; ss += sat * w; ls += l * w;
+    }
+    if (!ws) return null;
+    return { h: Math.round(((Math.atan2(sy, sx) * 180 / Math.PI) + 360) % 360), s: ss / ws, l: ls / ws };
+  };
+  const main = near(p * 10 + 5); if (!main) return null;
+  let q = -1;
+  for (let i = 0; i < N; i++) { let dd = Math.abs(i - p); if (dd > N / 2) dd = N - dd; if (dd >= 6 && (q < 0 || sm[i] > sm[q])) q = i; }
+  let h2 = null;
+  if (q >= 0 && sm[q] >= sm[p] * 0.4) { const sec = near(q * 10 + 5); if (sec) h2 = sec.h; }
+  return { h: main.h, s: main.s, l: main.l, h2 };
+}
+async function abStationColor(s, fav) {
+  if (s && s.colorUserSet && s.color) { const c = abHexHsl(s.color); if (c) return c; }
+  if (!fav) return null;
+  if (AB_HUE_MEMO.has(fav)) return AB_HUE_MEMO.get(fav);
+  const tries = []; if (!fav.startsWith("data:")) tries.push(STREAM_PROXIES[0] + encodeURIComponent(fav)); tries.push(proxifyIconUrl(fav));
+  let px = null; for (const u of tries) { px = await loadIconPixels(u); if (px) break; }
+  if (!px) return null; // збій завантаження — не запам'ятовуємо
+  const r = abAnalyze(px);
+  AB_HUE_MEMO.set(fav, r); return r;
+}
+function abApplyPlay(hue) {
+  const app = document.getElementById("app"); if (!app) return;
+  if (hue === null || hue === undefined) { app.style.removeProperty("--abModal"); app.style.removeProperty("--abVol"); app.style.removeProperty("--abPlay"); app.style.removeProperty("--abPlayAttn"); app.style.removeProperty("--abAccent"); return; }
+  app.style.setProperty("--abAccent", "hsl(" + hue + " 37% " + abToneL(hue, 37, 44, 0.2) + "%)");
+  app.style.setProperty("--abPlay", "hsl(" + hue + " 41% " + abToneL(hue, 41, 26, 0.12) + "%)");
+  app.style.setProperty("--abPlayAttn", "hsl(" + hue + " 53% " + abToneL(hue, 53, 48, 0.26) + "%)");
+}
+function abApply(c) {
+  const box = document.getElementById("adaptiveBg"); if (!box) return;
+  abApplyPlay(c.h);
+  const app = document.getElementById("app"); if (app) { app.style.setProperty("--abModal", abModalColor(c)); app.style.setProperty("--abVol", abStops(c)[4][1]); }
+  const L = box.querySelectorAll(".abL"); const nxt = L[AB.cur ^ 1], old = L[AB.cur];
+  nxt.style.background = abColorGradient(c);
+  nxt.classList.add("on"); old.classList.remove("on");
+  AB.cur ^= 1;
+}
+function updateAdaptiveBg() {
+  const on = adaptiveOn();
+  document.documentElement.classList.toggle("adaptive-on", on);
+  if (!on) { AB.key = ""; AB.token++; abApplyPlay(null); return; }
+  const s = (typeof activeIndex === "number" && activeIndex >= 0 && state.stations[activeIndex]) || null;
+  const fav = (s && s.favicon && s.favicon !== DEFAULT_STATION_ICON && !isIconBroken(s.favicon)) ? s.favicon : "";
+  const key = (s ? stationKey(s) : "-") + "|" + fav + "|" + (s && s.colorUserSet ? s.color : "");
+  if (key === AB.key) return;
+  AB.key = key;
+  const token = ++AB.token;
+  const seed = s ? (s.fullName || s.name || "") : "radio";
+  (async () => {
+    let c = await abStationColor(s, fav);
+    if (token !== AB.token) return;
+    if (!c) c = { h: abSeedHue(seed), s: 0.62, l: 0.42, h2: null }; // безбарвне/без лого — стабільний випадковий відтінок
+    abApply(c);
+  })().catch(() => {});
+}
+// Поки адаптивна тема ввімкнена, вибір кольорової теми й автозміна теми неактивні.
+function updateAdaptiveLock() {
+  const on = adaptiveOn();
+  const els = [document.getElementById("themeRowLight"), document.getElementById("themeRowDark"), document.getElementById("autoThemeOptions")];
+  const tg = document.getElementById("autoThemeToggle");
+  if (tg) { tg.disabled = on; const line = tg.closest(".checkLine"); if (line) els.push(line); }
+  document.querySelectorAll("#autoThemeOptions input").forEach(i => { i.disabled = on; });
+  els.forEach(el => { if (el) el.classList.toggle("adaptiveLock", on); });
+}
+
 function applyAutoThemeIfNeeded() {
-  if (!state.settings.autoThemeEnabled) return;
+  if (!state.settings.autoThemeEnabled || adaptiveOn()) return;
   let wantDark;
   if (state.settings.autoThemeMode === "time") { const r = wantsDarkByTime(); if (r === null) return; wantDark = r; }
   else wantDark = wantsDarkByDevice();
@@ -2949,6 +3195,7 @@ function applyPsHtmlClasses() {
   try {
     document.documentElement.classList.toggle("ps-anim-off", psAnimOff());
     document.documentElement.classList.toggle("ps-blur-off", psBlurOff());
+    updateAdaptiveBg();
   } catch (e) {}
 }
 // «Аварійні вимикачі»: список з тегу <disabled_features> у Google-файлі (eq, realviz).
@@ -2966,6 +3213,22 @@ function applyDisabledFeatures() {
   if (hvRow) hvRow.classList.toggle("ffOff", isFeatureOff("hoverpreview"));
 }
 
+// ---- Анонімний ID пристрою (для підрахунку унікальних користувачів у статистиці) ----
+// Випадковий, нічого особистого не містить. Окремий ключ localStorage: не входить в state,
+// тому не потрапляє в експорт/синхронізацію (інакше два пристрої стали б одним "користувачем").
+// "Скинути до заводських" очищає localStorage повністю — тоді ID створиться заново.
+const DEVICE_ID_KEY = "myradio-did";
+function getDeviceId() {
+  try {
+    let id = localStorage.getItem(DEVICE_ID_KEY);
+    if (!id || !/^[A-Za-z0-9-]{8,64}$/.test(id)) {
+      id = (window.crypto && crypto.randomUUID) ? crypto.randomUUID()
+        : (Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 12) + Math.random().toString(36).slice(2, 12));
+      localStorage.setItem(DEVICE_ID_KEY, id);
+    }
+    return id;
+  } catch (e) { return ""; } // сховище недоступне (приватний режим) — пінг піде без ID
+}
 // ---- Healthcheck: тихий пінг раз на N хвилин ----
 let healthcheckTimer = null;
 let healthcheckKey = "";
@@ -3012,7 +3275,7 @@ function startHealthcheck() {
       } catch (e) { u.searchParams.set("pwa", "0"); }
 
       // Тема
-      u.searchParams.set("theme", state.settings.theme || "classic");
+      u.searchParams.set("theme", adaptiveOn() ? "adaptive" : (state.settings.theme || "classic"));
 
       // Кількість станцій
       u.searchParams.set("ns", String(state.stations.length || 0));
@@ -3042,6 +3305,10 @@ function startHealthcheck() {
           u.searchParams.set("sess", String(mins));
         }
       } catch (e) {}
+
+      // Анонімний ID пристрою: воркер за добу рахує кожен ID один раз (унікальні користувачі)
+      const did = getDeviceId();
+      if (did) u.searchParams.set("uid", did);
 
       // Уникнення кешу
       u.searchParams.set("_t", String(Date.now()));
@@ -3079,7 +3346,7 @@ function applyBrowserChromeColor(th) {
   } catch (e) {}
 }
 function applyTheme() {
-  const th = THEMES.find(x => x.id === state.settings.theme) || THEMES[0];
+  const th = activeTheme();
   const app = document.getElementById("app");
   app.classList.add("theme-switching");
   clearTimeout(window.__themeSwitchTimer);
@@ -3109,6 +3376,9 @@ function applyTheme() {
   }
   applyBrowserChromeColor(th);
   app.classList.toggle("neumorphic", !!th.neumorphic);
+  app.classList.toggle("adaptive", adaptiveOn());
+  updateAdaptiveLock();
+  updateAdaptiveBg();
   updateHideCapsRow();
   // Після зміни теми (неоморфна ↔ звичайна) розмір лого над візуалізатором треба перерахувати.
   requestAnimationFrame(() => { try { if (typeof refitStageCenter === "function") refitStageCenter(); } catch (e) {} });
@@ -3259,7 +3529,7 @@ const DEFAULT_CONTACT_EMAIL = "tsuand@gmail.com";
 // Сторінка, що відкривається кліком на підпис автора; можна замінити тегом <author_site> у Google-файлі.
 const DEFAULT_AUTHOR_SITE = "https://github.com/MojeRadio/MojeRadio.github.io";
 // УВАГА: версія вказується у ДВОХ місцях — тут і в тексті «Версія …» (#versionLine) у HTML. Міняти обидва.
-const APP_VERSION = "3.57";
+const APP_VERSION = "3.60";
 // Проксі для тексту/JSON (синк списку станцій, опитування назви треку тощо).
 // Твій воркер — завжди перший (швидший і стабільніший за публічні), решта — резервні.
 const DEFAULT_WORKER_BASE = "https://mojeradio-proxy.tsuand.workers.dev";
@@ -3471,7 +3741,8 @@ let state = {
     swipeEnabled: false, gridLongPressEdit: false, autoSwitchOnError: false, sleepEnabled: false, sleepMinutes: 30, showPrevNextButtons: true,
     psNoAnim: false, psNoBlur: false, psNoViz: false, psDebounceSave: false, httpsFirst: true, httpsFirstUserSet: false, contactEmailFromFile: "", disabledFeatures: [], healthcheckUrl: "", healthcheckInterval: 60, centerMode: "viz", vizShowLogo: true,
     forceTouchMode: false, forceDesktopMode: false,
-    hoverPreviewEnabled: true,
+    hoverPreviewEnabled: true, festiveOn: true, showVol: true,
+    adaptiveTheme: false, adaptiveNewSeen: false, festiveNewSeen: false, garlandMode: 0,
     overridePoll: false, pollMs: 5000,
     overrideMessage: false, messageShow: false, message: "",
     overrideManual: false, manualMode: false, manualSongName: "",
@@ -3890,6 +4161,119 @@ let longPressTimer = null;
 let longPressFired = false;
 let longPressMoveHandler = null;
 let reorderState = null;
+// ===== Анімація спойлерів (м'яке розкриття/закриття). Пропускається при вимкнених анімаціях / reduced-motion. =====
+function spNoAnim(el) {
+  return psAnimOff() || !el.animate || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+}
+function spZeroAlpha(c) {
+  return String(c).replace(/rgba?\(([^)]+)\)/, (m, v) => "rgba(" + v.split(",").slice(0, 3).map(x => x.trim()).join(",") + ",0)");
+}
+function spRun(el, frames, done) {
+  el._spBusy = true;
+  el.style.overflow = "hidden"; el.style.boxSizing = "border-box";
+  const a = el.animate(frames, { duration: 220, easing: "cubic-bezier(.4,0,.2,1)" });
+  let ended = false;
+  const end = () => { if (ended) return; ended = true; el.style.overflow = ""; el.style.boxSizing = ""; el._spBusy = false; el._spAnim = null; done(); };
+  a.onfinish = end; a.oncancel = end;
+  el._spAnim = a;
+}
+function animToggleDetails(d) {
+  if (d._spBusy) return;
+  const opening = !d.open;
+  const sum = d.querySelector(":scope > summary");
+  if (!sum || spNoAnim(d)) { d.open = opening; return; }
+  const closedH = sum.offsetHeight;
+  if (opening) {
+    d.open = true;
+    const cs = getComputedStyle(d);
+    const bg = cs.backgroundColor;
+    spRun(d, [
+      { height: closedH + "px", paddingTop: "0px", paddingBottom: "0px", backgroundColor: spZeroAlpha(bg) },
+      { height: d.offsetHeight + "px", paddingTop: cs.paddingTop, paddingBottom: cs.paddingBottom, backgroundColor: bg }
+    ], () => {});
+  } else {
+    const cs = getComputedStyle(d);
+    const bg = cs.backgroundColor;
+    const frames = [
+      { height: d.offsetHeight + "px", paddingTop: cs.paddingTop, paddingBottom: cs.paddingBottom, backgroundColor: bg },
+      { height: closedH + "px", paddingTop: "0px", paddingBottom: "0px", backgroundColor: spZeroAlpha(bg) }
+    ];
+    d.classList.add("closing");
+    spRun(d, frames, () => { d.open = false; d.classList.remove("closing"); });
+  }
+}
+document.addEventListener("click", (e) => {
+  const sum = e.target && e.target.closest && e.target.closest("details.animSpoiler > summary");
+  if (!sum) return;
+  e.preventDefault();
+  animToggleDetails(sum.parentElement);
+});
+// Те саме для блоків, що показуються/ховаються через display (ручне додавання станції, вибір мови).
+function animFields(el, open, finalize) {
+  if (spNoAnim(el)) { finalize(); return; }
+  const cs = getComputedStyle(el);
+  const full = el.offsetHeight, pt = cs.paddingTop, pb = cs.paddingBottom;
+  const shut = { height: "0px", paddingTop: "0px", paddingBottom: "0px", opacity: 0 };
+  const wide = { height: full + "px", paddingTop: pt, paddingBottom: pb, opacity: 1 };
+  spRun(el, open ? [shut, wide] : [wide, shut], finalize);
+}
+// ===== Блокування «гумового» ефекту країв екрана під час перетягування та роботи з повзунками =====
+function bounceLock() { document.documentElement.classList.add("noBounce"); }
+(function () {
+  const unlock = () => setTimeout(() => document.documentElement.classList.remove("noBounce"), 80);
+  ["pointerup", "pointercancel", "touchend", "touchcancel", "dragend", "drop"].forEach(ev => window.addEventListener(ev, unlock, true));
+  document.addEventListener("pointerdown", (e) => {
+    if (e.target && e.target.closest && e.target.closest('.dragHandle, input[type="range"], #stationsDots')) bounceLock();
+  }, true);
+})();
+// ===== Перетягування станції на кружечки сторінок (знизу головного екрана) =====
+function dotPageAt(x, y) {
+  const wrap = document.getElementById("stationsDots");
+  if (!wrap || wrap.classList.contains("hidden")) return -1;
+  const r = wrap.getBoundingClientRect();
+  if (y < r.top - 10 || y > r.bottom + 10) return -1;
+  let best = -1, bd = 1e9;
+  wrap.querySelectorAll(".dot").forEach(d => {
+    const b = d.getBoundingClientRect();
+    const dx = Math.abs(x - (b.left + b.width / 2));
+    if (dx < bd) { bd = dx; best = parseInt(d.dataset.page, 10); }
+  });
+  return bd <= 22 ? best : -1;
+}
+function setDotDragOver(p) {
+  document.querySelectorAll("#stationsDots .dot").forEach(d => d.classList.toggle("dragOver", p !== -1 && parseInt(d.dataset.page, 10) === p));
+}
+// Станція йде в кінець обраної сторінки. Повертає індекс для splice або -1 (та сама сторінка / порожня).
+function dotTargetIndex(from, p) {
+  const page = stationsEl.querySelectorAll(".stationsPage")[p];
+  if (!page) return -1;
+  if (page.querySelector('.stationBtn[data-index="' + from + '"]')) return -1;
+  const bs = page.querySelectorAll(".stationBtn[data-index]");
+  const last = bs[bs.length - 1];
+  if (!last) return -1;
+  const li = parseInt(last.dataset.index, 10);
+  return li < from ? li + 1 : li;
+}
+// Перегортає сітку станцій на сторінку p (під час перетягування станції на кружечок).
+function flipToPage(p) {
+  const pw = stationsEl.clientWidth;
+  if (!pw) return;
+  if (Math.round(stationsEl.scrollLeft / pw) === p) return;
+  dragPageCooldownUntil = Date.now() + DRAG_PAGE_COOLDOWN_MS;
+  animateStationsScrollTo(pw * p, DRAG_PAGE_ANIM_MS);
+}
+function applyStationMove(from, to) {
+  if (to < 0 || to === from) return;
+  const [removed] = state.stations.splice(from, 1);
+  state.stations.splice(to, 0, removed);
+  if (activeIndex === from) activeIndex = to;
+  else if (activeIndex > from && activeIndex <= to) activeIndex--;
+  else if (activeIndex < from && activeIndex >= to) activeIndex++;
+  saveState();
+  lastRenderedStationsSignature = null;
+  renderStations();
+  renderModalList();
+}
 let activeDragAbort = null;   // скасовує перетягування станції (копія під пальцем), коли відкривається редагування
 
 let reorderDragActive = false;
@@ -3919,6 +4303,7 @@ function armHoldToEdit(i, x0, y0, delayMs) {
   }, Math.max(200, delayMs || 1000));
 }
 function startReorderDrag(i, btn, startY) {
+  bounceLock();
   reorderDragActive = true;
   reorderState = { fromIndex: i, btn, currentIndex: i, startY };
   btn.classList.add("reordering");
@@ -3989,6 +4374,7 @@ function startReorderDrag(i, btn, startY) {
 // Перетягування станцій у СІТЦІ на дотикових пристроях (після довгого утримання): за пальцем їде копія кнопки,
 // ціль підсвічується, біля краю екрана сторінки перегортаються, на відпусканні станція ставиться на місце цілі.
 function startGridReorderDrag(i, btn, startX, startY) {
+  bounceLock();
   reorderDragActive = true;
   const appEl = document.getElementById("app");
   const rect = btn.getBoundingClientRect();
@@ -4018,6 +4404,7 @@ function startGridReorderDrag(i, btn, startX, startY) {
   stationsEl.classList.add("dragging-stations");
   dragPageCooldownUntil = 0;
   let curX = startX, curY = startY, done = false;
+  let dotSeen = -1, dotSince = 0;
   let edgeSince = 0, edgeSeen = 0; // коли палець зайшов у крайню зону (для затримки перекиду)
 
   const tick = () => {
@@ -4050,7 +4437,16 @@ function startGridReorderDrag(i, btn, startX, startY) {
         dragPageCooldownUntil = now + 300;
       }
     }
-    highlightDragTargetUnder(curX, curY);
+    const dp = dotPageAt(curX, curY);
+    setDotDragOver(dp);
+    if (dp !== -1) {
+      setDragHoverTarget(null);
+      if (dotSeen !== dp) { dotSeen = dp; dotSince = now; }
+      else if (now - dotSince >= 250) flipToPage(dp);
+    } else {
+      dotSeen = -1;
+      highlightDragTargetUnder(curX, curY);
+    }
   };
   const timer = setInterval(tick, 100);
   const onMove = (e) => {
@@ -4074,8 +4470,11 @@ function startGridReorderDrag(i, btn, startX, startY) {
     clearDragOverVisual();
     let toIdx = -1;
     if (apply) {
+      const dp = dotPageAt(curX, curY);
       const el = document.elementFromPoint(curX, curY);
-      const tb = el && el.closest && el.closest(".stationBtn[data-index]");
+      const tb = dp === -1 && el && el.closest && el.closest(".stationBtn[data-index]");
+      if (dp !== -1) toIdx = dotTargetIndex(i, dp);
+      else
       if (tb) toIdx = parseInt(tb.dataset.index, 10);
       else {
         const page = el && el.closest && el.closest(".stationsPage");
@@ -4193,6 +4592,13 @@ function updateForceViewRows() {
     rowDesktop.style.display = "none";
     cbTouch.checked = !!state.settings.forceTouchMode;
   }
+  // «Назва пісні при наведенні мишки» має сенс лише там, де є миша (той самий критерій, що в обробнику наведення).
+  const hoverRow = document.getElementById("hoverPreviewRow");
+  if (hoverRow) {
+    let hasMouse = false;
+    try { hasMouse = matchMedia("(hover: hover) and (pointer: fine)").matches; } catch (e) {}
+    hoverRow.style.display = hasMouse ? "" : "none";
+  }
   // Wake Lock живе у вкладці «Опції», перед сон-таймером. На тач-пристроях його видно завжди.
   const wakeBlock = document.getElementById("wakeLockBlock");
   if (wakeBlock) {
@@ -4253,7 +4659,7 @@ function updateHideCapsRow() {
 // На iOS слайдер гучності не працює — ховаємо, якщо у меню розробника не ввімкнено показ.
 function applyIOSVolRow() {
   try {
-    const hide = isIOSDevice && !state.settings.showVolIOS;
+    const hide = isIOSDevice ? !state.settings.showVolIOS : state.settings.showVol === false;
     const app = document.getElementById("app");
     if (app.classList.contains("ios-no-vol") === hide) return;
     app.classList.toggle("ios-no-vol", hide);
@@ -4374,6 +4780,7 @@ function clearDragHoverTarget() {
 
 function clearDragOverVisual() {
   clearDragHoverTarget();
+  setDotDragOver(-1);
 }
 
 function highlightDragTargetUnder(clientX, clientY) {
@@ -4506,6 +4913,33 @@ stationsEl.addEventListener("drop", (e) => {
   renderStations();
   renderModalList();
 });
+(function setupDotsDrop() {
+  const wrap = document.getElementById("stationsDots");
+  if (!wrap) return;
+  let flipTimer = null, flipSeen = -1;
+  const clearFlip = () => { clearTimeout(flipTimer); flipTimer = null; flipSeen = -1; };
+  wrap.addEventListener("dragover", (e) => {
+    if (dragSourceIndex === -1) return;
+    const p = dotPageAt(e.clientX, e.clientY);
+    setDotDragOver(p);
+    if (p !== -1) {
+      e.preventDefault(); e.dataTransfer.dropEffect = "move";
+      if (flipSeen !== p) { clearFlip(); flipSeen = p; flipTimer = setTimeout(() => flipToPage(p), 250); }
+    } else clearFlip();
+  });
+  wrap.addEventListener("dragleave", (e) => { if (!e.relatedTarget || !wrap.contains(e.relatedTarget)) { setDotDragOver(-1); clearFlip(); } });
+  wrap.addEventListener("drop", (e) => {
+    clearFlip();
+    if (dragSourceIndex === -1) return;
+    const p = dotPageAt(e.clientX, e.clientY);
+    setDotDragOver(-1);
+    if (p === -1) return;
+    e.preventDefault();
+    clearDragOverVisual();
+    dragPageCooldownUntil = 0;
+    applyStationMove(dragSourceIndex, dotTargetIndex(dragSourceIndex, p));
+  });
+})();
 function showToast(msg, ok, ms) {
   toastEl.classList.remove("ok");
   if (ok) {
@@ -4709,8 +5143,9 @@ function toggleFavorite(title) {
 function deleteStationFromList(st) {
   const i = state.stations.indexOf(st);
   if (i === -1) return;
+  quietStopIfActive(i);
   state.stations.splice(i, 1);
-  if (activeIndex === i) { activeIndex = -1; isPlaying = false; audioEl.pause(); updatePlayUI(); }
+  if (activeIndex === i) resetMainAfterActiveDeleted();
   else if (activeIndex > i) activeIndex--;
   markStationDeleted(st);
   saveState(); renderModalList(); renderStations(); updateSearchButtonsState();
@@ -5260,6 +5695,7 @@ function renderStations() {
       logoImg.src = wantedSrc;
     }
   }
+  updateAdaptiveBg();
 
   // Формула вище — лише наближення за загальною кількістю станцій. Коли на сторінці багато рядів
   // (реального місця в stageWrap лишається мало), пульс/лого могли не влазити в фактично доступний
@@ -5289,11 +5725,11 @@ function renderStations() {
   // Marquee перераховується автоматично через MutationObserver на #stationTitle
   // (див. updateStationTitleMarquee) — ручний код тут більше не потрібен.
   
-  const curTheme = THEMES.find(x => x.id === state.settings.theme) || THEMES[0];
+  const curTheme = activeTheme();
   stationsEl.style.setProperty("--stationActiveTextColor", curTheme.id === "white" ? "#1a1a1a" : "#ffffff");
   if (!curTheme.neumorphic) stationsEl.style.setProperty("--dashColor", curTheme.id === "white" ? "rgba(26,26,26,0.5)" : "rgba(255,255,255,0.5)");
   const stationsSignature = JSON.stringify({
-    ids: state.stations.map(s => s.name + "|" + s.url + "|" + (s.favicon ? "1" : "0") + "|" + (s.fullName || "")),
+    ids: state.stations.map(s => s.name + "|" + s.url + "|" + (s.favicon ? "1" : "0") + "|" + (s.fullName || "") + "|" + (s.color || "")),
     isListView, altStyle: !!state.settings.altStationStyle,
     dragDrop: !!(state.settings.dragDrop && !isTouchDevice),
     blackWhite: !!state.settings.blackWhiteStations,
@@ -5546,7 +5982,7 @@ function renderStations() {
     plus.className = "stationBtn plusTile";
     plus.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>';
     if (!isNeuRender) plus.style.color = curTheme.id === "white" ? "#1a1a1a" : "#ffffff";
-    plus.onclick = () => { openModal(); switchTab("stations"); };
+    plus.onclick = openAddStationFocus;
     appendToGrid(plus);
   } else if (isListView) {
     const plus = document.createElement("button");
@@ -5554,7 +5990,7 @@ function renderStations() {
     plus.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>';
     plus.style.justifyContent = 'center';
     if (!isNeuRender) plus.style.color = curTheme.id === "white" ? "#1a1a1a" : "#ffffff";
-    plus.onclick = () => { openModal(); switchTab("stations"); };
+    plus.onclick = openAddStationFocus;
     stationsEl.appendChild(plus);
   }
   updateGridScrollLimit();
@@ -7509,6 +7945,23 @@ function releasePausedStream() {
   devLog("Пауза затяглась — потік закрито, Play почне заново");
 }
 
+// Видалили станцію, що зараз грає: зупиняємо її як звичайну паузу (без «помилки обриву»), а за мить повністю закриваємо потік.
+// Викликається ДО видалення зі списку (doUserPauseNow читає адресу активної станції).
+// Після видалення станції, що грала: головний екран «забуває» її (назва в шапці, рядок треку, сповіщення в шторці, опитування треку).
+function resetMainAfterActiveDeleted() {
+  activeIndex = -1;
+  try { stopTrackPolling(); } catch (e) {}
+  trackInfo.textContent = t("chooseStation");
+  const st = document.getElementById("stationTitle"); if (st) st.textContent = t("appName");
+  try { updateMediaSession("", "", "", false); } catch (e) {}
+  updatePlayUI();
+}
+function quietStopIfActive(i) {
+  if (activeIndex !== i) return;
+  try { doUserPauseNow(); } catch (e) {}
+  setTimeout(() => { if (!isPlaying && activeIndex === -1) releasePausedStream(); }, FADE_OUT_MS + 250);
+}
+
 function canResumePausedStream(url) {
   if (isFeatureOff("softpause")) return false;
   if (!pausedStreamAlive || pausedUrl !== url) return false;
@@ -8065,6 +8518,7 @@ function selectStation(i, revealPage, fromAuto) {
   activeIndex = i;
   state.lastStationKey = stationKey(s);
   saveState();
+  updateAdaptiveBg();
   stationTitle.textContent = (s.fullName || s.name).toLowerCase();
   trackInfo.textContent = t("buffering");
   // Оновлюємо медіа-сповіщення одразу, ще до старту нового потоку — інакше воно встигає
@@ -9086,6 +9540,8 @@ function loadIconPixels(url) {
     setTimeout(() => finish(null), 6000);
   });
 }
+const COLOR_ALGO = "|h2"; // змінюється разом з алгоритмом кольору станції — тоді авто-кольори перераховуються один раз
+function iconColorKey(url) { return url + COLOR_ALGO; }
 async function colorFromIconUrl(url) {
   if (!url || url === "null" || url === "undefined" || url === DEFAULT_STATION_ICON) return null;
   if (isIconBroken(url)) return null; // <-- ДОДАТИ ЦЕЙ РЯДОК
@@ -9112,7 +9568,8 @@ async function colorFromIconUrl(url) {
   let best = -1, bv = 0;
   bins.forEach((v, i) => { if (v > bv) { bv = v; best = i; } });
   if (best < 0 || bv < 3) return "";
-  const hue = best * 30 + 15;
+  const fine = abAnalyze(px); // точний відтінок — той самий, що бере адаптивний фон
+  const hue = fine ? fine.h : best * 30 + 15;
   return hslToHex(hue, 0.42, 0.40);
 }
 let logoColorRunning = false;
@@ -9120,12 +9577,12 @@ async function colorizeStationsFromLogos() {
   if (logoColorRunning) return;
   logoColorRunning = true;
   try {
-    const list = state.stations.filter(s => s.favicon && s.favicon !== DEFAULT_STATION_ICON && !s.colorUserSet && s.colorIconKey !== s.favicon);
+    const list = state.stations.filter(s => s.favicon && s.favicon !== DEFAULT_STATION_ICON && !s.colorUserSet && s.colorIconKey !== iconColorKey(s.favicon));
     let changed = false;
     for (const s of list) {
       const col = await colorFromIconUrl(s.favicon);
       if (col === null) continue;
-      s.colorIconKey = s.favicon;
+      s.colorIconKey = iconColorKey(s.favicon);
       if (col) s.color = col;
       changed = true;
     }
@@ -9167,7 +9624,7 @@ async function enrichSingleStation(station) {
   if (picked && !station.colorUserSet) {
     try {
       const col = await colorFromIconUrl(station.favicon);
-      if (col !== null) station.colorIconKey = station.favicon;
+      if (col !== null) station.colorIconKey = iconColorKey(station.favicon);
       if (col) station.color = col;
     } catch (e) {}
   }
@@ -9981,6 +10438,261 @@ document.getElementById("autoThemeToggle").onchange = (e) => {
   document.getElementById("autoThemeOptions").style.display = e.target.checked ? "block" : "none";
   applyAutoThemeIfNeeded();
 };
+// ===== Святковий настрій (1 грудня – 7 січня): сніг, замет на панелі гучності, гірлянда під шапкою =====
+const FESTIVE = { raf: 0, last: 0, w: 0, h: 0, ctx: null, cv: null, dc: null, flakes: [], capTimer: 0, gw: 0, cap: 0, lastTick: 0, holeEl: null, holeR: 14, sp: null, spNext: 0 };
+const FESTIVE_CAP_MS = 3600000;     // замет росте до максимуму за ~1 год ГРИ; при кожному перезапуску починається з нуля
+const FESTIVE_MELT_X = 2;           // на паузі замет тане вдвічі швидше, ніж росте
+function festivePlaying() { return (typeof audioState !== "undefined") && audioState === AUDIO_STATE.PLAYING; }
+function festiveKick() { if (!FESTIVE.raf && FESTIVE.ctx && !snowPaused() && (festivePlaying() || FESTIVE.flakes.some(f => !f.dead))) FESTIVE.raf = requestAnimationFrame(snowFrame); }
+function festivePeriod() { const d = new Date(), m = d.getMonth(); return m === 11 || (m === 0 && d.getDate() <= 7); }
+function festiveReduced() { try { return !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches); } catch (e) { return false; } }
+function snowPaused() { return document.hidden || psAnimOff() || festiveReduced(); }
+function festiveTop(cr) { // нижній край шапки в координатах canvas
+  const hb = document.getElementById("headerBand");
+  return hb ? Math.max(0, hb.getBoundingClientRect().bottom - cr.top) : 0;
+}
+function festiveHole(cr) { // прямокутник активної кнопки станції (сніг пролітає ПІД нею)
+  const a = document.querySelector("#stations .stationBtn.active");
+  if (!a) return null;
+  const r = a.getBoundingClientRect();
+  if (!r.width || !r.height) return null;
+  if (a !== FESTIVE.holeEl) { FESTIVE.holeEl = a; try { FESTIVE.holeR = parseFloat(getComputedStyle(a).borderTopLeftRadius) || 14; } catch (e) { FESTIVE.holeR = 14; } }
+  let L = r.left, T = r.top, R = r.right, B = r.bottom;
+  const sw = document.getElementById("stationsWrap");
+  if (sw) { const s = sw.getBoundingClientRect(); L = Math.max(L, s.left); T = Math.max(T, s.top); R = Math.min(R, s.right); B = Math.min(B, s.bottom); }
+  if (R <= L || B <= T) return null;
+  return { x: L - cr.left, y: T - cr.top, w: R - L, h: B - T, r: FESTIVE.holeR };
+}
+function snowResize() {
+  const cv = document.getElementById("snowCv"), app = document.getElementById("app");
+  if (!cv || !app) return;
+  const w = Math.round(app.clientWidth), h = Math.round(app.clientHeight);
+  if (!w || !h) return;
+  FESTIVE.cv = cv;
+  const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+  if (FESTIVE.w !== w || FESTIVE.h !== h) {
+    cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+    FESTIVE.ctx = cv.getContext("2d");
+    FESTIVE.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    FESTIVE.w = w; FESTIVE.h = h;
+    const top = festiveTop(cv.getBoundingClientRect());
+    const n = Math.max(25, Math.min(55, Math.round(w * h / 9000)));
+    FESTIVE.flakes = []; const pl = festivePlaying(); FESTIVE.wasPlaying = pl;
+    for (let i = 0; i < n; i++) {
+      const r = 0.8 + Math.pow(Math.random(), 2) * 1.9;
+      FESTIVE.flakes.push({ dead: !pl, x: Math.random() * w, y: top + Math.random() * Math.max(1, h - top), r, vy: 14 + r * 9 + Math.random() * 8, sway: 6 + Math.random() * 10, ph: Math.random() * 6.28, sp: 0.5 + Math.random() * 0.8, a: Math.min(0.9, 0.55 + r * 0.12) });
+    }
+  }
+}
+function snowFrame(ts) {
+  FESTIVE.raf = requestAnimationFrame(snowFrame);
+  if (!FESTIVE.last) FESTIVE.last = ts;
+  const el = ts - FESTIVE.last;
+  if (el < 33) return; // ~30 кадрів/с — достатньо для повільного снігу й економить батарею
+  FESTIVE.last = ts;
+  const ctx = FESTIVE.ctx, cv = FESTIVE.cv; if (!ctx || !cv) return;
+  const dt = Math.min(el, 100) / 1000;
+  const cr = cv.getBoundingClientRect(), top = festiveTop(cr), hole = festiveHole(cr);
+  // Сніг іде лише поки грає музика: після паузи нові сніжинки не з'являються, а ті, що в повітрі, дотрушують до замету
+  const playing = festivePlaying();
+  if (playing !== FESTIVE.wasPlaying) {
+    FESTIVE.wasPlaying = playing;
+    if (playing) for (const f of FESTIVE.flakes) if (f.dead) { f.dead = false; f.x = Math.random() * FESTIVE.w; f.y = top - f.r * 2 - Math.random() * (FESTIVE.h - top) * 0.6; }
+  }
+  if (!playing && !FESTIVE.flakes.some(f => !f.dead)) { ctx.clearRect(0, 0, FESTIVE.w, FESTIVE.h); snowStop(); return; }
+  // «Підлога» снігу — поверхня замету на панелі гучності (або низ екрана, якщо панелі немає, напр. у ландшафті)
+  if (!FESTIVE.dc) FESTIVE.dc = document.getElementById("snowDrift");
+  let hasD = false, dl = 0, dtp = 0;
+  if (FESTIVE.dc) { const d = FESTIVE.dc.getBoundingClientRect(); if (d.width > 0 && d.height > 0) { hasD = true; dl = d.left - cr.left; dtp = d.top - cr.top; } }
+  const clipBottom = hasD ? dtp + DRIFT_BASE + 1 : FESTIVE.h;
+  ctx.clearRect(0, 0, FESTIVE.w, FESTIVE.h);
+  ctx.save();
+  ctx.beginPath(); ctx.rect(0, top, FESTIVE.w, Math.max(0, clipBottom - top));
+  if (hole) { if (ctx.roundRect) ctx.roundRect(hole.x, hole.y, hole.w, hole.h, hole.r); else ctx.rect(hole.x, hole.y, hole.w, hole.h); ctx.clip("evenodd"); } else ctx.clip();
+  ctx.lineWidth = 0.6; ctx.strokeStyle = "rgba(60,80,110,0.28)"; // ледь помітний контур, щоб білий сніг був видно і на світлому фоні
+  for (const f of FESTIVE.flakes) {
+    if (f.dead) continue;
+    f.y += f.vy * dt; f.ph += f.sp * dt;
+    const fx = f.x + Math.sin(f.ph) * f.sway;
+    const floor = hasD ? dtp + driftSurf(fx - dl) : FESTIVE.h;
+    if (f.y + f.r >= floor) { if (playing) { f.y = top - f.r * 2; f.x = Math.random() * FESTIVE.w; } else f.dead = true; continue; } // торкнувся замету — зникає
+    ctx.beginPath(); ctx.arc(fx, f.y, f.r, 0, 6.2832);
+    ctx.fillStyle = "rgba(255,255,255," + f.a.toFixed(2) + ")"; ctx.fill(); ctx.stroke();
+  }
+  // Рідкісні блискітки: одна випадкова сніжинка коротко виблискує зіркою
+  if (!FESTIVE.sp || ts >= FESTIVE.sp.end) {
+    if (!FESTIVE.spNext) FESTIVE.spNext = ts + 1500;
+    if (ts >= FESTIVE.spNext && FESTIVE.flakes.length) {
+      const live = FESTIVE.flakes.filter(g => !g.dead && g.y > top);
+      let f = live.length ? live[Math.floor(Math.random() * live.length)] : null;
+      for (let k = 0; f && k < 2; k++) { const g = live[Math.floor(Math.random() * live.length)]; if (g.r > f.r) f = g; }
+      if (f)
+      FESTIVE.sp = { f, st: ts, end: ts + 800 }; FESTIVE.spNext = ts + 3000 + Math.random() * 6000;
+    }
+  }
+  if (FESTIVE.sp && ts < FESTIVE.sp.end && !FESTIVE.sp.f.dead) {
+    const sp = FESTIVE.sp, k = Math.sin((ts - sp.st) / 800 * Math.PI), x = sp.f.x + Math.sin(sp.f.ph) * sp.f.sway, y = sp.f.y, L = 3 + 7 * k;
+    ctx.fillStyle = "rgba(255,255,255," + (0.35 * k).toFixed(2) + ")"; ctx.beginPath(); ctx.arc(x, y, 3 + 3 * k, 0, 6.2832); ctx.fill();
+    ctx.strokeStyle = "rgba(255,255,255," + (0.95 * k).toFixed(2) + ")"; ctx.lineWidth = 1; ctx.lineCap = "round";
+    ctx.beginPath(); ctx.moveTo(x - L, y); ctx.lineTo(x + L, y); ctx.moveTo(x, y - L); ctx.lineTo(x, y + L);
+    const D = L * 0.55; ctx.moveTo(x - D, y - D); ctx.lineTo(x + D, y + D); ctx.moveTo(x - D, y + D); ctx.lineTo(x + D, y - D); ctx.stroke();
+  }
+  ctx.restore();
+}
+function snowStop() {
+  if (FESTIVE.raf) { cancelAnimationFrame(FESTIVE.raf); FESTIVE.raf = 0; }
+  FESTIVE.last = 0;
+  if (FESTIVE.ctx) FESTIVE.ctx.clearRect(0, 0, FESTIVE.w, FESTIVE.h);
+}
+// Зсув шару снігу разом з головним екраном при жесті до бокового меню (викликає applyMainShift).
+function festiveShift(v) {
+  const a = document.getElementById("snowCv");
+  if (a) a.style.translate = v;
+}
+// ---- Замет снігу на блоці гучності: росте за часом гри, неоднорідний, по боках плавно зменшується ----
+const DRIFT_H = 34, DRIFT_BASE = DRIFT_H - 4;
+const DRIFT = { w: 0, inset: -1, seed: null, lvl: -1, pts: null };
+function driftSurf(x) { // y поверхні замету в координатах його canvas (DRIFT_BASE, якщо замету ще немає)
+  const p = DRIFT.pts;
+  if (!p) return DRIFT_BASE;
+  const i = Math.max(0, Math.min(p.length - 1, Math.round(x / 6)));
+  return p[i][1];
+}
+function driftRender(lvl) {
+  const cv = document.getElementById("snowDrift"), vr = document.getElementById("volRow"), app = document.getElementById("app");
+  if (!cv || !vr) return;
+  // У неоморфних темах блок гучності заокруглений — замет робимо вужчим (відступ = радіус кута)
+  let inset = 0;
+  if (app && app.classList.contains("neumorphic")) { try { inset = Math.min(40, Math.max(0, Math.round(parseFloat(getComputedStyle(vr).borderTopLeftRadius) || 0))); } catch (e) {} }
+  const cssW = Math.round(vr.clientWidth) - 2 * inset; if (cssW < 40) return;
+  if (DRIFT.w !== cssW || DRIFT.inset !== inset || !DRIFT.seed) {
+    DRIFT.w = cssW; DRIFT.inset = inset; DRIFT.lvl = -1;
+    DRIFT.seed = []; for (let k = 0; k < 4; k++) DRIFT.seed.push({ f: 0.006 + Math.random() * 0.03 * (k + 1), p: Math.random() * 6.28, a: 1 / (k + 1.3) });
+  }
+  if (Math.abs(lvl - DRIFT.lvl) < 0.002) return;
+  DRIFT.lvl = lvl;
+  cv.style.left = inset + "px"; cv.style.width = cssW + "px";
+  const dpr = Math.min(window.devicePixelRatio || 1, 2), H = DRIFT_H, base = DRIFT_BASE, hMax = 22;
+  cv.width = Math.round(cssW * dpr); cv.height = Math.round(H * dpr);
+  const c = cv.getContext("2d"); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, cssW, H);
+  if (lvl <= 0.003) { DRIFT.pts = null; return; }
+  const amp = Math.pow(lvl, 0.8) * hMax, pts = [], env = [], skirt = 3.2;
+  let sum = 0; for (const o of DRIFT.seed) sum += o.a;
+  const edgeZone = Math.max(24, cssW * 0.32);
+  const xs = []; for (let x = 0; x < cssW; x += 6) xs.push(x); xs.push(cssW);
+  for (const x of xs) {
+    let n = 0; for (const o of DRIFT.seed) n += Math.sin(x * o.f + o.p) * o.a;
+    n = n / sum * 0.5 + 0.5;                                   // 0..1
+    let e = Math.max(0, Math.min(1, Math.min(x, cssW - x) / edgeZone)); e = e * e * (3 - 2 * e); // 0 на краях → «гірка»
+    pts.push([x, base - amp * e * (0.15 + 0.85 * n * n * (3 - 2 * n)) + Math.sin(x * 0.9 + n * 5) * 0.3 * e]); env.push(e);
+  }
+  DRIFT.pts = pts;
+  const path = () => {
+    c.beginPath(); c.moveTo(pts[0][0], pts[0][1]);
+    for (let i = 1; i < pts.length - 1; i++) { const mx = (pts[i][0] + pts[i + 1][0]) / 2, my = (pts[i][1] + pts[i + 1][1]) / 2; c.quadraticCurveTo(pts[i][0], pts[i][1], mx, my); }
+    c.lineTo(pts[pts.length - 1][0], pts[pts.length - 1][1]);
+    for (let i = pts.length - 1; i >= 0; i--) c.lineTo(pts[i][0], base + skirt * env[i]);
+    c.closePath();
+  };
+  c.save(); c.shadowColor = "rgba(20,35,60,0.35)"; c.shadowBlur = 3; c.shadowOffsetY = -0.5; path(); c.fillStyle = "#fff"; c.fill(); c.restore();
+  const g = c.createLinearGradient(0, base - amp - 2, 0, base + skirt + 1); g.addColorStop(0, "#ffffff"); g.addColorStop(0.55, "#eef4fb"); g.addColorStop(1, "#c9daec");
+  path(); c.fillStyle = g; c.fill();
+  c.lineWidth = 0.7; c.strokeStyle = "rgba(90,120,160,0.35)"; c.stroke();
+  // блиск снігу
+  c.fillStyle = "rgba(255,255,255,0.95)";
+  for (let k = 0; k < Math.round(cssW / 40); k++) { const x = Math.random() * cssW, p = pts[Math.min(pts.length - 1, Math.round(x / 6))]; c.fillRect(x, p[1] + 2 + Math.random() * Math.max(1, amp * 0.4), 1, 1); }
+}
+// Замет росте, поки грає радіо (стан лише в пам'яті — після перезапуску додатка починається з нуля)
+function festiveTick() {
+  const now = Date.now(); let dt = now - FESTIVE.lastTick; FESTIVE.lastTick = now;
+  if (dt < 0 || dt > 86400000) dt = 0;
+  const playing = festivePlaying();
+  if (playing) FESTIVE.cap = Math.min(FESTIVE_CAP_MS, FESTIVE.cap + dt);
+  else FESTIVE.cap = Math.max(0, FESTIVE.cap - dt * FESTIVE_MELT_X);   // на паузі замет поступово тане
+  driftRender(FESTIVE.cap / FESTIVE_CAP_MS);
+  festiveKick();
+}
+function garlandBuild() {
+  const g = document.getElementById("garland"); if (!g) return;
+  g.dataset.mode = String(state.settings.garlandMode || 0);
+  const w = Math.round(g.getBoundingClientRect().width);
+  if (!w || FESTIVE.gw === w) return;
+  FESTIVE.gw = w;
+  const n = Math.max(6, Math.round(w / 44)), step = w / n, cols = ["#ff4d4d", "#ffcf3f", "#52d273", "#4aa8ff", "#ff7ad9"];
+  let d = "M0 2", bulbs = "";
+  for (let i = 0; i < n; i++) {
+    d += " Q" + (i * step + step / 2).toFixed(1) + " 11 " + ((i + 1) * step).toFixed(1) + " 2";
+    const x = (i * step + step / 2).toFixed(1), c = cols[i % cols.length];
+    bulbs += '<g class="gb c' + (i % cols.length) + ' p' + (i % 2) + '" style="--rd:-' + (Math.random() * 5).toFixed(2) + 's;--rt:' + (2.8 + Math.random() * 2.7).toFixed(2) + 's"><rect x="' + (x - 1.4) + '" y="5.8" width="2.8" height="3" rx="0.7" fill="#2a2a2a"/><circle cx="' + x + '" cy="11.4" r="6" fill="' + c + '" opacity="0.32"/><circle cx="' + x + '" cy="11.4" r="2.9" fill="' + c + '"/></g>';
+  }
+  g.innerHTML = '<svg width="' + w + '" height="18" viewBox="0 0 ' + w + ' 18" aria-hidden="true"><path d="' + d + '" fill="none" stroke="rgba(20,20,20,0.65)" stroke-width="1.2"/>' + bulbs + '</svg>';
+}
+// Дотик до гірлянди перемикає режим миготіння (0–6), вибір запам'ятовується.
+document.addEventListener("click", (e) => {
+  const g = e.target && e.target.closest && e.target.closest("#garland");
+  if (!g) return;
+  const next = ((Number(state.settings.garlandMode) || 0) + 1) % 7;
+  state.settings.garlandMode = next;
+  g.dataset.mode = String(next);
+  saveState();
+});
+// Єдина точка синхронізації: період, налаштування, економія енергії, видимість вкладки.
+function festiveApply() {
+  const app = document.getElementById("app"); if (!app) return;
+  const per = festivePeriod(), on = per && state.settings.festiveOn !== false;
+  app.classList.toggle("snow-on", on);
+  app.classList.toggle("garland-on", on);
+  const blk = document.getElementById("festiveBlock");
+  if (blk) {
+    blk.style.display = per ? "block" : "none";
+    const a = document.getElementById("festiveToggle");
+    if (a) a.checked = state.settings.festiveOn !== false;
+  }
+  if (on) {
+    garlandBuild();
+    if (!FESTIVE.lastTick) FESTIVE.lastTick = Date.now();
+    festiveTick();
+    if (!FESTIVE.capTimer) FESTIVE.capTimer = setInterval(festiveTick, 1000);
+    snowResize();
+    if (snowPaused()) snowStop(); else festiveKick();
+  } else {
+    snowStop();
+    if (FESTIVE.capTimer) { clearInterval(FESTIVE.capTimer); FESTIVE.capTimer = 0; }
+  }
+}
+function festiveInit() {
+  const app = document.getElementById("app"), hb = document.getElementById("headerBand");
+  if (!app || document.getElementById("snowCv")) return;
+  const cv = document.createElement("canvas"); cv.id = "snowCv"; cv.setAttribute("aria-hidden", "true"); app.appendChild(cv);
+  if (hb) { const g = document.createElement("div"); g.id = "garland"; hb.appendChild(g); }
+  const vr = document.getElementById("volRow");
+  if (vr) {
+    const dr = document.createElement("canvas"); dr.id = "snowDrift"; dr.setAttribute("aria-hidden", "true"); vr.appendChild(dr);
+  }
+  try { localStorage.removeItem("mr_festive_v1"); } catch (e) {} // залишок старої версії
+  // Форма замету залежить від теми (заокруглений блок гучності) і ширини — перемальовуємо одразу, не чекаючи тіку
+  let dRaf = 0;
+  const dRedraw = () => { cancelAnimationFrame(dRaf); dRaf = requestAnimationFrame(() => { try { driftRender(FESTIVE.cap / FESTIVE_CAP_MS); } catch (e) {} }); };
+  new MutationObserver(dRedraw).observe(app, { attributes: true, attributeFilter: ["class"] });
+  if (vr && window.ResizeObserver) new ResizeObserver(dRedraw).observe(vr);
+  let rt = 0;
+  window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { FESTIVE.gw = 0; DRIFT.w = 0; festiveApply(); }, 250); });
+  document.addEventListener("visibilitychange", festiveApply);
+  setInterval(festiveApply, 30 * 60 * 1000); // перехід через 1 грудня / 8 січня без перезапуску
+  document.getElementById("festiveToggle").onchange = (e) => { state.settings.festiveNewSeen = true; updateFestiveNewBadge(); state.settings.festiveOn = e.target.checked; saveState(); festiveApply(); };
+  festiveApply();
+}
+// Плашка NEW біля «Святкового настрою» — так само: зникає назавжди після першого натискання на опцію.
+function updateFestiveNewBadge() { const b = document.getElementById("festiveNewBadge"); if (b) b.style.display = state.settings.festiveNewSeen ? "none" : "inline-block"; }
+// Плашка NEW біля «Адаптивної теми» зникає назавжди після першого натискання на опцію.
+function updateAdaptiveNewBadge() { const b = document.getElementById("adaptiveNewBadge"); if (b) b.style.display = state.settings.adaptiveNewSeen ? "none" : "inline-block"; }
+document.getElementById("adaptiveThemeToggle").onchange = (e) => {
+  state.settings.adaptiveNewSeen = true; updateAdaptiveNewBadge();
+  state.settings.adaptiveTheme = e.target.checked; saveState();
+  applyTheme(); renderStations();
+  try { renderThemeRow(); } catch (err) {}
+  if (!e.target.checked) applyAutoThemeIfNeeded();
+};
 document.getElementById("autoThemeDevice").onchange = () => { state.settings.autoThemeMode = "device"; saveState(); applyAutoThemeIfNeeded(); };
 document.getElementById("autoThemeTime").onchange = () => {
   state.settings.autoThemeMode = "time"; saveState();
@@ -10004,7 +10716,7 @@ function sunCityName(c) { const l = (state.settings && state.settings.language) 
 // Список міст і назва режиму «За часом доби» залежать від мови та вибраного міста
 function closeSunCityList() {
   const l = document.getElementById("sunCityList"), b = document.getElementById("sunCityBtn");
-  if (l) l.hidden = true;
+  if (l && !l.hidden && !l.classList.contains("out")) { l.classList.add("out"); setTimeout(() => { if (l.classList.contains("out")) { l.hidden = true; l.classList.remove("out"); } }, 150); }
   if (b) b.setAttribute("aria-expanded", "false");
 }
 function refreshSunCityUI() {
@@ -10036,7 +10748,7 @@ function refreshSunCityUI() {
   if (!btn || !list) return;
   btn.onclick = (e) => {
     e.stopPropagation();
-    if (!list.hidden) { closeSunCityList(); return; }
+    if (!list.hidden && !list.classList.contains("out")) { closeSunCityList(); return; }
     refreshSunCityUI();
     if (list.parentNode !== document.body) document.body.appendChild(list);
     { const cs = getComputedStyle(document.getElementById("app") || document.documentElement);
@@ -10044,7 +10756,7 @@ function refreshSunCityUI() {
       if (mb) list.style.setProperty("--modalbg", mb);
       if (mt) list.style.setProperty("--modaltext", mt);
       list.style.backgroundColor = mb || "#1c2340"; list.style.color = mt || "#fff"; }
-    list.hidden = false;
+    list.classList.remove("out"); list.hidden = false;
     btn.setAttribute("aria-expanded", "true");
     const r = btn.getBoundingClientRect(), h = Math.min(280, list.scrollHeight + 10), w = list.offsetWidth;
     const below = window.innerHeight - r.bottom - 8, above = r.top - 8;
@@ -10288,6 +11000,88 @@ document.getElementById("sleepMinutes").onchange = (e) => {
 document.getElementById("sleepMinutes").addEventListener("blur", () => setSleepListOpen(false));
 document.getElementById("sleepCustomInput").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); e.target.blur(); } });
 document.getElementById("sleepCustomInput").addEventListener("blur", applySleepCustom);
+
+// ===== Власні випадні списки (як «Часовий пояс») замість рідних <select>: Жанр, Країна, Таймер, Еквалайзер, Папка =====
+let csOpenFor = null;
+function csList() { let l = document.getElementById("csList"); if (!l) { l = document.createElement("div"); l.id = "csList"; l.setAttribute("role", "listbox"); l.hidden = true; document.body.appendChild(l); } return l; }
+function csClose() {
+  const l = document.getElementById("csList");
+  if (l && !l.hidden && !l.classList.contains("out")) { l.classList.add("out"); setTimeout(() => { if (l.classList.contains("out")) { l.hidden = true; l.classList.remove("out"); } }, 150); }
+  if (csOpenFor) { const o = csOpenFor; csOpenFor = null; o.btn.setAttribute("aria-expanded", "false"); try { if (o.onClose) o.onClose(); } catch (e) {} }
+}
+function enhanceSelect(sel, opts) {
+  if (!sel || sel._cs) return;
+  opts = opts || {}; sel._cs = true;
+  const btn = document.createElement("button");
+  btn.type = "button"; btn.className = "csBtn"; btn.dataset.for = sel.id;
+  btn.setAttribute("aria-haspopup", "listbox"); btn.setAttribute("aria-expanded", "false");
+  btn.innerHTML = '<span class="scTxt"></span>';
+  sel.parentNode.insertBefore(btn, sel); sel.style.display = "none";
+  const ref = () => {
+    const o = sel.options[sel.selectedIndex];
+    btn.firstChild.textContent = o ? o.textContent : "";
+    btn.disabled = sel.disabled;
+    const al = sel.getAttribute("aria-label"); if (al) btn.setAttribute("aria-label", al);
+  };
+  // Програмні sel.value = … / selectedIndex = … теж оновлюють кнопку
+  ["value", "selectedIndex"].forEach(k => {
+    const d = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, k);
+    Object.defineProperty(sel, k, { configurable: true, get() { return d.get.call(sel); }, set(v) { d.set.call(sel, v); ref(); } });
+  });
+  new MutationObserver(ref).observe(sel, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["disabled", "aria-label"] });
+  ref();
+  btn.onclick = (e) => {
+    e.stopPropagation();
+    if (csOpenFor && csOpenFor.btn === btn) { csClose(); return; }
+    csClose();
+    try { closeSunCityList(); } catch (_) {}
+    try { if (opts.onOpen) opts.onOpen(); } catch (_) {}
+    const list = csList();
+    list.innerHTML = "";
+    Array.from(sel.options).forEach((o, i) => {
+      const it = document.createElement("div");
+      it.className = "scItem" + (i === sel.selectedIndex ? " sel" : "");
+      it.setAttribute("role", "option"); it.dataset.i = String(i);
+      it.innerHTML = '<span class="scTxt"></span>'; it.firstChild.textContent = o.textContent || "—";
+      list.appendChild(it);
+    });
+    { const cs = getComputedStyle(document.getElementById("app") || document.documentElement);
+      const mb = cs.getPropertyValue("--modalbg").trim(), mt = cs.getPropertyValue("--modaltext").trim();
+      if (mb) list.style.setProperty("--modalbg", mb);
+      if (mt) list.style.setProperty("--modaltext", mt);
+      list.style.backgroundColor = mb || "#1c2340"; list.style.color = mt || "#fff"; }
+    const r = btn.getBoundingClientRect();
+    list.style.width = Math.min(window.innerWidth - 16, Math.max(r.width, 200)) + "px";
+    list.classList.remove("out"); list.hidden = false;
+    btn.setAttribute("aria-expanded", "true");
+    const w = list.offsetWidth, h = Math.min(360, list.scrollHeight + 10);
+    const below = window.innerHeight - r.bottom - 8, above = r.top - 8;
+    const down = below >= h || below >= above;
+    list.style.maxHeight = Math.max(120, Math.min(360, down ? below : above)) + "px";
+    list.style.top = (down ? r.bottom + 4 : Math.max(8, r.top - h - 4)) + "px"; list.style.transformOrigin = down ? "top center" : "bottom center";
+    list.style.left = Math.max(8, Math.min(window.innerWidth - w - 8, r.left)) + "px";
+    const cur = list.querySelector(".scItem.sel");
+    if (cur) list.scrollTop = Math.max(0, cur.offsetTop - list.clientHeight / 2 + cur.offsetHeight / 2);
+    csOpenFor = { btn, sel, onClose: opts.onClose };
+  };
+}
+(function initCustomSelects() {
+  const list = csList();
+  list.onclick = (e) => {
+    e.stopPropagation();
+    const it = e.target.closest(".scItem");
+    if (!it || !csOpenFor) return;
+    const o = csOpenFor, idx = parseInt(it.dataset.i, 10), changed = o.sel.selectedIndex !== idx;
+    csClose();
+    if (changed) { o.sel.selectedIndex = idx; o.sel.dispatchEvent(new Event("change", { bubbles: true })); }
+  };
+  document.addEventListener("click", (e) => { if (csOpenFor && !list.contains(e.target)) csClose(); });
+  window.addEventListener("resize", csClose);
+  window.addEventListener("scroll", (e) => { if (csOpenFor && !list.contains(e.target)) csClose(); }, true);
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") csClose(); });
+  enhanceSelect(document.getElementById("sleepMinutes"), { onOpen: () => setSleepListOpen(true), onClose: () => setSleepListOpen(false) });
+  ["eqPresetSelect", "searchGenreFilter", "searchCountryFilter", "editFolder"].forEach(id => enhanceSelect(document.getElementById(id)));
+})();
 
 document.querySelectorAll('.input-wrap .clear-btn').forEach(btn => {
   const targetId = btn.dataset.target;
@@ -11161,8 +11955,9 @@ async function performSearch() {
       if (idx !== -1) {
         if (confirm(t("deleteStationConfirm").replace("{name}", state.stations[idx].name))) {
           markStationDeleted(state.stations[idx]);
+          quietStopIfActive(idx);
           state.stations.splice(idx, 1);
-          if (activeIndex === idx) { activeIndex = -1; isPlaying = false; audioEl.pause(); updatePlayUI(); }
+          if (activeIndex === idx) resetMainAfterActiveDeleted();
           else if (activeIndex > idx) activeIndex--;
           saveState(); renderModalList(); renderStations(); updateSearchButtonsState();
           showToast(t("deletedToast"));
@@ -11408,7 +12203,7 @@ function searchNameScore(name, q) {
   return g * 1000 + Math.min(n.length, 999);
 }
 function computeDefaultStationIcon() {
-  const th = THEMES.find(x => x.id === state.settings.theme) || THEMES[0];
+  const th = activeTheme();
   // Колір іконки має контрастувати з фоном: на світлих (неоморфних) темах
   // беремо колір тексту теми (темний), на темних — білий. Раніше для
   // ctrlDark стояв #888 — на світлому тлі він виглядав як білий, і іконка
@@ -11885,6 +12680,7 @@ function openModal() {
   if (panelEl) { panelEl.style.transform = ""; panelEl.style.clipPath = ""; }
   void (panelEl && panelEl.offsetHeight);
 
+  closeSavedStations();
   modalBg.classList.add("open");
   const appEl = document.getElementById("app");
   appEl.classList.add("drawer-active");
@@ -12055,6 +12851,7 @@ function openModal() {
 
   function activateGesture() {
     gesture.activated = true;
+    try { const a = document.activeElement; if (a && a !== document.body && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) a.blur(); } catch (e) {} // свайп панелі ховає клавіатуру
     setDrawerNoFx(true);
     panelEl.classList.add("drawer-dragging");
     bgEl.classList.add("drawer-dragging");
@@ -12352,6 +13149,7 @@ function applyMainShift(px) {
   // (--stageY), а зміна CSS-змінної на ньому перераховувала б стилі всього піддерева щокадру.
   const v = px > 0.5 ? px.toFixed(1) + "px 0" : "";
   getDrawerShiftEls().forEach(el => { el.style.translate = v; });
+  try { festiveShift(v); } catch (e) {}
 }
 function applyDimming(v) {
   // Затемнення контенту при витягуванні панелі вимкнено: контент не повинен
@@ -12384,7 +13182,10 @@ function showCloseHint(bgEl) {
 }
 
 function closeModalFn() {
+  try { const a = document.activeElement; if (a && a !== document.body && modalBg.contains(a)) a.blur(); } catch (e) {} // ховаємо клавіатуру
+  if (window.hsBackHide) window.hsBackHide();
   clearCloseHint();
+  closeSavedStations();
   modalBg.classList.remove("open");
   try { scheduleReturnToActive(); } catch (e) {}
   previewAudio.pause();
@@ -12493,8 +13294,19 @@ function updateModalTabTitle() {
   const key = keyMap[activeBtn.dataset.i18n] || activeBtn.dataset.i18n;
   titleEl.textContent = t(key);
 }
+// «+» на головному екрані: відкриває вкладку «Станції» і одразу ставить фокус у поле пошуку нових станцій (прокручуючи до нього).
+function openAddStationFocus() {
+  openModal(); switchTab("stations");
+  setTimeout(() => {
+    const q = document.getElementById("searchQuery"); if (!q) return;
+    try { q.focus({ preventScroll: true }); } catch (e) { try { q.focus(); } catch (_) {} }
+    try { q.scrollIntoView({ block: "center" }); } catch (e) {}
+  }, 300);
+}
 function switchTab(name) {
   const oldName = state.settings.lastTab || "settings";
+  if (name !== oldName) closeSavedStations();
+  if (name !== oldName) { try { const a = document.activeElement; if (a && a !== document.body && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) a.blur(); } catch (e) {} }
   
   // Візуальний порядок вкладок (зліва направо)
   const tabOrder = ["stats", "stations", "settings", "advanced", "sync"];
@@ -12543,6 +13355,7 @@ function switchTab(name) {
   const scroller = modalBg.querySelector(".modalScroll");
   if (scroller) scroller.scrollTop = 0;
   if (name === "stations") updateSearchButtonsState();
+  else if (window.hsBackHide) window.hsBackHide();
 }
 
 // Підгонка шрифту вкладок налаштувань: назва ніколи не обрізається, шрифт зменшується до потрібного (однаковий для всіх вкладок).
@@ -12645,29 +13458,23 @@ document.getElementById("stationSortBtn").onclick = () => {
   renderModalList();
 };
 
+// Блок «Збережені станції» — завжди закритий: при відкритті/закритті панелі та при зміні вкладки.
+function closeSavedStations() {
+  const d = document.getElementById("savedStationsDetails");
+  if (!d || (!d.open && !d._spBusy)) return;
+  if (d._spAnim) { try { d._spAnim.cancel(); } catch (e) {} }
+  d.classList.remove("closing");
+  d.open = false;
+  const inp = document.getElementById("stationFilterInput");
+  if (inp && inp.value) { inp.value = ""; try { applyStationFilter(); } catch (e) {} }
+}
 function renderModalList() {
   const list = document.getElementById("stationList");
-  const existingMore = document.getElementById("stationListMore");
-  const wasMoreOpen = !!(existingMore && existingMore.open);
   list.innerHTML = "";
   const trashIcon = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>';
   const makeEditIcon = (color) => `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>`;
   const gripIcon = '<svg width="14" height="20" viewBox="0 0 24 24" fill="currentColor" opacity="0.5"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg>';
-  const VISIBLE_HEAD = 3;
   const foldersOn = !!state.settings.foldersEnabled;
-  const needSpoiler = !foldersOn && state.stations.length > VISIBLE_HEAD;
-  let moreDetails = null, moreList = null;
-  if (needSpoiler) {
-    moreDetails = document.createElement("details");
-    moreDetails.id = "stationListMore";
-    moreDetails.style.marginTop = "4px";
-    moreDetails.open = wasMoreOpen;
-    const summary = document.createElement("summary");
-    summary.style.cssText = "cursor:pointer; padding:6px 0; font-size:13px; opacity:0.75;";
-    moreDetails.appendChild(summary);
-    moreList = document.createElement("div");
-    moreDetails.appendChild(moreList);
-  }
   const makeRow = (s, i) => {
     const row = document.createElement("div");
     row.className = "stationRow" + ((i === activeIndex && !isSearchPlayback) ? " current" : "");
@@ -12727,8 +13534,9 @@ function renderModalList() {
         setTimeout(() => { confirmingDelete = false; delBtn.innerHTML = trashIcon; delBtn.style.fontWeight = ""; }, 3000);
         return;
       }
+      quietStopIfActive(i);
       state.stations.splice(i, 1);
-      if (activeIndex === i) { activeIndex = -1; isPlaying = false; audioEl.pause(); updatePlayUI(); }
+      if (activeIndex === i) resetMainAfterActiveDeleted();
       else if (activeIndex > i) activeIndex--;
       markStationDeleted(s);
       saveState(); renderModalList(); renderStations(); updateSearchButtonsState();
@@ -12742,19 +13550,12 @@ function renderModalList() {
   else {
     let indices = state.stations.map((_, i) => i);
     indices = sortStationIndices(indices);
-    indices.forEach((origIdx, loopIdx) => {
+    indices.forEach((origIdx) => {
       const row = makeRow(state.stations[origIdx], origIdx);
-      if (loopIdx < VISIBLE_HEAD || !moreList) list.appendChild(row);
-      else moreList.appendChild(row);
+      list.appendChild(row);
     });
   }
   updateStationSortIcon();
-    if (needSpoiler) {
-    moreDetails.querySelector("summary").textContent =
-      t("showMoreStats").replace("{n}", state.stations.length - VISIBLE_HEAD);
-    list.appendChild(moreDetails);
-    moreDetails.addEventListener("toggle", updateStationFilterUI);
-  }
   setupModalDragDrop();
   initNewStationColor();
   updateStationFilterUI();
@@ -12793,8 +13594,7 @@ function updateStationFilterUI() {
   const wrap = document.getElementById("stationFilterWrap");
   const inp = document.getElementById("stationFilterInput");
   if (!wrap || !inp) return;
-  const det = document.getElementById("stationListMore");
-  const visible = state.settings.foldersEnabled ? state.stations.length > 3 : (!!det && det.open);
+  const visible = state.stations.length > 3;
   wrap.style.display = visible ? "" : "none";
   
   // Синхронізуємо видимість кнопки сортування з полем пошуку
@@ -13067,8 +13867,6 @@ function setupModalDragDrop() {
       // (усередині закритого <details>) мають rect з top:0 і ламають target-індекс.
       // Закритий спойлер відкриваємо одразу, щоб було куди перетягнути; зсув рядка від цього компенсуємо.
       const top0 = row.getBoundingClientRect().top;
-      const moreEl = document.getElementById("stationListMore");
-      if (moreEl && !moreEl.open) { moreEl.open = true; updateStationFilterUI(); }
       const allRows = [...list.querySelectorAll(".stationRow")].filter(r => r.offsetParent !== null);
       const fromIndex = allRows.indexOf(row);
       const rowRect = row.getBoundingClientRect();
@@ -13216,29 +14014,22 @@ function renderSwatchPickerFull(containerId, selected, onPick, singleRow) {
 }
 
 function setManualAddOpen(open) {
-  const fields = document.getElementById("manualAddFields");
-  const btn = document.getElementById("manualAddToggleBtn");
-  fields.style.display = open ? "flex" : "none";
-  fields.style.flexDirection = "column";
-  fields.style.gap = "8px";
-  btn.classList.toggle("open", open);
-  btn.setAttribute("aria-expanded", open ? "true" : "false");
+  const d = document.getElementById("manualAddDetails");
+  if (!d) return;
+  if (d._spAnim) { try { d._spAnim.cancel(); } catch (e) {} }
+  d.classList.remove("closing");
+  d.open = !!open;
 }
-document.getElementById("manualAddToggleBtn").onclick = () => {
-  const open = document.getElementById("manualAddFields").style.display === "none";
-  setManualAddOpen(open);
-  if (open) {
-    initNewStationColor();
-    // Чекаємо 50мс, щоб блок встиг з'явитися і браузер перерахував його висоту
-    setTimeout(() => {
-      const fields = document.getElementById("manualAddFields");
-      if (fields) {
-        // Прокручуємо до полів. 'nearest' означає "прокрутити рівно настільки, щоб було видно"
-        fields.scrollIntoView({ behavior: psAnimOff() ? "auto" : "smooth", block: "nearest" });
-      }
-    }, 50);
-  }
-};
+// Відкриття (клік по summary, коли блок ще закритий): нова станція отримує колір і блок прокручується в поле зору.
+document.querySelector("#manualAddDetails > summary").addEventListener("click", () => {
+  const d = document.getElementById("manualAddDetails");
+  if (d._spBusy || d.open) return;
+  initNewStationColor();
+  setTimeout(() => {
+    const fields = document.getElementById("manualAddFields");
+    if (fields) fields.scrollIntoView({ behavior: psAnimOff() ? "auto" : "smooth", block: "nearest" });
+  }, 260);
+});
 
 function sanitizeSyncData(text) {
   if (!text || typeof text !== 'string') return '';
@@ -13396,7 +14187,7 @@ function renderThemeRow() {
   });
   const nameEl = document.getElementById("themeNameLabel");
   if (nameEl) {
-    const current = THEMES.find(th => th.id === state.settings.theme);
+    const current = adaptiveOn() ? ADAPTIVE_THEME : THEMES.find(th => th.id === state.settings.theme);
     const lang = state.settings.language || "uk";
     nameEl.textContent = (current && current.name) ? (current.name[lang] || current.name.uk || "") : "";
   }
@@ -13409,7 +14200,12 @@ function setLangSpoilerOpen(open) {
   b.setAttribute("aria-expanded", open ? "true" : "false");
 }
 document.getElementById("langToggleBtn").onclick = () => {
-  setLangSpoilerOpen(document.getElementById("langFields").style.display === "none");
+  const f = document.getElementById("langFields");
+  if (f._spBusy) return;
+  const open = f.style.display === "none";
+  setLangSpoilerOpen(open);
+  if (open) animFields(f, true, () => {});
+  else { f.style.display = ""; animFields(f, false, () => setLangSpoilerOpen(false)); }
 };
 document.querySelectorAll("#tabSettings .langRow button").forEach(btn => {
   btn.onclick = () => {
@@ -13545,8 +14341,9 @@ async function applyLanguageStarterStations(lang) {
         const idx = findReplaceableStationIndex(ch.from);
         if (idx !== -1) {
           markStationDeleted(state.stations[idx]);
+          quietStopIfActive(idx);
           state.stations.splice(idx, 1);
-          if (activeIndex === idx) { activeIndex = -1; isPlaying = false; audioEl.pause(); updatePlayUI(); }
+          if (activeIndex === idx) resetMainAfterActiveDeleted();
           else if (activeIndex > idx) activeIndex--;
         }
       }
@@ -13558,8 +14355,9 @@ async function applyLanguageStarterStations(lang) {
         const idx = findReplaceableStationIndex(ch.from);
         if (idx !== -1) {
           markStationDeleted(state.stations[idx]);
+          quietStopIfActive(idx);
           state.stations.splice(idx, 1);
-          if (activeIndex === idx) { activeIndex = -1; isPlaying = false; audioEl.pause(); updatePlayUI(); }
+          if (activeIndex === idx) resetMainAfterActiveDeleted();
           else if (activeIndex > idx) activeIndex--;
         }
       }
@@ -13955,7 +14753,7 @@ function applyHideCaps() {
   if (!hide) for (let i = 0; i < BAR_COUNT; i++) { capPos[i] = barCurrent[i]; capVel[i] = 0; }
 }
 document.getElementById("hideCapsToggle").onchange = (e) => { state.settings.hideCaps = e.target.checked; saveState(); applyHideCaps(); };
-document.getElementById("showVolIOSToggle").onchange = (e) => { state.settings.showVolIOS = e.target.checked; saveState(); applyIOSVolRow(); };
+document.getElementById("showVolIOSToggle").onchange = (e) => { if (isIOSDevice) state.settings.showVolIOS = e.target.checked; else state.settings.showVol = e.target.checked; saveState(); applyIOSVolRow(); };
 document.getElementById("forceProxy").onchange = (e) => { state.settings.forceProxy = e.target.checked; saveState(); };
 document.getElementById("simDropBtn").onclick = () => { audioEl.dispatchEvent(new Event("error")); showToast(t("simDropSentToast")); };
 function updateVisitorLegacyRowVisibility() {
@@ -14918,6 +15716,10 @@ function fillSettingsUI() {
   document.getElementById("wakeLock").checked = state.settings.wakeLock;
   applyLandscape();
   updateForceViewRows();
+  document.getElementById("adaptiveThemeToggle").checked = !!state.settings.adaptiveTheme;
+  updateAdaptiveNewBadge();
+  updateFestiveNewBadge();
+  festiveApply();
   document.getElementById("autoThemeToggle").checked = state.settings.autoThemeEnabled;
   document.getElementById("autoThemeOptions").style.display = state.settings.autoThemeEnabled ? "block" : "none";
   document.getElementById("autoThemeDevice").checked = state.settings.autoThemeMode !== "time";
@@ -14934,7 +15736,7 @@ function fillSettingsUI() {
   document.getElementById("forcePortraitToggle").checked = !!state.settings.forcePortrait;
   document.getElementById("hideCapsToggle").checked = !!state.settings.hideCaps;
   applyHideCaps();
-  document.getElementById("showVolIOSToggle").checked = !!state.settings.showVolIOS;
+  document.getElementById("showVolIOSToggle").checked = isIOSDevice ? !!state.settings.showVolIOS : state.settings.showVol !== false;
   applyIOSVolRow();
   updateHideCapsRow();
   document.getElementById("forceProxy").checked = state.settings.forceProxy;
@@ -15778,7 +16580,7 @@ document.getElementById("editSaveBtn").onclick = () => {
   { const pk = document.getElementById("editSwatchPicker");
     const newCol = pk.dataset.value || s.color;
     if (pk.dataset.user === "1") { s.colorUserSet = true; s.color = newCol; }
-    else if (pk.dataset.user === "A") { s.colorUserSet = false; s.color = newCol; s.colorIconKey = s.favicon; } }
+    else if (pk.dataset.user === "A") { s.colorUserSet = false; s.color = newCol; s.colorIconKey = iconColorKey(s.favicon); } }
   const mode = document.getElementById("etIcy").checked ? "icy"
     : document.getElementById("etAdmin").checked ? "adminfile"
     : document.getElementById("etManual").checked ? "manual" : "off";
@@ -15788,6 +16590,7 @@ document.getElementById("editSaveBtn").onclick = () => {
     if (mode === "adminfile") s.adminSongUrl = urlVal; else { if (urlVal !== (s.trackUrl || "")) s.trackKey = ""; s.trackUrl = urlVal; }
   }
   saveState(); renderStations();
+  updateAdaptiveBg();
   colorizeStationsFromLogos();
   if (activeIndex === editingIndex) {
     stationTitle.textContent = (s.fullName || s.name).toLowerCase();
@@ -15828,8 +16631,9 @@ document.getElementById("editDeleteBtn").onclick = () => {
   const s = state.stations[editingIndex];
   if (confirm(t("deleteStationConfirm").replace("{name}", s.name))) {
     markStationDeleted(s);
+    quietStopIfActive(editingIndex);
     state.stations.splice(editingIndex, 1);
-    if (activeIndex === editingIndex) { activeIndex = -1; isPlaying = false; audioEl.pause(); updatePlayUI(); }
+    if (activeIndex === editingIndex) resetMainAfterActiveDeleted();
     else if (activeIndex > editingIndex) activeIndex--;
     saveState(); renderStations();
     closeEditFn();
@@ -17289,6 +18093,19 @@ function updateVisitorCountUI() {
     }
   });
 
+  // Сенсорні пристрої: довге натискання (~2 с) на блок відвідувачів
+  let lpTimer = null, lpX = 0, lpY = 0;
+  const lpCancel = () => { if (lpTimer) { clearTimeout(lpTimer); lpTimer = null; } };
+  const lpHit = (e) => e.target && e.target.closest && e.target.closest("#visitorCountHint");
+  document.addEventListener("pointerdown", (e) => {
+    if (!isTouchDevice || !lpHit(e)) return;
+    lpX = e.clientX; lpY = e.clientY; lpCancel();
+    lpTimer = setTimeout(() => { lpTimer = null; openHealthStats(); }, 2000);
+  }, { passive: true });
+  document.addEventListener("pointermove", (e) => { if (lpTimer && Math.hypot(e.clientX - lpX, e.clientY - lpY) > 12) lpCancel(); }, { passive: true });
+  ["pointerup", "pointercancel"].forEach(ev => document.addEventListener(ev, lpCancel, { passive: true }));
+  document.addEventListener("contextmenu", (e) => { if (isTouchDevice && lpHit(e)) e.preventDefault(); });
+
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   }
@@ -17492,25 +18309,31 @@ function updateVisitorCountUI() {
     };
 
     const days = Array.isArray(data.last7days) ? data.last7days : [];
-    const dayCounts = days.slice().reverse().map(d => d.count || 0);
+    const dayCounts = days.slice().reverse().map(d => (typeof data.uniqueToday === "number" ? d.unique : d.count) || 0);
     const dayLabels = days.map((d, k) => k === 0 ? t("hsToday") : k === 1 ? t("hsYesterday") : (d.date || "").slice(8, 10) + "." + (d.date || "").slice(5, 7)).reverse(); // сьогодні, вчора, далі ДД.ММ
     const sevenTotal = days.reduce((s, d) => s + (d.count || 0), 0);
+    // Воркер з підтримкою унікальних віддає uniqueToday/uniqueLast7/uniquePeriod; старий воркер — лише пінги (count).
+    const hasUniq = typeof data.uniqueToday === "number";
+    const cardToday = hasUniq ? data.uniqueToday : (data.today || 0);
+    const card7 = hasUniq ? (data.uniqueLast7 || 0) : sevenTotal;
+    const cardPeriod = hasUniq ? (data.uniquePeriod || 0) : (data.periodTotal || 0);
 
     // Верхні картки (Сьогодні / 7 днів)
     let html = periodBar();
     html += '<div style="display:flex; gap:8px; margin-bottom:16px;">' +
       '<div style="flex:1; background:linear-gradient(135deg, rgba(61,79,181,0.15), rgba(61,79,181,0.05)); border:1px solid rgba(61,79,181,0.3); border-radius:12px; padding:12px; text-align:center;">' +
-        '<div style="font-size:24px; font-weight:800; color:var(--accent);">' + (data.today || 0) + '</div>' +
-        '<div style="font-size:10.5px; opacity:0.7; text-transform:uppercase; margin-top:2px;">' + esc(t("hsTotalToday")) + '</div>' +
+        '<div style="font-size:24px; font-weight:800; color:var(--accent);">' + cardToday + '</div>' +
+        '<div style="font-size:10.5px; opacity:0.7; text-transform:uppercase; margin-top:2px;">' + esc(t(hasUniq ? "hsUniqToday" : "hsTotalToday")) + '</div>' +
+        (hasUniq ? '<div style="font-size:10px; opacity:0.5; margin-top:2px;">' + esc(t("hsPingsNote").replace("{n}", data.today || 0)) + '</div>' : '') +
       '</div>' +
       '<div style="flex:1; background:linear-gradient(135deg, rgba(75,192,192,0.15), rgba(75,192,192,0.05)); border:1px solid rgba(75,192,192,0.3); border-radius:12px; padding:12px; text-align:center;">' +
-        '<div style="font-size:24px; font-weight:800; color:#4bc0c0;">' + sevenTotal + '</div>' +
-        '<div style="font-size:10.5px; opacity:0.7; text-transform:uppercase; margin-top:2px;">' + esc(t("hsLast7Card")) + '</div>' +
+        '<div style="font-size:24px; font-weight:800; color:#4bc0c0;">' + card7 + '</div>' +
+        '<div style="font-size:10.5px; opacity:0.7; text-transform:uppercase; margin-top:2px;">' + esc(t(hasUniq ? "hsUniq7" : "hsLast7Card")) + '</div>' +
       '</div>' +
       (hsPeriod !== 7 ?
         '<div style="flex:1; background:linear-gradient(135deg, rgba(201,154,46,0.17), rgba(201,154,46,0.05)); border:1px solid rgba(201,154,46,0.35); border-radius:12px; padding:12px; text-align:center;">' +
-          '<div style="font-size:24px; font-weight:800; color:#c99a2e;">' + (data.periodTotal || 0) + '</div>' +
-          '<div style="font-size:10.5px; opacity:0.7; text-transform:uppercase; margin-top:2px;">' + esc(t("hsPeriodCard")) + '</div>' +
+          '<div style="font-size:24px; font-weight:800; color:#c99a2e;">' + cardPeriod + '</div>' +
+          '<div style="font-size:10.5px; opacity:0.7; text-transform:uppercase; margin-top:2px;">' + esc(t(hasUniq ? "hsUniqPeriod" : "hsPeriodCard")) + '</div>' +
         '</div>' : '') +
     '</div>';
     const perKey = (HS_PERIODS.find(x => x[0] === hsPeriod) || HS_PERIODS[0])[1];
@@ -17543,7 +18366,8 @@ function updateVisitorCountUI() {
     html += section(t("hsSecAsn"), barList(data.asn, 20));
     html += section(t("hsSecNet"), barList(data.net, 10, false, fmtNet));
     html += section(t("hsSecErrs"), barList(data.errs, 10));
-    html += section(t("hsSecStations"), barList(data.stations, 30));
+    const fmtStationLink = (name) => '<span class="hs-st-link" data-name="' + esc(name) + '" style="cursor:pointer; text-decoration:underline dotted; text-underline-offset:3px;">' + esc(name) + '</span>';
+    html += section(t("hsSecStations"), barList(data.stations, 30, false, fmtStationLink));
     html += section(t("hsSecNs"), barList(data.ns, 10));
     html += section(t("hsSecTheme"), barList(data.theme, 25, false, fmtTheme));
 
@@ -17586,6 +18410,63 @@ function updateVisitorCountUI() {
       const bg = document.getElementById("healthStatsBg");
       if (bg) bg.classList.remove("open");
     }
+  });
+  // Клік по станції в статистиці: закриваємо вікно, відкриваємо вкладку «Станції» і шукаємо за назвою (адрес потоків у статистиці немає).
+  // Над пошуком з'являється плашка «← Статистика»: повертає у вікно статистики без повторного завантаження.
+  let hsBackBtn = null, hsSavedScroll = 0;
+  function hsBackHide() { if (hsBackBtn) hsBackBtn.style.display = "none"; }
+  window.hsBackHide = hsBackHide;
+  function hsBackShow() {
+    if (!hsBackBtn) {
+      const anchor = document.querySelector("#tabStations .stationsDivider");
+      if (!anchor) return;
+      hsBackBtn = document.createElement("button");
+      hsBackBtn.type = "button";
+      hsBackBtn.id = "hsBackBtn";
+      hsBackBtn.setAttribute("data-i18n", "hsBackToStats");
+      hsBackBtn.style.cssText = "display:none; margin:8px 0 0; padding:6px 12px; font-size:13px;";
+      anchor.parentNode.insertBefore(hsBackBtn, anchor);
+      hsBackBtn.addEventListener("click", () => {
+        hsBackHide();
+        const bg = document.getElementById("healthStatsBg");
+        const body = document.getElementById("healthStatsBody");
+        if (!bg || !body) return;
+        if (body.querySelector(".hs-st-link")) {
+          bg.classList.add("open");
+          const sc = bg.querySelector(".modalScroll");
+          if (sc) sc.scrollTop = hsSavedScroll;
+        } else openHealthStats();
+      });
+    }
+    hsBackBtn.textContent = t("hsBackToStats");
+    hsBackBtn.style.display = "";
+  }
+  document.addEventListener("click", (e) => {
+    const link = e.target && e.target.closest && e.target.closest(".hs-st-link");
+    if (!link) return;
+    const name = link.getAttribute("data-name") || "";
+    if (!name) return;
+    const bg = document.getElementById("healthStatsBg");
+    if (bg) {
+      const sc = bg.querySelector(".modalScroll");
+      hsSavedScroll = sc ? sc.scrollTop : 0;
+      bg.classList.remove("open");
+    }
+    const wasOpen = modalBg.classList.contains("open");
+    if (!wasOpen) openModal();
+    switchTab("stations");
+    setTimeout(() => {
+      try {
+        hsBackShow();
+        document.getElementById("searchQuery").value = name;
+        document.getElementById("searchGenreFilter").value = "";
+        document.getElementById("searchCountryFilter").value = "";
+        updateSearchBtnIcon();
+        updateSearchClearBtnVisibility();
+        document.getElementById("searchBtn").click();
+        if (hsBackBtn) hsBackBtn.scrollIntoView({ block: "start" });
+      } catch (err) { try { devLog("hsStationSearch: " + err); } catch (e2) {} }
+    }, wasOpen ? 0 : 150);
   });
   document.addEventListener("keydown", (e) => {
     if (e.key !== "Escape") return;
@@ -17806,6 +18687,7 @@ applyAuthorLine();
     b.addEventListener("animationend", (e) => { if (e.animationName === "btnSpring") b.classList.remove("springPop"); });
   });
   console.log("Моє радіо v" + APP_VERSION + " завантажено");
+  try { festiveInit(); } catch (e) { errLogPush("FESTIVE: " + (e && e.message || e)); }
   ["gesturestart", "gesturechange", "gestureend"].forEach(ev => document.addEventListener(ev, e => e.preventDefault(), { passive: false }));
   document.addEventListener("touchmove", e => { if (e.touches && e.touches.length > 1) e.preventDefault(); }, { passive: false });
 
