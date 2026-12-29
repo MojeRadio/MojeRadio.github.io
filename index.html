@@ -1662,6 +1662,9 @@ html.ios #modalBg .modal { height: 100%; max-height: 100%; }
   #app.drawer-active > #stageWrap:not(.stage-follow),
   #app.drawer-active > #stationsWrap,
   #app.drawer-active > #volRow,
+  #app.drawer-active > #homeClock,
+  #app.drawer-active > #homeMenuBtn,
+  #app.drawer-active > #homeNightBtn,
   #app.drawer-active > #controls {
     transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), translate 0.28s cubic-bezier(0.22, 1, 0.36, 1);
   }
@@ -1673,6 +1676,9 @@ html.ios #modalBg .modal { height: 100%; max-height: 100%; }
   #app.drawer-active.drawer-dragging > #stageWrap,
   #app.drawer-active.drawer-dragging > #stationsWrap,
   #app.drawer-active.drawer-dragging > #volRow,
+  #app.drawer-active.drawer-dragging > #homeClock,
+  #app.drawer-active.drawer-dragging > #homeMenuBtn,
+  #app.drawer-active.drawer-dragging > #homeNightBtn,
   #app.drawer-active.drawer-dragging > #controls {
     transition: none;
   }
@@ -1710,6 +1716,9 @@ html.ios #modalBg .modal { height: 100%; max-height: 100%; }
   #app.drawer-dragging > #stageWrap,
   #app.drawer-dragging > #stationsWrap,
   #app.drawer-dragging > #volRow,
+  #app.drawer-dragging > #homeClock,
+  #app.drawer-dragging > #homeMenuBtn,
+  #app.drawer-dragging > #homeNightBtn,
   #app.drawer-dragging > #controls,
   #app.drawer-dragging > #mainEdgeShadow { will-change: transform, translate; }
   /* Поки палець тягне панель: вимикаємо blur (backdrop-filter перераховується на кожному кадрі) і ставимо на паузу CSS-анімації. */
@@ -2150,6 +2159,184 @@ html.lc .tabs button {
   #adaptiveThemeRow > input.switch { margin-left: auto; }
   .newBadge { display: inline-block; margin-left: 8px; padding: 1px 7px; border-radius: 99px; background: var(--modalbtn, var(--accent)); color: #fff; font-size: 10px; font-weight: 700; letter-spacing: 0.6px; line-height: 1.5; vertical-align: middle; }
   .adaptiveLock { opacity: 0.38; pointer-events: none; filter: grayscale(0.5); }
+
+  /* ===== Режим домашнього екрану (клас .home-mode на #app; працює лише в горизонтальному вигляді) =====
+     Усі розміри множаться на --hs (JS: менше з «Масштаб інтерфейсу» та розміру вікна відносно 960×480), тож нічого не накладається.
+     Колонки: поля | сцена і годинник (однакова ширина) | проміжок | основна частина (сітка станцій, гучність, Меню…Ніч — на одних вертикальних лініях) | поле. */
+  #homeClock, #homeMenuBtn, #homeNightBtn { display: none; }
+  #app.home-mode.landscape { --hb: rgba(255,255,255,0.10); }
+  #app.darkRowTheme.home-mode.landscape:not(.neumorphic) { --hb: rgba(0,0,0,0.22); }
+  #app.home-mode.landscape { display: grid !important; grid-template-columns: calc(12px * var(--hs, 1)) calc(200px * var(--hs, 1)) calc(24px * var(--hs, 1)) minmax(0, 1fr) calc(12px * var(--hs, 1)); grid-template-rows: auto auto auto auto auto minmax(0, 1fr) auto; }
+  #app.home-mode.landscape > #statusBarZone, #app.home-mode.landscape > #installBanner { grid-area: 1 / 1 / 2 / -1; }
+  #app.home-mode.landscape > #headerBand { grid-area: 2 / 1 / 3 / -1; }
+  #app.home-mode.landscape > #trackInfo { grid-area: 3 / 1 / 4 / -1; }
+  #app.home-mode.landscape > #stageWrap { grid-area: 4 / 2 / 7 / 3; min-height: 0; contain: size; justify-items: center !important; align-items: center !important; align-content: center !important; padding-top: 0 !important; transform: none !important; }
+  #app.home-mode.landscape #vizOuter { top: 50%; bottom: auto; }
+  #app.home-mode.landscape #pulseWrap, #app.home-mode.landscape #logoWrap { justify-self: center; margin: 0 !important; width: min(var(--stFit, 100px), calc(200px * var(--hs, 1))) !important; height: min(var(--stFit, 100px), calc(200px * var(--hs, 1))) !important; }
+  #app.home-mode.landscape #vizWrap { width: 100%; }
+  #app.home-mode.landscape > #stationsWrap { grid-area: 4 / 4 / 5 / 5; align-self: start; justify-self: center; width: 93%; margin: calc(16px * var(--hs, 1)) 0 0 0; min-width: 0; }
+  #app.home-mode.landscape > #volRow { display: flex !important; grid-area: 5 / 4 / 6 / 5; align-self: start; margin: calc(2px * var(--hs, 1)) 0 0 0; border-radius: calc(12px * var(--hs, 1)); min-width: 0; }
+  #app.home-mode.landscape > #stationsWrap + #volRow { margin-top: calc(2px * var(--hs, 1)) !important; } /* смуга гучності одразу під смугою крапок */
+  #app.home-mode.landscape:not(.neumorphic) > #volRow { background: var(--hb); }
+  #app.home-mode.landscape.list-mode > #stationsWrap { grid-area: 4 / 4 / 7 / 5; align-self: stretch; justify-self: center; width: 93%; margin: calc(16px * var(--hs, 1)) 0 calc(8px * var(--hs, 1)) 0; contain: size; display: flex; flex-direction: column; min-height: 0; }
+  #app.home-mode.landscape.list-mode > #stageWrap { display: grid !important; }
+  #app.home-mode.landscape.list-mode #vizOuter:not(.hidden) { display: flex; }
+  #app.home-mode.landscape.list-mode #logoWrap.vizLogo:not(.hidden) { display: flex !important; }
+  #app.home-mode.landscape.list-mode #stations.listStyle:not(.zz) { flex: 1 1 auto; min-height: 0; max-height: none; padding-top: calc(8px * var(--hs, 1)) !important; padding-bottom: calc(8px * var(--hs, 1)) !important; }
+  #app.home-mode.landscape.list-mode #stationsWrap::before, #app.home-mode.landscape.list-mode #stationsWrap::after { display: none !important; }
+  #app.home-mode.landscape.list-mode > #volRow { display: none !important; }
+  #app.home-mode.landscape #menuBtnTop, #app.home-mode.landscape #stopBtn, #app.home-mode.landscape #menuBtn { display: none !important; }
+  #app.home-mode.landscape .stationsPage { grid-template-columns: repeat(4, 1fr) !important; gap: calc(8px * var(--hs, 1)) !important; padding: calc(8px * var(--hs, 1)) calc(14px * var(--hs, 1)) !important; }
+  #app.home-mode.landscape #stations:not(.listStyle) .stationBtn { min-height: calc(56px * var(--hs, 1)) !important; max-height: calc(56px * var(--hs, 1)) !important; font-size: calc(14px * var(--hs, 1)) !important; }
+  #app.home-mode.landscape #stations { margin-left: 0 !important; margin-right: 0 !important; }
+  #app.home-mode.landscape #stationsDots { min-height: calc(26px * var(--hs, 1)) !important; padding: 0 !important; margin-top: calc(2px * var(--hs, 1)) !important; align-items: center !important; box-sizing: border-box; }
+  /* «Шапка»: назва пісні зверху, назва станції знизу, обидві зліва; фон — за темою */
+  #app.home-mode.landscape:not(.zz):not(.zz):not(.zz) > #headerBand { grid-area: 2 / 1 / 3 / -1; align-self: start; margin: calc(8px * var(--hs, 1)) calc(12px * var(--hs, 1)) 0; height: calc(66px * var(--hs, 1)); min-height: calc(66px * var(--hs, 1)) !important; padding-top: 0 !important; border-radius: calc(10px * var(--hs, 1)); background: var(--hb) !important; border: none !important; box-shadow: none !important; box-sizing: border-box; position: relative !important; top: auto !important; left: auto !important; right: auto !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+  #app.home-mode.landscape:not(.zz):not(.zz):not(.zz) > #trackInfo { grid-area: 2 / 1 / 3 / -1; align-self: start; z-index: 3; margin: calc(15px * var(--hs, 1)) calc(150px * var(--hs, 1)) 0 calc(28px * var(--hs, 1)); text-align: left; padding: 0 !important; min-height: 0 !important; display: block !important; font-size: calc(19px * var(--hs, 1)) !important; font-weight: 600; line-height: calc(24px * var(--hs, 1)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #app.home-mode.landscape:not(.zz):not(.zz):not(.zz) #topbar { height: 100%; min-height: 0; padding: 0 calc(10px * var(--hs, 1)) !important; align-items: center; }
+  #app.home-mode.landscape:not(.zz):not(.zz):not(.zz) #stationTitle { top: auto; bottom: calc(8px * var(--hs, 1)); left: calc(16px * var(--hs, 1)); transform: none; text-align: left; font-size: calc(14px * var(--hs, 1)) !important; opacity: 0.8; max-width: calc(100% - calc(166px * var(--hs, 1))); }
+  /* Сповіщення, помилки і статуси показуємо в шапці, де назва пісні та станції */
+  #app.home-mode.landscape > .toast:not(.ok) { background: var(--g1) !important; }
+  #app.home-mode.landscape > .toast, #app.home-mode.landscape > .toast.ok { top: calc(8px * var(--hs, 1)) !important; bottom: auto !important; left: calc(12px * var(--hs, 1)) !important; right: calc(12px * var(--hs, 1)) !important; transform: none !important; height: calc(66px * var(--hs, 1)); width: auto; max-width: none !important; box-sizing: border-box; display: flex; align-items: center; justify-content: flex-start; padding: 0 calc(28px * var(--hs, 1)); border-radius: calc(10px * var(--hs, 1)); font-size: calc(18px * var(--hs, 1)); font-weight: 600; z-index: 45; }
+  #app.home-mode.landscape:not(.zz):not(.zz):not(.zz) > #messageLine.show, #app.home-mode.landscape:not(.zz):not(.zz):not(.zz) > #connStatus.show { grid-area: 2 / 1 / 3 / -1; align-self: start; z-index: 4; margin: calc(8px * var(--hs, 1)) calc(12px * var(--hs, 1)) 0; height: calc(66px * var(--hs, 1)); box-sizing: border-box; padding: 0 calc(28px * var(--hs, 1)); display: flex; align-items: center; justify-content: flex-start; border-radius: calc(10px * var(--hs, 1)); background: var(--g1); font-size: calc(16px * var(--hs, 1)); }
+  /* Візуалізатор: у режимі домашнього екрану — такий самий, як у неоморфних темах, у всіх темах */
+  #app.home-mode.landscape:not(.neumorphic) #vizWrap { box-shadow: none !important; background: transparent !important; border-radius: 14px; padding: 6px 10px; contain: layout style; }
+  #app.home-mode.landscape:not(.neumorphic) #vizWrap .bar { background: color-mix(in srgb, var(--fg) 55%, transparent); opacity: 1; box-shadow: none; border-radius: 3px; }
+  #app.home-mode.landscape:not(.neumorphic) #vizWrap .cap { display: none; }
+  /* Нижній ряд: годинник під сценою | Меню … кнопки керування (по центру між ними) … Ніч — край до краю з сіткою станцій і гучністю */
+  #app.home-mode.landscape > #homeClock { --cs: calc(var(--hs, 1) * 1px); position: relative; grid-area: 7 / 2 / 8 / 3; display: flex; align-items: center; justify-content: center; justify-self: center; align-self: center; width: calc(200px * var(--hs, 1)); height: calc(84px * var(--hs, 1)); margin: calc(4px * var(--hs, 1)) 0 calc(12px * var(--hs, 1)); border-radius: calc(12px * var(--hs, 1)); background: var(--hb); color: var(--ctrlfg, var(--fg)); overflow: hidden; box-sizing: border-box; cursor: pointer; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+  #app.home-mode.landscape > #homeMenuBtn { grid-area: 7 / 4 / 8 / 5; display: flex; justify-self: start; align-self: center; margin: calc(4px * var(--hs, 1)) 0 calc(12px * var(--hs, 1)); }
+  #app.home-mode.landscape > #homeNightBtn { grid-area: 7 / 4 / 8 / 5; display: flex; justify-self: end; align-self: center; margin: calc(4px * var(--hs, 1)) 0 calc(12px * var(--hs, 1)); }
+  /* Стилі годинника (10) — спільні для денного (#homeClock) і нічного (#nightClock); розмір задає --cs (1 «піксель» контейнера).
+     0 цифровий · 1 тонкий · 2 стовпчиком · 3 аналоговий з рисками · 4 мінімальний аналоговий · 5 картка з датою · 6 «табло» · 7 аналоговий з цифрами · 8 жирний аналоговий · 9 три рядки */
+  .hClk .hcInner { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; transform: translate(var(--hcx, 0px), var(--hcy, 0px)); transition: transform 4s ease-in-out; }
+  #homeClock .hcInner { transform: translate(var(--hcx, 0px), var(--hcy, 0px)) scale(0.88); }
+  .hClk .hcDigital, .hClk .hcRow, .hClk .hcStack, .hClk .hcAnalog, .hClk .hcSideTime, .hClk .hcCal, .hClk .hcFlip, .hClk .hcTri { display: none; }
+  .hClk[data-style="0"] .hcDigital, .hClk[data-style="1"] .hcDigital { display: flex; flex-direction: column; align-items: center; }
+  .hClk[data-style="2"] .hcRow, .hClk[data-style="3"] .hcRow, .hClk[data-style="4"] .hcRow, .hClk[data-style="5"] .hcRow, .hClk[data-style="7"] .hcRow, .hClk[data-style="8"] .hcRow { display: flex; align-items: center; justify-content: center; gap: calc(10 * var(--cs)); width: 100%; padding: 0 calc(10 * var(--cs)); box-sizing: border-box; }
+  .hClk .hcTime { font-size: calc(58 * var(--cs)); font-weight: 500; line-height: 0.95; letter-spacing: 0; font-variant-numeric: tabular-nums; }
+  .hClk[data-style="1"] .hcTime { font-weight: 200; letter-spacing: calc(1 * var(--cs)); }
+  .hClk .hcDate { font-size: calc(14 * var(--cs)); line-height: 1.2; margin-top: calc(3 * var(--cs)); white-space: nowrap; opacity: 0.85; display: inline-block; }
+  .hClk[data-style="2"] .hcStack { display: flex; flex-direction: column; align-items: center; font-size: calc(40 * var(--cs)); font-weight: 500; line-height: 0.95; font-variant-numeric: tabular-nums; flex: none; }
+  .hClk[data-style="3"] .hcAnalog, .hClk[data-style="4"] .hcAnalog, .hClk[data-style="7"] .hcAnalog, .hClk[data-style="8"] .hcAnalog { display: block; width: calc(68 * var(--cs)); height: calc(68 * var(--cs)); flex: none; }
+  .hClk .hcSide { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; overflow: hidden; }
+  .hClk[data-style="3"] .hcSideTime, .hClk[data-style="4"] .hcSideTime, .hClk[data-style="5"] .hcSideTime, .hClk[data-style="7"] .hcSideTime, .hClk[data-style="8"] .hcSideTime { display: block; font-size: calc(28 * var(--cs)); font-weight: 500; line-height: 1.05; font-variant-numeric: tabular-nums; }
+  .hClk .hcWd, .hClk .hcDm { font-size: calc(14 * var(--cs)); line-height: 1.3; white-space: nowrap; display: inline-block; opacity: 0.9; }
+  .hClk[data-style="2"] .hcWd, .hClk[data-style="2"] .hcDm { font-size: calc(17 * var(--cs)); }
+  .hClk[data-style="5"] .hcDm { display: none; }
+  .hClk[data-style="5"] .hcCal { display: flex; flex-direction: column; align-items: center; flex: none; min-width: calc(54 * var(--cs)); padding-right: calc(10 * var(--cs)); border-right: 1px solid color-mix(in srgb, currentColor 30%, transparent); }
+  .hClk .hcDay { font-size: calc(44 * var(--cs)); font-weight: 600; line-height: 0.95; font-variant-numeric: tabular-nums; }
+  .hClk .hcMon { font-size: calc(13 * var(--cs)); line-height: 1.2; opacity: 0.85; white-space: nowrap; }
+  .hClk[data-style="6"] .hcFlip { display: flex; flex-direction: column; align-items: center; }
+  .hClk .hcFlipRow { display: flex; align-items: center; gap: calc(4 * var(--cs)); }
+  .hClk .hcFH, .hClk .hcFM { width: calc(58 * var(--cs)); height: calc(52 * var(--cs)); border-radius: calc(8 * var(--cs)); background: color-mix(in srgb, currentColor 16%, transparent); display: flex; align-items: center; justify-content: center; font-size: calc(38 * var(--cs)); font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
+  .hClk .hcFC { font-size: calc(28 * var(--cs)); font-weight: 600; line-height: 1; opacity: 0.8; }
+  .hClk .hcFlipDate { font-size: calc(13 * var(--cs)); line-height: 1.2; margin-top: calc(4 * var(--cs)); white-space: nowrap; opacity: 0.85; display: inline-block; }
+  .hClk[data-style="9"] .hcTri { display: flex; flex-direction: column; align-items: center; }
+  .hClk .hcTriWd { font-size: calc(12 * var(--cs)); letter-spacing: calc(2 * var(--cs)); text-transform: uppercase; line-height: 1.2; white-space: nowrap; opacity: 0.8; display: inline-block; }
+  .hClk .hcTriTime { font-size: calc(50 * var(--cs)); font-weight: 500; line-height: 1; font-variant-numeric: tabular-nums; }
+  .hClk .hcTriDm { font-size: calc(13 * var(--cs)); line-height: 1.2; white-space: nowrap; opacity: 0.85; display: inline-block; }
+  .hClk .hcFace { fill: none; stroke: currentColor; stroke-width: 2.5; opacity: 0.9; }
+  .hClk .hcTicks line { stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+  .hClk .hcDots circle, .hClk .hcDot { fill: currentColor; }
+  .hClk .hcNums text { fill: currentColor; font-size: 15px; font-weight: 500; text-anchor: middle; dominant-baseline: central; }
+  .hClk .hcHandH { stroke: currentColor; stroke-width: 5; stroke-linecap: round; }
+  .hClk .hcHandM { stroke: currentColor; stroke-width: 3.4; stroke-linecap: round; }
+  .hClk .hcTicks, .hClk .hcDots, .hClk .hcNums { display: none; }
+  .hClk[data-style="3"] .hcTicks, .hClk[data-style="4"] .hcDots, .hClk[data-style="8"] .hcDots, .hClk[data-style="7"] .hcNums { display: inline; }
+  .hClk[data-style="4"] .hcFace { opacity: 0.5; stroke-width: 1.6; }
+  .hClk[data-style="4"] .hcHandH { stroke-width: 3.6; }
+  .hClk[data-style="4"] .hcHandM { stroke-width: 2.4; }
+  .hClk[data-style="7"] .hcHandH { stroke-width: 4; }
+  .hClk[data-style="7"] .hcHandM { stroke-width: 2.8; }
+  .hClk[data-style="8"] .hcFace { stroke-width: 3.5; }
+  .hClk[data-style="8"] .hcHandH { stroke-width: 7.5; }
+  .hClk[data-style="8"] .hcHandM { stroke-width: 5.5; }
+  .hClk[data-style="8"] .hcDots circle { r: 3.4px; }
+  /* Номер стилю в куті при перемиканні — 2 секунди */
+  #homeClock .hcBadge { position: absolute; top: calc(4px * var(--hs, 1)); right: calc(6px * var(--hs, 1)); padding: 0 calc(6px * var(--hs, 1)); border-radius: calc(8px * var(--hs, 1)); background: rgba(0,0,0,0.45); color: #fff; font-size: calc(11px * var(--hs, 1)); line-height: 1.6; opacity: 0; transition: opacity 0.25s; pointer-events: none; }
+  #homeClock .hcBadge.show { opacity: 1; }
+  .homeActBtn { width: calc(84px * var(--hs, 1)); height: calc(84px * var(--hs, 1)); flex: none; border: none; border-radius: calc(12px * var(--hs, 1)); background: var(--hb, rgba(255,255,255,0.10)); color: var(--ctrlfg, var(--fg)); flex-direction: column; align-items: center; justify-content: center; gap: calc(4px * var(--hs, 1)); font-size: calc(13px * var(--hs, 1)); cursor: pointer; transition: transform 0.1s; }
+  .homeActBtn svg { width: calc(24px * var(--hs, 1)); height: calc(24px * var(--hs, 1)); }
+  .homeActBtn:active { transform: scale(0.96); }
+  #app.home-mode.landscape > #controls { grid-area: 7 / 4 / 8 / 5; justify-self: stretch; align-self: stretch; margin: 0 !important; padding: calc(4px * var(--hs, 1)) 0 calc(12px * var(--hs, 1)) !important; gap: calc(14px * var(--hs, 1)) !important; }
+  #app.home-mode.landscape .ctrlBtn { width: calc(52px * var(--hs, 1)) !important; height: calc(52px * var(--hs, 1)) !important; border: none !important; }
+  #app.home-mode.landscape:not(.neumorphic) .ctrlBtn { background: var(--hb) !important; }
+  #app.home-mode.landscape .ctrlBtn svg { width: calc(22px * var(--hs, 1)) !important; height: calc(22px * var(--hs, 1)) !important; }
+  #app.home-mode.landscape #playBtn { width: calc(76px * var(--hs, 1)) !important; height: calc(76px * var(--hs, 1)) !important; margin: 0 calc(10px * var(--hs, 1)); }
+  #app.home-mode.landscape #playIcon { width: calc(34px * var(--hs, 1)) !important; height: calc(34px * var(--hs, 1)) !important; }
+  #app.home-mode.landscape .sideBtn { width: calc(52px * var(--hs, 1)); height: calc(52px * var(--hs, 1)); margin: 0 calc(18px * var(--hs, 1)); border-radius: 50%; border: none; background: var(--hb); }
+  #app.home-mode.landscape .sideBtn svg { width: calc(22px * var(--hs, 1)) !important; height: calc(22px * var(--hs, 1)) !important; }
+  /* v3.73: тільки режим домашнього екрану */
+  #app.home-mode.landscape #pulseWrap, #app.home-mode.landscape #logoWrap { scale: 0.82 !important; } /* лише вигляд, розкладка (і візуалізатор) не змінюються */
+  #app.home-mode.landscape.ios-no-vol > #volRow { display: none !important; } /* опція «показувати слайдер гучності» */
+  #app.home-mode.landscape.list-mode #stations.listStyle .stationBtn { min-height: calc(42px * var(--hs, 1)) !important; max-height: calc(42px * var(--hs, 1)) !important; }
+  #app.home-mode.landscape #stationsDots .dot { scale: 1.7; } /* scale не змінює місце й відступи */
+  /* стрілки: центр на одній горизонталі з крапками */
+  #app.home-mode.landscape #stationsDots .stPageArrow { top: 50% !important; }
+  #app.home-mode.landscape.no-touch #stationsDots .stPageArrow { width: calc(34px * var(--hs, 1)) !important; height: calc(34px * var(--hs, 1)) !important; }
+  #app.home-mode.landscape.no-touch #stationsDots .stPageArrow svg { width: calc(28px * var(--hs, 1)) !important; height: calc(28px * var(--hs, 1)) !important; }
+  /* v3.74 */
+  #homeAddBtn, #homeRestartBtn { display: none; }
+  #app.home-mode.landscape #homeAddBtn, #app.home-mode.landscape #homeRestartBtn { display: flex; }
+  #app.home-mode.landscape #reloadBtn { display: none !important; }
+  #app.home-mode.landscape > #controls { --hs: var(--cbs, 1); --app-scale: var(--cbs, 1); gap: calc(var(--cg, 18px) * var(--hs)) !important; }
+  #app.home-mode.landscape > #controls > button { margin: 0 !important; }
+  /* додаткових ефектів візуалізатора («шапок») у цьому режимі немає, тож і галочку ховаємо */
+  #app.home-mode.landscape .capsLine { display: none !important; }
+  #app.home-mode.landscape #vizWrap .cap { display: none; }
+  /* трохи нижче, щоб гірлянда вміщалась під шапкою (top, а не translate: translate використовує зсув бічної панелі) */
+  #app.home-mode.landscape > #stationsWrap, #app.home-mode.landscape > #volRow { position: relative; top: calc(10px * var(--hs, 1)); }
+  /* сторінки сітки: блок однакового розміру на кожній, кнопки знизу; 1.5px по краях обрізаємо, щоб не визирала сусідня сторінка */
+  #app.home-mode.landscape #stations:not(.listStyle) { align-items: stretch !important; clip-path: inset(0 1.5px); }
+  #app.home-mode.landscape #stations:not(.listStyle) .stationsPage { align-content: end !important; }
+  /* світіння під кнопками: на всіх темах центральне, як на світлих */
+  /* #controls розтягнутий на всю колонку й не повинен перехоплювати натискання на «Меню» і «Ніч» */
+  #app.home-mode.landscape > #controls { pointer-events: none; }
+  #app.home-mode.landscape > #controls > button { pointer-events: auto; }
+  /* другорядні кнопки (+, Улюблені, Останні, Перезапуск): менші, з блідішими іконками, щоб відрізнялись від назад/вперед */
+  #app.home-mode.landscape > #controls > .sideBtn { width: calc(44px * var(--hs, 1)); height: calc(44px * var(--hs, 1)); }
+  #app.home-mode.landscape > #controls > .sideBtn:not(.noTrack):not(.favorited) svg { opacity: 0.75; }
+  #app.home-mode.landscape > #controls { background: radial-gradient(ellipse 50% 100% at 50% 100%, rgba(255,255,255,0.26) 0%, rgba(255,255,255,0.1) 55%, rgba(255,255,255,0) 100%); }
+  #app.home-mode.landscape.darkRowTheme > #controls { background: radial-gradient(ellipse 50% 100% at 50% 100%, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.09) 55%, rgba(255,255,255,0) 100%); }
+  #app.home-mode.landscape.neumorphic > #controls { background: none !important; }
+  #app.home-mode.landscape #topbarRight button { padding: calc(8px * var(--hs, 1)) !important; }
+  #app.home-mode.landscape #topbarRight button svg { width: calc(28px * var(--hs, 1)) !important; height: calc(28px * var(--hs, 1)) !important; }
+  #app.home-mode.landscape #stations .stationsPage { padding: calc(10px * var(--hs, 1)) !important; }
+  #app.home-mode.landscape #stations:not(.listStyle) .stationBtn { min-height: var(--stH, 52px) !important; max-height: var(--stH, 52px) !important; }
+  #app.home-mode.landscape > #sleepMainWarning { grid-area: 6 / 2 / 7 / 3; align-self: end; z-index: 3; padding: 0 !important; white-space: nowrap; font-size: calc(17px * var(--hs, 1)) !important; font-weight: 600; color: var(--fg) !important; }
+  #app.home-mode.landscape.panel-side #modalBg #modalCloseX { display: flex; }
+  /* «Масштабувати всюди»: вікна та налаштування */
+  html.ui-scale-all .modal > * { zoom: var(--uiz, 1); }
+  html.ui-scale-all #app.panel-side #modalBg .modal { width: min(90vw, calc(400px * var(--uiz, 1))); }
+  html.ui-scale-all.lc #app.panel-side #modalBg .modal { width: min(80vw, calc(340px * var(--uiz, 1))); }
+  #app.neumorphic.home-mode.landscape > #headerBand, #app.neumorphic.home-mode.landscape #homeClock, #app.neumorphic.home-mode.landscape .homeActBtn, #app.neumorphic.home-mode.landscape .sideBtn { background: none !important; box-shadow: inset 5px 5px 11px var(--neuDark), inset -5px -5px 11px var(--neuLight) !important; }
+  #app.neumorphic.theme-neuLight.home-mode.landscape > #headerBand, #app.neumorphic.theme-neuLight.home-mode.landscape #homeClock, #app.neumorphic.theme-neuLight.home-mode.landscape .homeActBtn, #app.neumorphic.theme-neuLight.home-mode.landscape .sideBtn { box-shadow: inset 4px 4px 9px var(--neuDark), inset -4px -4px 9px var(--neuLight) !important; }
+  /* неоморфні: «Меню», «Ніч» і блок годинника випуклі */
+  #app.neumorphic.home-mode.landscape #homeMenuBtn, #app.neumorphic.home-mode.landscape #homeNightBtn, #app.neumorphic.home-mode.landscape #homeClock, #app.neumorphic.theme-neuLight.home-mode.landscape #homeClock { box-shadow: 5px 5px 11px var(--neuDark), -5px -5px 11px var(--neuLight) !important; }
+  #app.neumorphic.home-mode.landscape #homeMenuBtn:active, #app.neumorphic.home-mode.landscape #homeNightBtn:active { box-shadow: inset 4px 4px 9px var(--neuDark), inset -4px -4px 9px var(--neuLight) !important; }
+  html.ps-anim-off .hClk .hcInner { transition: none !important; }
+
+  /* ===== Нічний режим (за ескізом): чорний екран, великий годинник з датою, назва пісні й станції, три кнопки, значок виходу ===== */
+  #app.night-mode > .toast { z-index: 60; }
+  #app > #nightScreen { display: block; position: absolute; inset: 0; z-index: 40; background: #000; color: #9a8f80; --nu: calc(var(--vs, 1) * 1px); -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.7s ease, visibility 0s linear 0.7s; }
+  #app.night-mode > #nightScreen { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity 0.7s ease, visibility 0s; }
+  #nightClock { position: absolute; left: calc(var(--nu) * 36); top: calc(var(--nu) * 12); --cs: calc(var(--nu) * 1.3); width: calc(200 * var(--cs)); height: calc(84 * var(--cs)); color: #9a8f80; pointer-events: none; transform: translate(calc(var(--nu) * var(--ndx, 0)), calc(var(--nu) * var(--ndy, 0))); transition: transform 8s ease-in-out; }
+  html.ps-anim-off #nightClock { transition: none !important; }
+  #nightClock .hcDate, #nightClock .hcWd, #nightClock .hcDm { color: #7a7164; opacity: 1; }
+  #nightMid { position: absolute; left: calc(var(--nu) * 100); right: calc(var(--nu) * 100); top: calc(var(--nu) * 129); text-align: center; }
+  #nightTitle { min-height: calc(var(--nu) * 70); display: flex; align-items: center; justify-content: center; font-size: calc(var(--nu) * 28); font-weight: 500; line-height: 1.25; color: #a89d8c; }
+  #nightTitleText { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; word-break: break-word; }
+  #nightStation { margin-top: calc(var(--nu) * 6); font-size: calc(var(--nu) * 20); color: #6f6759; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #nightControls { position: absolute; left: 0; right: 0; bottom: calc(var(--nu) * 129); display: flex; justify-content: center; align-items: center; gap: calc(var(--nu) * 56); }
+  #nightExit { position: absolute; bottom: calc(var(--nu) * 14); right: calc(var(--nu) * 18); width: calc(var(--nu) * 118); height: calc(var(--nu) * 79); display: flex; align-items: center; justify-content: center; background: none; border: none; color: #8a8072; cursor: pointer; padding: 0; }
+  #nightExit svg { width: calc(var(--nu) * 36); height: calc(var(--nu) * 36); }
+  #nightControls .nBtn { border-radius: 50%; background: none; color: #8a8072; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; transition: opacity 0.1s; }
+  #nightControls .nBtn:active { opacity: 0.6; }
+  #nightControls .nSide { width: calc(var(--nu) * 62); height: calc(var(--nu) * 62); border: 1.5px solid #5E5E5E; }
+  #nightControls .nMain { width: calc(var(--nu) * 80); height: calc(var(--nu) * 80); border: 2px solid #7a7164; color: #9a8f80; }
+  #nightControls .nSide svg { width: calc(var(--nu) * 28) !important; height: calc(var(--nu) * 28) !important; }
+  #nightControls .nMain svg { width: calc(var(--nu) * 36) !important; height: calc(var(--nu) * 36) !important; }
 </style>
 </head>
 <body>
@@ -2223,6 +2410,7 @@ html.lc .tabs button {
   </div>
 
   <div id="controls">
+    <button class="sideBtn" id="homeAddBtn" aria-label="додати станцію" title="+"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
     <button class="sideBtn" id="favSideBtn" aria-label="favorite" title="Додати до улюблених" data-i18n-title="favAddTitle"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
     <button class="ctrlBtn" id="menuBtn" aria-label="меню" data-i18n-aria="menuWord"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button>
     <button class="ctrlBtn" id="prevBtn" aria-label="попередня станція" style="display:none;" data-i18n-aria="prevStationWord"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5"/></svg></button>
@@ -2230,6 +2418,32 @@ html.lc .tabs button {
     <button class="ctrlBtn" id="nextBtn" aria-label="наступна станція" style="display:none;" data-i18n-aria="nextStationWord"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg></button>
     <button class="ctrlBtn" id="stopBtn" aria-label="стоп" data-i18n-aria="stopWord"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5" width="14" height="14" rx="2"/></svg></button>
     <button class="sideBtn" id="histSideBtn" aria-label="history" title="Останні пісні" data-i18n-title="recentSongsTitle"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
+    <button class="sideBtn" id="homeRestartBtn" aria-label="оновити" data-i18n-aria="refreshWord"></button>
+  </div>
+
+  <div id="homeClock" class="hClk" data-style="0" role="button" aria-label="clock"><div class="hcInner">
+    <div class="hcDigital"><div id="homeClockTime" class="hcTime">00:00</div><div id="homeClockDate" class="hcDate"></div></div>
+    <div class="hcRow">
+      <div class="hcStack"><span class="hcHH">00</span><span class="hcMM">00</span></div>
+      <div class="hcAnalog"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="hcFace" cx="50" cy="50" r="46"/><g class="hcTicks"></g><g class="hcDots"></g><g class="hcNums"></g><line class="hcHandH" x1="50" y1="50" x2="50" y2="29"/><line class="hcHandM" x1="50" y1="50" x2="50" y2="16"/><circle class="hcDot" cx="50" cy="50" r="3.4"/></svg></div>
+      <div class="hcCal"><span class="hcDay"></span><span class="hcMon"></span></div>
+      <div class="hcSide"><div class="hcSideTime"></div><div class="hcWd"></div><div class="hcDm"></div></div>
+    </div>
+    <div class="hcFlip"><div class="hcFlipRow"><span class="hcFH">00</span><span class="hcFC">:</span><span class="hcFM">00</span></div><div class="hcFlipDate"></div></div>
+    <div class="hcTri"><div class="hcTriWd"></div><div class="hcTriTime">00:00</div><div class="hcTriDm"></div></div>
+  </div><div class="hcBadge"></div></div>
+  <button type="button" class="homeActBtn" id="homeMenuBtn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg><span data-i18n="homeMenuBtn">Меню</span></button>
+  <button type="button" class="homeActBtn" id="homeNightBtn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span data-i18n="homeNightBtn">Ніч</span></button>
+
+  <div id="nightScreen" aria-hidden="true">
+    <div id="nightClock" class="hClk" data-style="0"><div class="hcInner ncInner"></div></div>
+    <button type="button" id="nightExit" aria-label="Exit night mode" data-i18n-aria="homeNightExit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg></button>
+    <div id="nightMid"><div id="nightTitle"><span id="nightTitleText"></span></div><div id="nightStation"></div></div>
+    <div id="nightControls">
+      <button type="button" class="nBtn nSide" id="nightPrev" aria-label="previous"></button>
+      <button type="button" class="nBtn nMain" id="nightPlay" aria-label="play"></button>
+      <button type="button" class="nBtn nSide" id="nightNext" aria-label="next"></button>
+    </div>
   </div>
 
   <div class="toast" id="toast"></div>
@@ -2528,7 +2742,7 @@ html.lc .tabs button {
 
           <a class="ghostBtn" id="contactLink" href="mailto:tsuand@gmail.com" style="display:flex; align-items:center; justify-content:center; gap:8px; margin-top:14px;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg><span data-i18n="contactLabel">Контакт з розробником</span></a>
           <!-- УВАГА: версія вказується у ДВОХ місцях — тут і в const APP_VERSION (JS). Міняти обидва. -->
-          <div class="hint" id="versionLine" style="margin-top:12px;">Версія 3.60</div>
+          <div class="hint" id="versionLine" style="margin-top:12px;">Версія 3.65</div>
           <div class="authorLine">ATsuAnd © 2026</div>
         </div>
 
@@ -2541,9 +2755,19 @@ html.lc .tabs button {
               <button type="button" id="scalePlus" aria-label="збільшити"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
             </div>
             <div class="hint" data-i18n="scaleHint" style="text-align:center; margin-top:4px;">Розмір кнопок і шрифтів на головному екрані. Не впливає на панель налаштувань.</div>
+            <div class="checkLine"><input type="checkbox" id="scaleAllToggle"><label for="scaleAllToggle" data-i18n="scaleAllLabel">Масштабувати також налаштування та всі вікна</label></div>
           </div>
           <div class="settingBlock">
             <div class="switchRow"><svg class="swIcon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg><label for="powerSaveToggle" data-i18n="powerSaveLabel">Енергозбереження</label><input type="checkbox" id="powerSaveToggle" class="switch"></div>
+          </div>
+          <div class="settingBlock">
+            <div class="switchRow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><label for="homeModeToggle" data-i18n="homeModeLabel">Режим домашнього екрану</label><input type="checkbox" id="homeModeToggle" class="switch"></div>
+            <div class="hint" data-i18n="homeModeHint" style="margin-top:2px;">Для екрана, що працює постійно (наприклад, Echo Show): годинник, нова розкладка, вимкнений бічний жест.</div>
+            <div id="homeSubOpts" style="display:none;">
+              <div class="checkLine" style="margin-top:8px;"><input type="checkbox" id="homePSToggle"><label for="homePSToggle" data-i18n="homePSLabel">Економія ресурсів у цьому режимі</label></div>
+              <div class="hint" data-i18n="homePSHint" style="margin-top:2px;">Вимикає розмиття та важкі анімації лише поки ввімкнено режим домашнього екрану.</div>
+              <div class="checkLine" style="margin-top:8px;"><input type="checkbox" id="homeNoSwipeToggle"><label for="homeNoSwipeToggle" data-i18n="homeNoSwipeLabel">Вимикати бічний жест відкриття меню в цьому режимі</label></div>
+            </div>
           </div>
           <div class="settingBlock">
             <div class="switchRow sleepRow">
@@ -2587,7 +2811,7 @@ html.lc .tabs button {
             <div class="checkLine" id="hoverPreviewRow"><input type="checkbox" id="hoverPreviewToggle"><label for="hoverPreviewToggle" data-i18n="hoverPreviewLabel">Назва пісні при наведенні мишки на кнопки станцій</label></div>
             <div class="checkLine"><input type="checkbox" id="realVizToggle"><label for="realVizToggle" data-i18n="realVizLabel">Вимкнути псевдо-візуалізатор</label></div>
             <div class="checkLine" id="showVolIOSRow"><input type="checkbox" id="showVolIOSToggle"><label for="showVolIOSToggle" data-i18n="showVolIOSLabel">Показувати слайдер гучності на iOS</label></div>
-            <div class="checkLine"><input type="checkbox" id="hideCapsToggle"><label for="hideCapsToggle" data-i18n="hideCapsLabel">Вимкнути додаткові ефекти візуалізатора</label></div>
+            <div class="checkLine capsLine"><input type="checkbox" id="hideCapsToggle"><label for="hideCapsToggle" data-i18n="hideCapsLabel">Вимкнути додаткові ефекти візуалізатора</label></div>
             <div class="alt-style-container" id="altStyleContainer">
               <div class="checkLine"><input type="checkbox" id="altStationStyleToggle"><label for="altStationStyleToggle" data-i18n="altStationStyleLabel">Заокруглені кнопки станцій</label></div>
             </div>
@@ -2845,7 +3069,7 @@ tabSync:"Синхр.", tabSyncLong:"Синхронізація", tabStats:"Ст�
     langTitle:"Мова (Language)", themeTitle:"Тема", centerElementTitle:"Елемент по центру", vizShowLabel:"Аудіо-візуалізатор", vizLogoLabel:"Показувати лого", pulseShowLabel:"Пульсуючий круг", logoShowLabel:"Лого станції", 
     wakeLockLabel:"Не вимикати екран під час гри", devForceLandscapeLabel:"Примусовий горизонтальний вид", devForcePortraitLabel:"Примусовий вертикальний вид", forceTouchModeLabel:"Бокова панель налаштувань", forceDesktopModeLabel:"Компактне вікно налаштувань", swipeLabel:"Перемикати станції свайпом",
     sleepLabel:"Сон-таймер",
-    visualsTitle:"Візуалізація та вигляд", devLogsTitle:"Останні логи", devLogsCopy:"Копіювати", devLogsClear:"Очистити", devLogsEmpty:"Поки що порожньо", devLogsCopied:"Логи скопійовано", devModeLabel:"Режим розробника", visitorCounterLabel:"Рахувати відвідування (лічильник)", visitorLegacyCounterLabel:"Використовувати старий лічильник (countapi)", realVizLabel:"Вимкнути псевдо-візуалізатор", blackWhiteLabel:"Кольорові кнопки станцій", devToastsLabel:"Показувати спливаючі логи подій", hideCapsLabel:"Вимкнути додаткові ефекти візуалізатора", showVolIOSLabel:"Показувати слайдер гучності", forceProxyLabel:"Завжди через CORS-проксі", altStationStyleLabel:"Заокруглені кнопки станцій", powerSaveLabel:"Енергозбереження", simDropLabel:"Симулювати обрив потоку", autoThemeLabel:"Автоматична зміна теми", autoThemeDevice:"За темою пристрою", autoThemeTime:"За часом доби (схід/захід сонця, Варшава)", statsSpoiler:"Статистика прослуховування", resetStatsLabel:"Скинути статистику", session:"Сесія", totalAllStations:"Загалом годин", showMoreStats:"Показати ще {n}", newVersionAvailable:"Доступна нова версія додатку", updateNowBtn:"Оновити", updateHideBtn:"Приховати", reserveSearchHint:"Якщо станцію не вдалось знайти автоматично: перейди на {site}, знайди потрібну хвилю і скопіюй її назву та посилання у поля нижче.", findStationOn:"Знайти станцію на: {site} ↗",
+    scaleAllLabel:"Масштабувати також налаштування та всі вікна", diagRefused:"Станція відхилила запит (код {code})", diagNotAudio:"За цією адресою немає аудіопотоку", diagNoServer:"Сервер станції не відповідає (код {code})", diagFormat:"Формат потоку не підтримується браузером", diagLimit:"Вичерпано ліміт запитів воркера", homeModeLabel:"Режим домашнього екрану", homeModeHint:"Для екрана, що працює постійно (наприклад, Echo Show): годинник, нова розкладка, вимкнений бічний жест.", homePSLabel:"Економія ресурсів у цьому режимі", homePSHint:"Вимикає розмиття та важкі анімації лише поки ввімкнено режим домашнього екрану.", homeMenuBtn:"Меню", homeNightBtn:"Ніч", homeNightSoon:"Нічний режим буде в наступному кроці", homeNightExit:"Вийти з нічного режиму", homeNoSwipeLabel:"Вимикати бічний жест відкриття меню в цьому режимі", visualsTitle:"Візуалізація та вигляд", devLogsTitle:"Останні логи", devLogsCopy:"Копіювати", devLogsClear:"Очистити", devLogsEmpty:"Поки що порожньо", devLogsCopied:"Логи скопійовано", devModeLabel:"Режим розробника", visitorCounterLabel:"Рахувати відвідування (лічильник)", visitorLegacyCounterLabel:"Використовувати старий лічильник (countapi)", realVizLabel:"Вимкнути псевдо-візуалізатор", blackWhiteLabel:"Кольорові кнопки станцій", devToastsLabel:"Показувати спливаючі логи подій", hideCapsLabel:"Вимкнути додаткові ефекти візуалізатора", showVolIOSLabel:"Показувати слайдер гучності", forceProxyLabel:"Завжди через CORS-проксі", altStationStyleLabel:"Заокруглені кнопки станцій", powerSaveLabel:"Енергозбереження", simDropLabel:"Симулювати обрив потоку", autoThemeLabel:"Автоматична зміна теми", autoThemeDevice:"За темою пристрою", autoThemeTime:"За часом доби (схід/захід сонця, Варшава)", statsSpoiler:"Статистика прослуховування", resetStatsLabel:"Скинути статистику", session:"Сесія", totalAllStations:"Загалом годин", showMoreStats:"Показати ще {n}", newVersionAvailable:"Доступна нова версія додатку", updateNowBtn:"Оновити", updateHideBtn:"Приховати", reserveSearchHint:"Якщо станцію не вдалось знайти автоматично: перейди на {site}, знайди потрібну хвилю і скопіюй її назву та посилання у поля нижче.", findStationOn:"Знайти станцію на: {site} ↗",
     contactLabel:"Контакт з розробником", usedThisSession:"Використано за сесію", resetDefaultsLabel:"Скинути до заводських налаштувань", minutesWord:"хв", sleepUntil:"до", sleepCustom:"Своє…", visitorsToday:"Сьогодні", visitorsTotal:"Всього", visitorsUnavailable:"Візити: недоступно", appDataSize:"Дані додатку", loading:"...", exportBtn:"Експортувати все", importBtn:"Імпортувати все", restoreDefault:"Скинути до версії з файлу", manualStationsQ:"Зберегти станції та улюблені пісні?", keepManual:"Так, зберегти", removeManual:"Ні, повне скидання", searchNewStations:"Пошук нових станцій", editTitle:"Редагувати станцію", filterAnyGenre:"Будь-який жанр", filterAnyCountry:"Будь-яка країна", editSectionBasic:"Основне", editSectionIcon:"Іконка та інфо", editSectionTrack:"Назва треку, що грає",
     etOff:"Вимкнено (назва станції)", etAdmin:"З серверу адміністратора (якщо є)", etManual:"Вручну за посиланням", etIcy:"Автоматично з потоку (ICY)", etIcyHint:"Назва визначатиметься з метаданих самого аудіопотоку станції — окреме посилання не потрібне.",
     save:"Зберегти", deleteStation:"Видалити", phUrl:"Пряме посилання на потік (https://...)", phSearch:"Пошук у базі radio-browser.info",
@@ -2863,7 +3087,7 @@ tabSync:"Sync", tabSyncLong:"Synchronizacja", tabStats:"Statystyki", tabStatsSho
     langTitle:"Język (Language)", themeTitle:"Motyw", centerElementTitle:"Element na środku", vizShowLabel:"Wizualizator audio", vizLogoLabel:"Pokazuj logo", pulseShowLabel:"Pulsujące koło", logoShowLabel:"Logo stacji", 
     wakeLockLabel:"Nie wygaszaj ekranu podczas odtwarzania", devForceLandscapeLabel:"Wymuszony widok poziomy", devForcePortraitLabel:"Wymuszony widok pionowy", forceTouchModeLabel:"Boczny panel ustawień", forceDesktopModeLabel:"Kompaktowe okno ustawień", swipeLabel:"Zmiana stacji przesunięciem",
     sleepLabel:"Wyłącznik czasowy",
-    visualsTitle:"Wizualizacja i wygląd", devLogsTitle:"Ostatnie logi", devLogsCopy:"Kopiuj", devLogsClear:"Wyczyść", devLogsEmpty:"Na razie pusto", devLogsCopied:"Skopiowano logi", devModeLabel:"Tryb dewelopera", visitorCounterLabel:"Liczyć odwiedziny (licznik)", visitorLegacyCounterLabel:"Używać stary licznik (countapi)", realVizLabel:"Wyłącz pseudo-wizualizator", blackWhiteLabel:"Kolorowe przyciski stacji", devToastsLabel:"Pokazuj wyskakujące logi zdarzeń", hideCapsLabel:"Wyłącz dodatkowe efekty wizualizatora", showVolIOSLabel:"Pokazuj suwak głośności", forceProxyLabel:"Zawsze przez proxy CORS", altStationStyleLabel:"Zaokrąglone przyciski stacji", powerSaveLabel:"Oszczędzanie energii", simDropLabel:"Symuluj zerwanie strumienia", autoThemeLabel:"Automatyczna zmiana motywu", autoThemeDevice:"Wg motywu urządzenia", autoThemeTime:"Wg pory dnia (Warszawa)", statsSpoiler:"Statystyki odsłuchu", resetStatsLabel:"Zresetuj statystyki", session:"Sesja", totalAllStations:"Razem wszystkie stacje", showMoreStats:"Pokaż jeszcze {n}", newVersionAvailable:"Dostępna nowa wersja aplikacji", updateNowBtn:"Aktualizuj", updateHideBtn:"Ukryj", reserveSearchHint:"Jeśli stacji nie udało się znaleźć automatycznie: przejdź na {site}, znajdź stację i wklej jej nazwę oraz link poniżej.", findStationOn:"Znajdź stację na: {site} ↗",
+    scaleAllLabel:"Skaluj też ustawienia i wszystkie okna", diagRefused:"Stacja odrzuciła połączenie (kod {code})", diagNotAudio:"Pod tym adresem nie ma strumienia audio", diagNoServer:"Serwer stacji nie odpowiada (kod {code})", diagFormat:"Przeglądarka nie obsługuje formatu strumienia", diagLimit:"Wyczerpany limit zapytań workera", homeModeLabel:"Tryb ekranu głównego", homeModeHint:"Dla stale włączonego ekranu (np. Echo Show): zegar, nowy układ, wyłączony gest boczny.", homePSLabel:"Oszczędzanie zasobów w tym trybie", homePSHint:"Wyłącza blur i ciężkie animacje tylko przy włączonym trybie ekranu głównego.", homeMenuBtn:"Menu", homeNightBtn:"Noc", homeNightSoon:"Tryb nocny pojawi się w następnym kroku", homeNightExit:"Wyjdź z trybu nocnego", homeNoSwipeLabel:"Wyłącz boczny gest otwierania menu w tym trybie", visualsTitle:"Wizualizacja i wygląd", devLogsTitle:"Ostatnie logi", devLogsCopy:"Kopiuj", devLogsClear:"Wyczyść", devLogsEmpty:"Na razie pusto", devLogsCopied:"Skopiowano logi", devModeLabel:"Tryb dewelopera", visitorCounterLabel:"Liczyć odwiedziny (licznik)", visitorLegacyCounterLabel:"Używać stary licznik (countapi)", realVizLabel:"Wyłącz pseudo-wizualizator", blackWhiteLabel:"Kolorowe przyciski stacji", devToastsLabel:"Pokazuj wyskakujące logi zdarzeń", hideCapsLabel:"Wyłącz dodatkowe efekty wizualizatora", showVolIOSLabel:"Pokazuj suwak głośności", forceProxyLabel:"Zawsze przez proxy CORS", altStationStyleLabel:"Zaokrąglone przyciski stacji", powerSaveLabel:"Oszczędzanie energii", simDropLabel:"Symuluj zerwanie strumienia", autoThemeLabel:"Automatyczna zmiana motywu", autoThemeDevice:"Wg motywu urządzenia", autoThemeTime:"Wg pory dnia (Warszawa)", statsSpoiler:"Statystyki odsłuchu", resetStatsLabel:"Zresetuj statystyki", session:"Sesja", totalAllStations:"Razem wszystkie stacje", showMoreStats:"Pokaż jeszcze {n}", newVersionAvailable:"Dostępna nowa wersja aplikacji", updateNowBtn:"Aktualizuj", updateHideBtn:"Ukryj", reserveSearchHint:"Jeśli stacji nie udało się znaleźć automatycznie: przejdź na {site}, znajdź stację i wklej jej nazwę oraz link poniżej.", findStationOn:"Znajdź stację na: {site} ↗",
     contactLabel:"Kontakt z twórcą", usedThisSession:"Zużyto w tej sesji", resetDefaultsLabel:"Przywróć ustawienia fabryczne", minutesWord:"min", sleepUntil:"do", sleepCustom:"Własna…", visitorsToday:"Dzisiaj", visitorsTotal:"Razem", visitorsUnavailable:"Wizyty: niedostępne", appDataSize:"Dane aplikacji", loading:"...", exportBtn:"Eksportuj wszystko", importBtn:"Importuj wszystko", restoreDefault:"Zresetuj do wersji z pliku", manualStationsQ:"Zachować stacje i ulubione utwory?", keepManual:"Tak, zachowaj", removeManual:"Nie, pełny reset", searchNewStations:"Szukaj nowych stacji", editTitle:"Edytuj stację", filterAnyGenre:"Dowolny gatunek", filterAnyCountry:"Dowolny kraj", editSectionBasic:"Podstawowe", editSectionIcon:"Ikona i info", editSectionTrack:"Nazwa utworu",
     etOff:"Wyłączone (nazwa stacji)", etAdmin:"Z serwera administratora (jeśli jest)", etManual:"Ręcznie, wg linku", etIcy:"Automatycznie ze strumienia (ICY)", etIcyHint:"Tytuł będzie pobierany z metadanych samego strumienia audio stacji — osobny link nie jest potrzebny.",
     save:"Zapisz", deleteStation:"Usuń", phUrl:"Bezpośredni link do strumienia (https://...)", phSearch:"Szukaj w bazie radio-browser.info",
@@ -2881,7 +3105,7 @@ tabSync:"Sync", tabSyncLong:"Synchronization", tabStats:"Statistics", tabStatsSh
     langTitle:"Language", themeTitle:"Theme", centerElementTitle:"Center element", vizShowLabel:"Audio visualizer", vizLogoLabel:"Show logo", pulseShowLabel:"Pulsing circle", logoShowLabel:"Station logo", 
     wakeLockLabel:"Keep screen on while playing", devForceLandscapeLabel:"Force landscape layout", devForcePortraitLabel:"Force portrait layout", forceTouchModeLabel:"Side settings panel", scaleTitle:"Interface scale", scaleHint:"Size of buttons and fonts on the main screen", forceDesktopModeLabel:"Compact settings window", swipeLabel:"Swipe to change stations",
     sleepLabel:"Sleep timer",
-    visualsTitle:"Visuals & appearance", devLogsTitle:"Recent logs", devLogsCopy:"Copy", devLogsClear:"Clear", devLogsEmpty:"Nothing yet", devLogsCopied:"Logs copied", devModeLabel:"Developer mode", visitorCounterLabel:"Count visits (counter)", visitorLegacyCounterLabel:"Use legacy counter (countapi)", realVizLabel:"Turn off pseudo-visualizer", blackWhiteLabel:"Colored station buttons", devToastsLabel:"Show event log popups", hideCapsLabel:"Turn off extra visualizer effects", showVolIOSLabel:"Show volume slider", forceProxyLabel:"Always use CORS proxy", altStationStyleLabel:"Rounded station buttons", powerSaveLabel:"Power saving", simDropLabel:"Simulate stream drop", autoThemeLabel:"Automatic theme switching", autoThemeDevice:"By device theme", autoThemeTime:"By time of day (Warsaw)", statsSpoiler:"Listening statistics", resetStatsLabel:"Reset statistics", session:"session", totalAllStations:"All stations combined", showMoreStats:"Show {n} more", newVersionAvailable:"A new app version is available", updateNowBtn:"Update", updateHideBtn:"Hide", reserveSearchHint:"If a station could not be found automatically: go to {site}, find the station, and paste its name and link below.", findStationOn:"Find a station on: {site} ↗",
+    scaleAllLabel:"Also scale settings and all windows", diagRefused:"The station refused the request (code {code})", diagNotAudio:"There is no audio stream at this address", diagNoServer:"The station server is not responding (code {code})", diagFormat:"The browser does not support this stream format", diagLimit:"The worker request limit is used up", homeModeLabel:"Home screen mode", homeModeHint:"For an always-on screen (e.g. Echo Show): clock, new layout, side swipe off.", homePSLabel:"Resource saving in this mode", homePSHint:"Turns off blur and heavy animations only while home screen mode is on.", homeMenuBtn:"Menu", homeNightBtn:"Night", homeNightSoon:"Night mode comes in the next step", homeNightExit:"Exit night mode", homeNoSwipeLabel:"Disable the side swipe that opens the menu in this mode", visualsTitle:"Visuals & appearance", devLogsTitle:"Recent logs", devLogsCopy:"Copy", devLogsClear:"Clear", devLogsEmpty:"Nothing yet", devLogsCopied:"Logs copied", devModeLabel:"Developer mode", visitorCounterLabel:"Count visits (counter)", visitorLegacyCounterLabel:"Use legacy counter (countapi)", realVizLabel:"Turn off pseudo-visualizer", blackWhiteLabel:"Colored station buttons", devToastsLabel:"Show event log popups", hideCapsLabel:"Turn off extra visualizer effects", showVolIOSLabel:"Show volume slider", forceProxyLabel:"Always use CORS proxy", altStationStyleLabel:"Rounded station buttons", powerSaveLabel:"Power saving", simDropLabel:"Simulate stream drop", autoThemeLabel:"Automatic theme switching", autoThemeDevice:"By device theme", autoThemeTime:"By time of day (Warsaw)", statsSpoiler:"Listening statistics", resetStatsLabel:"Reset statistics", session:"session", totalAllStations:"All stations combined", showMoreStats:"Show {n} more", newVersionAvailable:"A new app version is available", updateNowBtn:"Update", updateHideBtn:"Hide", reserveSearchHint:"If a station could not be found automatically: go to {site}, find the station, and paste its name and link below.", findStationOn:"Find a station on: {site} ↗",
     contactLabel:"Contact the developer", usedThisSession:"Used this session", resetDefaultsLabel:"Reset to factory settings", minutesWord:"min", sleepUntil:"until", sleepCustom:"Custom…", visitorsToday:"Today", visitorsTotal:"Total", visitorsUnavailable:"Visits: unavailable", appDataSize:"App data", loading:"...", exportBtn:"Export all", importBtn:"Import all", restoreDefault:"Reset to file version", manualStationsQ:"Keep stations and liked songs?", keepManual:"Yes, keep them", removeManual:"No, full reset", searchNewStations:"Search for new stations", editTitle:"Edit station", filterAnyGenre:"Any genre", filterAnyCountry:"Any country", editSectionBasic:"Basic info", editSectionIcon:"Icon & info", editSectionTrack:"Now-playing title",
     etOff:"Off (station name)", etAdmin:"From the admin server (if available)", etManual:"Manually, by link", etIcy:"Automatically from the stream (ICY)", etIcyHint:"The title will be read from the station's own audio stream metadata — no separate link needed.",
     save:"Save", deleteStation:"Delete", phUrl:"Direct stream link (https://...)", phSearch:"Search radio-browser.info",
@@ -3189,8 +3413,11 @@ function applyAutoThemeIfNeeded() {
   const targetId = wantDark ? (cur.darkRow ? cur.id : cur.pair) : (cur.darkRow ? cur.pair : cur.id);
   if (targetId !== state.settings.theme) { state.settings.theme = targetId; saveState(); applyTheme(); renderStations(); const rt = document.getElementById("themeRowLight"); if (rt) renderThemeRow(); }
 }
-function psAnimOff() { return !!(state && state.settings && (state.settings.powerSaveMode || state.settings.psNoAnim)); }
-function psBlurOff() { return !!(state && state.settings && (state.settings.powerSaveMode || state.settings.psNoBlur)); }
+// Режим домашнього екрану + його власне «економити ресурси»: працює як додаткова умова і нічого не перезаписує в налаштуваннях користувача.
+function homePS() { return !!(state && state.settings && state.settings.homeMode && state.settings.homePS && homeLayoutOn()); }
+function psVizOff() { return !!(state && state.settings && (state.settings.psNoViz || homePS())); }
+function psAnimOff() { return !!(state && state.settings && (state.settings.powerSaveMode || state.settings.psNoAnim || homePS())); }
+function psBlurOff() { return !!(state && state.settings && (state.settings.powerSaveMode || state.settings.psNoBlur || homePS())); }
 function applyPsHtmlClasses() {
   try {
     document.documentElement.classList.toggle("ps-anim-off", psAnimOff());
@@ -3529,7 +3756,7 @@ const DEFAULT_CONTACT_EMAIL = "tsuand@gmail.com";
 // Сторінка, що відкривається кліком на підпис автора; можна замінити тегом <author_site> у Google-файлі.
 const DEFAULT_AUTHOR_SITE = "https://github.com/MojeRadio/MojeRadio.github.io";
 // УВАГА: версія вказується у ДВОХ місцях — тут і в тексті «Версія …» (#versionLine) у HTML. Міняти обидва.
-const APP_VERSION = "3.60";
+const APP_VERSION = "3.65";
 // Проксі для тексту/JSON (синк списку станцій, опитування назви треку тощо).
 // Твій воркер — завжди перший (швидший і стабільніший за публічні), решта — резервні.
 const DEFAULT_WORKER_BASE = "https://mojeradio-proxy.tsuand.workers.dev";
@@ -3739,9 +3966,9 @@ let state = {
     language: "en", theme: "classic", autoThemeEnabled: false, autoThemeMode: "device",
     devMode: false, devToasts: false, showVolIOS: false,  hideCaps: false, landscapeCompact: false, landscapeUserSet: false, forceLandscape: false, forcePortrait: false, forceProxy: false, showRaw: false, altStationStyle: true, wakeLock: false, visitorCounterEnabled: true, visitorCounterUseLegacy: false, realVizEnabled: !(/iPad|iPhone|iPod/.test(navigator.userAgent || "") || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)), blackWhiteStations: true,
     swipeEnabled: false, gridLongPressEdit: false, autoSwitchOnError: false, sleepEnabled: false, sleepMinutes: 30, showPrevNextButtons: true,
-    psNoAnim: false, psNoBlur: false, psNoViz: false, psDebounceSave: false, httpsFirst: true, httpsFirstUserSet: false, contactEmailFromFile: "", disabledFeatures: [], healthcheckUrl: "", healthcheckInterval: 60, centerMode: "viz", vizShowLogo: true,
+    psNoAnim: false, psNoBlur: false, psNoViz: false, homeMode: false, homePS: false, homeNoSwipe: true, homeClockStyle: 0, psDebounceSave: false, httpsFirst: true, httpsFirstUserSet: false, contactEmailFromFile: "", disabledFeatures: [], healthcheckUrl: "", healthcheckInterval: 60, centerMode: "viz", vizShowLogo: true,
     forceTouchMode: false, forceDesktopMode: false,
-    hoverPreviewEnabled: true, festiveOn: true, showVol: true,
+    hoverPreviewEnabled: true, festiveOn: true, festiveLate: false, showVol: true,
     adaptiveTheme: false, adaptiveNewSeen: false, festiveNewSeen: false, garlandMode: 0,
     overridePoll: false, pollMs: 5000,
     overrideMessage: false, messageShow: false, message: "",
@@ -4149,6 +4376,65 @@ let eqNodes = [];
 let eqPreNode = null;
 let normGainNode = null, normLimiter = null, normAnalyser = null, normAgcBuf = null;
 let normMeasureTimer = null;
+// Якщо <audio> вже підключено до Web Audio, це назавжди (до перезавантаження сторінки):
+// потік без CORS тоді грав би БЕЗ ЗВУКУ. Тому після підключення графа CORS потрібен у будь-якому вигляді.
+// corsBlocked: станції, які в CORS-режимі не заграли ні напряму, ні через воркер (до перезавантаження сторінки).
+const corsBlocked = {}, corsEverPlayed = {}, corsProxyTried = {};
+function needsCorsMode() { return !!sourceNode || (needsAudioGraph() && !corsBlocked[currentStreamOriginalUrl]); }
+// CORS-режим (візуалізатор/еквалайзер) не стартував: спочатку воркер, потім звичайне підключення без графа.
+function tryCorsFallback(url) {
+  if (corsAttemptState !== "cors" || navigator.onLine === false) return false;
+  const src = audioEl.src || url;                      // що реально не заграло: пряма адреса чи воркер
+  const proxied = isProxiedStreamUrl(src);
+  const original = proxied ? currentStreamOriginalUrl : url;
+  if (!original || corsEverPlayed[src]) return false;   // саме ця адреса вже грала — це просто обрив зв'язку
+  if (!proxied && !corsProxyTried[original] && STREAM_PROXIES.length) {
+    corsProxyTried[original] = true;
+    currentStreamOriginalUrl = original;
+    // Запам'ятовуємо: після паузи чи перезавантаження одразу йдемо через воркер, а не знову напряму.
+    corsSupportCache[original] = false;
+    corsStoreSave(original, false);
+    devLog("CORS напряму не вдався → пробую через воркер");
+    startPlaybackAttempt(STREAM_PROXIES[0] + encodeURIComponent(workerTarget(original)), true);
+    return true;
+  }
+  if (!sourceNode && !corsBlocked[original]) {
+    corsBlocked[original] = true;
+    currentStreamOriginalUrl = original;
+    devLog("CORS недоступний — граю напряму, візуалізатор симульований: " + original);
+    startPlaybackAttempt(original, true);
+    return true;
+  }
+  return false;
+}
+// Застосунок не на https (файл, http): коли потік http:// не грає ні напряму, ні по https — пробуємо воркер
+// (старі Shoutcast-сервери «ICY 200 OK» браузер сам відкрити не може).
+const workerFallbackTried = {};
+function tryWorkerFallback(url) {
+  if (isHttpsPage() || !url.startsWith("http://") || isProxiedStreamUrl(url) || !STREAM_PROXIES.length) return false;
+  if (hasPlayedOnceForCurrent || workerFallbackTried[url] || navigator.onLine === false) return false;
+  workerFallbackTried[url] = true;
+  setStreamRoute(url, "worker");
+  delete proxyAttemptsByUrl[url];
+  currentStreamOriginalUrl = url;
+  devLog("Напряму не грає → пробую через воркер: " + url);
+  startPlaybackAttempt(url, true);
+  return true;
+}
+// Shoutcast на адресі «http://сервер:порт/» віддає браузеру HTML-сторінку, а аудіо — лише на «/;».
+const slashForm = {}, slashFailed = {};
+function workerTarget(u) { return slashForm[u] || u; }
+function trySlashFallback(url) {
+  const src = audioEl.src || url;
+  if (hasPlayedOnceForCurrent || navigator.onLine === false || !isProxiedStreamUrl(src)) return false;
+  const original = currentStreamOriginalUrl;
+  if (!original || !/^https?:\/\/[^\/?#]+\/?$/i.test(original) || slashFailed[original]) return false;
+  if (slashForm[original]) { delete slashForm[original]; slashFailed[original] = true; return false; }
+  slashForm[original] = original.replace(/\/?$/, "/;");
+  devLog("Адреса без шляху → пробую через воркер із «/;»: " + slashForm[original]);
+  startPlaybackAttempt(STREAM_PROXIES[0] + encodeURIComponent(slashForm[original]), true);
+  return true;
+}
 function needsAudioGraph() {
   return !!((state.settings.eqEnabled && !isFeatureOff("eq")) || realVizWanted() || state.settings.volumeNormalization);
 }
@@ -4657,7 +4943,8 @@ function updateHideCapsRow() {
   } catch (e) {}
 }
 // На iOS слайдер гучності не працює — ховаємо, якщо у меню розробника не ввімкнено показ.
-function applyIOSVolRow() {
+function applyIOSVolRow(...args) { _applyIOSVolRow(...args); try { fitHomeExtras(); } catch (e) {} }
+function _applyIOSVolRow() {
   try {
     const hide = isIOSDevice ? !state.settings.showVolIOS : state.settings.showVol === false;
     const app = document.getElementById("app");
@@ -5484,7 +5771,7 @@ function syncVizPosition() {
 function fitStage() {
   const appEl = document.getElementById("app");
   const sw = document.getElementById("stageWrap");
-  if (!appEl || !sw || appEl.classList.contains("list-mode")) return;
+  if (!appEl || !sw || (appEl.classList.contains("list-mode") && !homeLayoutOn())) return;
   const h = sw.clientHeight;
   if (!h) return;
   const padTop = parseFloat(getComputedStyle(sw).paddingTop) || 0;
@@ -5495,15 +5782,17 @@ function fitStage() {
     // При енергозбереженні візуалізатор замінюється на лого — тож у
     // компактному горизонтальному вигляді резервуємо місце під нього як
     // під лого станції (більший розмір), а не як під смужку візуалізатора.
-    const vizOn = !!state.settings.vizEnabled && !state.settings.psNoViz;
+    const vizOn = !!state.settings.vizEnabled && !psVizOff();
+    const hl = homeLayoutOn(); // режим домашнього екрану: сцена має ширину колонки годинника (200 · --hs)
+    const hsNow = parseFloat(appEl.style.getPropertyValue("--hs")) || 1;
     if (vizOn) {
-      const vizScale = Math.max(0.4, Math.min(avail / 48, 1));
+      const vizScale = hl ? 2 * hsNow : Math.max(0.4, Math.min(avail / 48, 1));
       appEl.style.setProperty("--vizScale", String(vizScale));
-      appEl.style.setProperty("--stFit", "60px");
+      appEl.style.setProperty("--stFit", hl ? Math.round(84 * hsNow) + "px" : "60px");
       appEl.classList.toggle("stage-no-viz", avail < 26);
       appEl.classList.remove("stage-no-pulse");
     } else {
-      appEl.style.setProperty("--stFit", Math.max(28, Math.min(avail, 200)) + "px");
+      appEl.style.setProperty("--stFit", Math.max(28, Math.min(avail, hl ? Math.round(200 * hsNow) : 200)) + "px");
       appEl.style.setProperty("--vizScale", "1");
       appEl.classList.toggle("stage-no-pulse", avail < 28);
       appEl.classList.remove("stage-no-viz");
@@ -5600,6 +5889,208 @@ function refreshLandscapeUI() {
     applyLandscape();
   } catch (e) {}
 }
+
+// ===== Режим домашнього екрану: застосування, годинник з повільним дрейфом, кнопки Меню / Ніч =====
+let _homeApplied = null, _homeClockTimer = null, _homeClockTick = 0, _nightOn = false, _nightObs = null, _nightRaf = 0, _nightStart = 0, _homePageSize = 12;
+function homeLocale() { const l = (state.settings.language || "uk"); return ({ uk: "uk-UA", pl: "pl-PL", en: "en-GB", ru: "ru-RU", de: "de-DE", be: "be-BY", cs: "cs-CZ", sk: "sk-SK", fr: "fr-FR", es: "es-ES", it: "it-IT", pt: "pt-PT", nl: "nl-NL" })[l] || l; }
+const HOME_CLOCK_STYLES = 10; // 0 цифровий · 1 тонкий · 2 стовпчиком · 3 аналоговий · 4 мінімальний аналоговий · 5 картка з датою · 6 табло · 7 аналоговий з цифрами · 8 жирний аналоговий · 9 три рядки
+function fitTextToWidth(el, maxW, minPx) {
+  if (!el || !el.textContent || !(maxW > 0)) return;
+  el.style.fontSize = "";
+  const base = parseFloat(getComputedStyle(el).fontSize) || 12;
+  const w = el.offsetWidth;
+  if (w > maxW) el.style.fontSize = Math.max(minPx || 8, Math.floor(base * maxW / w * 10) / 10) + "px";
+}
+function fitClockDate(tEl, dEl) {
+  if (!tEl || !dEl || !dEl.textContent) return;
+  dEl.style.fontSize = "";
+  const base = parseFloat(getComputedStyle(dEl).fontSize) || 12;
+  const tw = tEl.offsetWidth, dw = dEl.offsetWidth;
+  if (tw > 0 && dw > tw) dEl.style.fontSize = Math.max(8, Math.floor(base * tw / dw * 10) / 10) + "px";
+}
+function homeClocks() { return [document.getElementById("homeClock"), document.getElementById("nightClock")].filter(Boolean); }
+function fitClock(c) {
+  if (!c) return;
+  const st = Number(c.dataset.style) || 0;
+  const q = (sel) => c.querySelector(sel);
+  if (st <= 1) { fitClockDate(q(".hcTime"), q(".hcDate")); return; }
+  if (st === 6) { const row = q(".hcFlipRow"); fitTextToWidth(q(".hcFlipDate"), row ? row.offsetWidth : 0, 9); return; }
+  if (st === 9) { const tt = q(".hcTriTime"), w = tt ? tt.offsetWidth : 0; fitTextToWidth(q(".hcTriWd"), w, 8); fitTextToWidth(q(".hcTriDm"), w, 9); return; }
+  const side = q(".hcSide"), maxW = side ? side.clientWidth : 0;
+  fitTextToWidth(q(".hcWd"), maxW, 9);
+  fitTextToWidth(q(".hcDm"), maxW, 9);
+  if (st === 5) fitTextToWidth(q(".hcMon"), q(".hcCal") ? q(".hcCal").clientWidth : 0, 8);
+  if (st >= 3 && st !== 6 && st !== 9) fitTextToWidth(q(".hcSideTime"), maxW, 14);
+}
+function fitHomeClockDate() { fitClock(document.getElementById("homeClock")); if (_nightOn) fitClock(document.getElementById("nightClock")); }
+function applyHomeClockStyle() {
+  const st = String((Number(state.settings.homeClockStyle) || 0) % HOME_CLOCK_STYLES);
+  homeClocks().forEach((c) => { c.dataset.style = st; });
+}
+let _hcBadgeTimer = null;
+function showHomeClockBadge() {
+  const b = document.querySelector("#homeClock .hcBadge");
+  if (!b) return;
+  b.textContent = ((Number(state.settings.homeClockStyle) || 0) + 1) + "/" + HOME_CLOCK_STYLES;
+  b.classList.add("show");
+  clearTimeout(_hcBadgeTimer);
+  _hcBadgeTimer = setTimeout(() => b.classList.remove("show"), 2000);
+}
+function cycleHomeClockStyle() {
+  state.settings.homeClockStyle = ((Number(state.settings.homeClockStyle) || 0) + 1) % HOME_CLOCK_STYLES;
+  saveState(); applyHomeClockStyle(); updateHomeClock(); showHomeClockBadge();
+  requestAnimationFrame(() => { try { fitHomeClockDate(); } catch (e) {} });
+}
+(function buildHomeClocks() {
+  // нічний годинник — копія денного (той самий вигляд і стилі), без дублювання id
+  const day = document.querySelector("#homeClock .hcInner"), night = document.querySelector("#nightClock .hcInner");
+  if (day && night) night.innerHTML = day.innerHTML.replace(/\sid="[^"]*"/g, "");
+  document.querySelectorAll(".hClk .hcTicks").forEach((g) => { let h = ""; for (let i = 0; i < 12; i++) { const long = i % 3 === 0; h += '<line x1="50" y1="' + (long ? 6 : 8) + '" x2="50" y2="' + (long ? 15 : 12) + '" transform="rotate(' + (i * 30) + ' 50 50)"/>'; } g.innerHTML = h; });
+  document.querySelectorAll(".hClk .hcNums").forEach((g) => { g.innerHTML = [["12", 50, 20], ["3", 80, 50], ["6", 50, 80], ["9", 20, 50]].map(n => '<text x="' + n[1] + '" y="' + n[2] + '">' + n[0] + '</text>').join(""); });
+  document.querySelectorAll(".hClk .hcDots").forEach((d) => { d.innerHTML = [0, 90, 180, 270].map(a => '<circle cx="50" cy="9" r="2.8" transform="rotate(' + a + ' 50 50)"/>').join(""); });
+  const dayClock = document.getElementById("homeClock");
+  if (dayClock) dayClock.addEventListener("click", cycleHomeClockStyle); // стиль перемикається лише тапом по денному годиннику
+})();
+// Нічний годинник кожні 5 хвилин плавно переходить на нове вільне місце (вгорі та по боках від кнопок), щоб не вигорав екран.
+// Координати — у «нічних пікселях» екрана 960×480; місця не перетинаються з назвою, кнопками та значком виходу.
+const NIGHT_CLOCK_POS = [[36, 12], [36, 256], [664, 256], [664, 12]]; // зліва вгорі (старт) → зліва внизу → справа внизу → справа вгорі
+function placeNightClock() {
+  const nc = document.getElementById("nightClock");
+  if (!nc) return;
+  const pos = NIGHT_CLOCK_POS[Math.floor((Date.now() - _nightStart) / 300000) % NIGHT_CLOCK_POS.length];
+  nc.style.setProperty("--ndx", String(pos[0] - NIGHT_CLOCK_POS[0][0]));
+  nc.style.setProperty("--ndy", String(pos[1] - NIGHT_CLOCK_POS[0][1]));
+}
+function updateHomeClock() {
+  clearTimeout(_homeClockTimer); _homeClockTimer = null;
+  if (!state.settings.homeMode) return;
+  const now = new Date(), loc = homeLocale();
+  const hh = String(now.getHours()).padStart(2, "0"), mm = String(now.getMinutes()).padStart(2, "0"), tt = hh + ":" + mm;
+  let wd, dm, monShort = "";
+  try { wd = now.toLocaleDateString(loc, { weekday: "long" }); dm = now.toLocaleDateString(loc, { day: "numeric", month: "long" }); monShort = now.toLocaleDateString(loc, { month: "long" }); } catch (e) { wd = ""; dm = now.toDateString(); }
+  const dd = wd ? wd + ", " + dm : dm;
+  const hAng = (((now.getHours() % 12) + now.getMinutes() / 60) * 30).toFixed(1), mAng = now.getMinutes() * 6;
+  homeClocks().forEach((c) => {
+    const setC = (sel, v) => { const el = c.querySelector(sel); if (el && el.textContent !== v) el.textContent = v; };
+    setC(".hcTime", tt); setC(".hcDate", dd); setC(".hcHH", hh); setC(".hcMM", mm); setC(".hcSideTime", tt); setC(".hcWd", wd); setC(".hcDm", dm);
+    setC(".hcDay", String(now.getDate())); setC(".hcMon", monShort);
+    setC(".hcFH", hh); setC(".hcFM", mm); setC(".hcFlipDate", dd);
+    setC(".hcTriWd", wd); setC(".hcTriTime", tt); setC(".hcTriDm", dm);
+    const hH = c.querySelector(".hcHandH"), hM = c.querySelector(".hcHandM");
+    if (hH) hH.setAttribute("transform", "rotate(" + hAng + " 50 50)");
+    if (hM) hM.setAttribute("transform", "rotate(" + mAng + " 50 50)");
+  });
+  fitHomeClockDate();
+  placeNightClock();
+  _homeClockTimer = setTimeout(updateHomeClock, 60000 - (Date.now() % 60000) + 80);
+}
+// Масштаб режиму домашнього екрану: не більше, ніж «Масштаб інтерфейсу», і не більше, ніж вміщується у вікно (відносно 960×480).
+function updateHomeScale() {
+  const app = document.getElementById("app");
+  if (!app) return;
+  const vs = Math.max(0.3, Math.min(innerWidth / 960, innerHeight / 480));
+  app.style.setProperty("--vs", vs.toFixed(3));
+  if (!homeLayoutOn()) return;
+  const pct = Math.min(Number(state.settings.appScaleH) || 100, HOME_SCALE_MAX);
+  const hs = Math.max(0.3, vs * pct / 100);
+  app.style.setProperty("--hs", hs.toFixed(3));
+  app.style.setProperty("--app-scale", hs.toFixed(3)); // решта елементів додатка масштабується тим самим коефіцієнтом
+}
+window.addEventListener("resize", () => { try { updateHomeScale(); fitHomeClockDate(); } catch (e) {} });
+function applyHomeMode() {
+  const app = document.getElementById("app");
+  if (!app) return;
+  const on = !!state.settings.homeMode, ps = homePS();
+  const lay = homeLayoutOn();
+  const key = (on ? "1" : "0") + (ps ? "1" : "0") + (lay ? "1" : "0");
+  const hm = document.getElementById("homeModeToggle"), hp = document.getElementById("homePSToggle");
+  if (hm) hm.checked = on;
+  if (hp) hp.checked = !!state.settings.homePS;
+  const ceb = document.getElementById("centerElementBlock");
+  if (ceb) ceb.style.display = stageListHidden() ? "none" : "";
+  const sub = document.getElementById("homeSubOpts");
+  if (sub) sub.style.display = on ? "" : "none";
+  const hn = document.getElementById("homeNoSwipeToggle");
+  if (hn) hn.checked = state.settings.homeNoSwipe !== false;
+  try { applyHomeClockStyle(); } catch (e) {}
+  if (!on) { try { exitNight(); } catch (e) {} }
+  if (_homeApplied === key) return;
+  const first = _homeApplied === null;
+  _homeApplied = key;
+  try { applyAppScale(getAppScaleCur()); } catch (e) {}
+  app.classList.toggle("home-mode", on);
+  try { applyPsHtmlClasses(); } catch (e) {}
+  app.classList.toggle("ps-noanim", !!state.settings.psNoAnim || ps);
+  app.classList.toggle("ps-noblur", !!state.settings.psNoBlur || ps);
+  try { applyPrevNextButtonsMode(); } catch (e) {}
+  if (on) { _homeClockTick = 0; updateHomeClock(); } else { clearTimeout(_homeClockTimer); _homeClockTimer = null; }
+  if (first && !on) return;
+  lastRenderedStationsSignature = null;
+  try { renderStations(); } catch (e) {}
+  try { if (ps) stopFakeVisualizer(); else if (state.settings.vizEnabled && isPlaying) startFakeVisualizer(); } catch (e) {}
+  stageShiftCache = null;
+  requestAnimationFrame(() => {
+    try { if (typeof refitStageCenter === "function") refitStageCenter(); } catch (e) {}
+    try { fitStage(); } catch (e) {}
+    try { syncFloatingBarOffsets(); } catch (e) {}
+    try { updateStagePulseOffset(); } catch (e) {}
+    try { fitHomeClockDate(); } catch (e) {}
+  });
+}
+document.getElementById("homeModeToggle").onchange = (e) => { state.settings.homeMode = e.target.checked; saveState(); applyHomeMode(); };
+document.getElementById("homePSToggle").onchange = (e) => { state.settings.homePS = e.target.checked; saveState(); applyHomeMode(); };
+document.getElementById("homeNoSwipeToggle").onchange = (e) => { state.settings.homeNoSwipe = e.target.checked; saveState(); };
+document.getElementById("homeMenuBtn").onclick = () => openModal();
+// ----- Нічний режим: не зберігається, вмикається вручну кнопкою «Ніч», виходить значком-сонцем -----
+const _stripIds = (h) => String(h || "").replace(/\sid="[^"]*"/g, "");
+function syncNight() {
+  const tr = document.getElementById("trackInfo"), st = document.getElementById("stationTitle");
+  const title = (tr ? tr.textContent : "").trim(), station = (st ? st.textContent : "").trim();
+  const nT = document.getElementById("nightTitleText"), nS = document.getElementById("nightStation");
+  const cs = document.getElementById("connStatus"), ml = document.getElementById("messageLine");
+  const alertTxt = ((cs && cs.classList.contains("show") ? cs.textContent : "") || (ml && ml.classList.contains("show") ? ml.textContent : "")).trim();
+  const a = title || station, b = alertTxt || (title ? station : "");
+  if (nT && nT.textContent !== a) nT.textContent = a;
+  if (nS && nS.textContent !== b) nS.textContent = b;
+  const pb = document.getElementById("playBtn"), np = document.getElementById("nightPlay");
+  if (pb && np) { const h = _stripIds(pb.innerHTML); if (np.dataset.src !== h) { np.dataset.src = h; np.innerHTML = h; } }
+}
+function enterNight() {
+  if (!state.settings.homeMode || _nightOn) return;
+  const app = document.getElementById("app");
+  _nightOn = true;
+  _nightStart = Date.now(); placeNightClock(); // щоразу починаємо зліва вгорі
+  const pv = document.getElementById("prevBtn"), nx = document.getElementById("nextBtn");
+  document.getElementById("nightPrev").innerHTML = _stripIds(pv ? pv.innerHTML : "");
+  document.getElementById("nightNext").innerHTML = _stripIds(nx ? nx.innerHTML : "");
+  { const nc = document.getElementById("nightClock");
+    if (nc) { nc.style.transition = "none"; placeNightClock(); void nc.offsetWidth; requestAnimationFrame(() => requestAnimationFrame(() => { nc.style.transition = ""; })); } }
+  syncNight();
+  app.classList.add("night-mode");
+  try { stopFakeVisualizer(); } catch (e) {}
+  try {
+    _nightObs = new MutationObserver(() => { if (_nightRaf) return; _nightRaf = requestAnimationFrame(() => { _nightRaf = 0; syncNight(); }); });
+    ["trackInfo", "stationTitle", "playBtn", "connStatus", "messageLine"].forEach((id) => { const el = document.getElementById(id); if (el) _nightObs.observe(el, { childList: true, subtree: true, characterData: true, attributes: true }); });
+  } catch (e) {}
+  updateHomeClock();
+  requestAnimationFrame(() => { try { fitHomeClockDate(); } catch (e) {} });
+}
+function exitNight() {
+  if (!_nightOn) return;
+  _nightOn = false;
+  try { if (_nightObs) _nightObs.disconnect(); } catch (e) {}
+  _nightObs = null;
+  document.getElementById("app").classList.remove("night-mode");
+  try { if (state.settings.vizEnabled && isPlaying && !isPlaybackError && !psVizOff()) startFakeVisualizer(); } catch (e) {}
+  requestAnimationFrame(() => { try { fitHomeClockDate(); } catch (e) {} });
+}
+document.getElementById("homeNightBtn").onclick = enterNight;
+document.getElementById("nightExit").onclick = exitNight;
+document.getElementById("nightPrev").onclick = () => { const b = document.getElementById("prevBtn"); if (b) b.click(); };
+document.getElementById("nightNext").onclick = () => { const b = document.getElementById("nextBtn"); if (b) b.click(); };
+document.getElementById("nightPlay").onclick = () => { const b = document.getElementById("playBtn"); if (b) b.click(); };
+document.addEventListener("visibilitychange", () => { if (!document.hidden && state.settings.homeMode) updateHomeClock(); });
+try { if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { try { fitHomeClockDate(); } catch (e) {} }); } catch (e) {}
 function applyLandscape() {
   const appEl = document.getElementById("app");
   if (!appEl) return;
@@ -5617,6 +6108,7 @@ function applyLandscape() {
   // Висота #stageWrap щойно змінилась (перемикання портрет↔ландшафт) —
   // кеш зсуву пульсу/лого/візуалізатора більше не актуальний.
   stageShiftCache = null;
+  try { if (state.settings.homeMode) { lastRenderedStationsSignature = null; renderStations(); applyHomeMode(); applyPrevNextButtonsMode(); } } catch (e) {}
   requestAnimationFrame(() => {
     try { if (typeof refitStageCenter === "function") refitStageCenter(); } catch (e) {}
     fitStage();
@@ -5631,19 +6123,20 @@ function renderStations() {
   const isListView = state.settings.listViewEnabled;
   document.getElementById("app").classList.toggle("list-mode", isListView);
   updateHideCapsRow();
-  trackInfo.classList.toggle("hidden", isListView);
+  const listNoStage = isListView && !homeLayoutOn();
+  trackInfo.classList.toggle("hidden", listNoStage);
   stationsEl.classList.toggle("altStyle", !!state.settings.altStationStyle && !isListView);
   stationsEl.classList.toggle("listStyle", isListView);
   document.getElementById("app").classList.toggle("alt-station-style", !!state.settings.altStationStyle);
   document.getElementById("app").classList.toggle("power-save", !!state.settings.powerSaveMode);
-  document.getElementById("app").classList.toggle("ps-noanim", !!state.settings.psNoAnim);
-  document.getElementById("app").classList.toggle("ps-noblur", !!state.settings.psNoBlur);
+  document.getElementById("app").classList.toggle("ps-noanim", !!state.settings.psNoAnim || homePS());
+  document.getElementById("app").classList.toggle("ps-noblur", !!state.settings.psNoBlur || homePS());
   applyPsHtmlClasses();
   applyPrevNextButtonsMode();
   
   const count = state.stations.length;
-  const hidePulse = isListView || state.settings.pulseEnabled === false;
-  const canUseViz = state.settings.vizEnabled && !isListView && !state.settings.psNoViz;
+  const hidePulse = listNoStage || state.settings.pulseEnabled === false;
+  const canUseViz = state.settings.vizEnabled && !listNoStage && !psVizOff();
   const stageSize = Math.min(Math.max(18, 44 - (count - 1) * 2.5), 44) + "vw";
   const stageMaxSize = Math.min(parseFloat(stageSize) * 4.5, 200) + "px";
   const pulseWrap = document.getElementById("pulseWrap");
@@ -5665,9 +6158,10 @@ function renderStations() {
   } else if (!canUseViz) {
     stopFakeVisualizer();
   }
+  if (!showViz) { try { freezeHomeViz(); } catch (e) {} }
 
-  const psNoVizOn = !!state.settings.psNoViz;
-  const showLogo = !isListView && (
+  const psNoVizOn = psVizOff();
+  const showLogo = !listNoStage && (
     state.settings.centerMode === "logo" ||
     (state.settings.centerMode === "viz" && psNoVizOn)
   );
@@ -5706,7 +6200,7 @@ function renderStations() {
   const titleEl = document.getElementById("stationTitle");
   if (isSearchPlayback && isPlaying) {
     titleEl.textContent = t("appName");
-  } else if (isListView && activeIndex !== -1) {
+  } else if (listNoStage && activeIndex !== -1) {
     const s = state.stations[activeIndex];
     const trackTitle = trackInfo.textContent;
     if (trackTitle && trackTitle !== t("chooseStation") && trackTitle !== t("playPrompt") && trackTitle !== t("buffering")) {
@@ -5757,7 +6251,7 @@ function renderStations() {
   let pageItemCount = 0;
   const appendToGrid = (el) => {
     if (isListView) { stationsEl.appendChild(el); return; }
-    if (!curPageEl || pageItemCount >= PAGE_SIZE_GRID) {
+    if (!curPageEl || pageItemCount >= pageSizeGrid()) {
       curPageEl = document.createElement("div");
       curPageEl.className = "stationsPage";
       stationsEl.appendChild(curPageEl);
@@ -5977,14 +6471,14 @@ function renderStations() {
     };
     appendToGrid(ghostBtn);
   }
-  if (!isListView && (state.stations.length + (ghostActive ? 1 : 0)) % 3 !== 0) {
+  if (!isListView && (state.stations.length + (ghostActive ? 1 : 0)) % gridCols() !== 0) {
     const plus = document.createElement("button");
     plus.className = "stationBtn plusTile";
     plus.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>';
     if (!isNeuRender) plus.style.color = curTheme.id === "white" ? "#1a1a1a" : "#ffffff";
     plus.onclick = openAddStationFocus;
     appendToGrid(plus);
-  } else if (isListView) {
+  } else if (isListView && !homeLayoutOn()) {
     const plus = document.createElement("button");
     plus.className = "stationBtn plusTile";
     plus.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>';
@@ -6018,6 +6512,30 @@ function renderStations() {
 }
 
 const PAGE_SIZE_GRID = 12;
+function stageListHidden() { return !!state.settings.listViewEnabled && !homeLayoutOn(); } // звичайний «Список» ховає сцену; у режимі домашнього екрану — ні
+function homeLayoutOn() { try { return !!state.settings.homeMode && document.getElementById("app").classList.contains("landscape"); } catch (e) { return false; } }
+function homeRowCount() { // скільки рядів станцій вміщається по висоті при поточному масштабі
+  const app = document.getElementById("app");
+  const pct = Math.min(Number(state.settings.appScaleH) || 100, HOME_SCALE_MAX);
+  const hs = Math.max(0.3, Math.max(0.3, Math.min(innerWidth / 960, innerHeight / 480)) * pct / 100);
+  const free = (app.clientHeight || innerHeight) / hs - 236 - (app.classList.contains("ios-no-vol") ? 0 : 24 / hs + 6);
+  return Math.max(1, Math.floor((free + 8) / (52 + 8)));
+}
+function pageSizeGrid() { return homeLayoutOn() ? homeRowCount() * 4 : PAGE_SIZE_GRID; }
+function fitHomeExtras() {
+  const app = document.getElementById("app");
+  if (!homeLayoutOn()) return;
+  const hs = parseFloat(app.style.getPropertyValue("--hs")) || 1;
+  const pct = Number(state.settings.appScaleH) || 100;
+  app.style.setProperty("--cbs", String(hs / Math.max(1, pct / 100)));
+  app.style.setProperty("--cg", pct > 105 ? "7px" : "18px");
+  const rows = homeRowCount();
+  const h = Math.floor((app.clientHeight / hs - 246 - (app.classList.contains("ios-no-vol") ? 0 : 24 / hs + 6) - (rows - 1) * 8) / rows);
+  app.style.setProperty("--stH", (Math.max(38, Math.min(56, h)) * hs).toFixed(1) + "px");
+  const ps = pageSizeGrid();
+  if (ps !== _homePageSize) { _homePageSize = ps; lastRenderedStationsSignature = null; renderStations(); }
+}
+function gridCols() { return homeLayoutOn() ? 4 : 3; }
 
 function updateGridScrollLimit() {
   const dotsWrap = document.getElementById("stationsDots");
@@ -6033,7 +6551,7 @@ function updateGridScrollLimit() {
   // row-gap лишається навіть між порожніми (0px) рядками — на неповній сторінці це давало
   // зайвий відступ знизу. Тому підганяємо кількість рядків-шаблонів під фактичну к-сть кнопок.
   pagesEls.forEach(p => {
-    const rows = Math.max(1, Math.ceil(p.children.length / 3));
+    const rows = Math.max(1, Math.ceil(p.children.length / gridCols()));
     p.style.gridTemplateRows = "repeat(" + rows + ", auto)";
     p.dataset.rows = rows;
   });
@@ -6211,7 +6729,7 @@ function updateStagePulseOffset(fromScroll) {
 // #vizOuter лежить ВСЕРЕДИНІ #stageWrap, тому горизонтальний зсув приходить
 // до нього автоматично від батька; окремо рухаємо лише по вертикалі.
 const clearShift = () => { stageWrap.style.setProperty("--stageY", "0px"); vizOuterEl.style.transform = ""; };
-  if (state.settings.listViewEnabled) { clearShift(); return; }
+  if (homeLayoutOn() || state.settings.listViewEnabled) { clearShift(); return; }
   const pages = stationsEl.querySelectorAll(".stationsPage");
   if (!pages.length) { clearShift(); return; }
   const pageWidth = stationsEl.clientWidth;
@@ -7582,7 +8100,7 @@ function updateConnStatus() {
   const netDown = netProbe.ok === false && netProbeNeeded() && (recoverAttempts > 0 || st === AUDIO_STATE.ERROR);
   if (st !== AUDIO_STATE.IDLE && st !== AUDIO_STATE.PAUSED) {
     if (navigator.onLine === false || netDown) { msg = t("connOffline"); offlineIcon = true; }
-    else if (st === AUDIO_STATE.ERROR) { msg = t("connFailed"); fail = true; }
+    else if (st === AUDIO_STATE.ERROR) { msg = streamDiagMsg || t("connFailed"); fail = true; }
     // Показуємо «спроба N/M» не лише у RECOVERING, а й у CONNECTING під час
     // серії перепідключень. Інакше блок мигав: CONNECTING → ховаємо, RECOVERING
     // → показуємо, CONNECTING → ховаємо… і разом із ним «стрибав» пульс.
@@ -7599,7 +8117,8 @@ function updateConnStatus() {
     el.classList.add("show");
     el.classList.toggle("fail", fail);
     const sh = window.__mainShiftPx || 0;
-    el.style.transform = sh > 0.5 ? "translateX(" + sh.toFixed(1) + "px)" : "";
+    el.style.transform = "";
+    el.style.translate = sh > 0.5 ? sh.toFixed(1) + "px 0" : "";   // та сама властивість, що й у applyMainShift, щоб не зсувати двічі
   } else {
     el.classList.remove("show", "fail");
     el.textContent = "";
@@ -8078,7 +8597,85 @@ function resumePausedStream(url) {
   }, 4000);
 }
 
-async function startPlaybackAttempt(url, isRetry) {
+// ---- Списки .pls / .m3u: беремо з них першу адресу потоку ----
+const playlistCache = {};
+let selectionSeq = 0, streamDiagMsg = "", diagDoneSeq = -1;
+function isPlaylistUrl(u) { return /\.(pls|m3u)(\?|#|$)/i.test(u || "") && !isProxiedStreamUrl(u); }
+function parsePlaylist(text) {
+  if (/#EXT-X-/i.test(text)) return null;                        // це HLS, а не список станцій
+  const pls = text.match(/^\s*File\d+\s*=\s*(\S+)/im);
+  if (pls) return pls[1];
+  return text.split(/\r?\n/).map(l => l.trim()).find(l => /^https?:\/\//i.test(l)) || null;
+}
+async function fetchViaWorker(url, ms) {
+  const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), ms);
+  const res = await fetch(STREAM_PROXIES[0] + encodeURIComponent(url), { signal: ctl.signal, cache: "no-store" });
+  return { res, done: () => { clearTimeout(timer); ctl.abort(); } };
+}
+async function readPlaylist(url) {
+  try {
+    const { res, done } = await fetchViaWorker(url, 10000);
+    let text = "";
+    if (res.ok && res.body) {                                    // читаємо не більше 64 КБ
+      const reader = res.body.getReader(), dec = new TextDecoder();
+      while (text.length < 65536) { const r = await reader.read(); if (r.done) break; text += dec.decode(r.value, { stream: true }); }
+    }
+    done();
+    return parsePlaylist(text);
+  } catch (e) { return null; }
+}
+// ---- Зрозуміла причина замість довгих повторів ----
+function stopWithReason(key, detail) {
+  streamDiagMsg = t(key).replace("{code}", detail || "");
+  clearAudioRecovery();
+  if (recoverTimer) { clearTimeout(recoverTimer); recoverTimer = null; }
+  setAudioState(AUDIO_STATE.ERROR);
+  isPlaybackError = true;
+  errLogPush("PLAYBACK: " + streamDiagMsg);
+  devLog("Повтори зупинено: " + streamDiagMsg);
+  trackInfo.textContent = streamDiagMsg;
+  showToast(streamDiagMsg);
+  updateConnStatus();
+  updatePlayUI();
+}
+async function diagnoseStream(url) {
+  const seq = selectionSeq;
+  if (diagDoneSeq === seq || !url || !STREAM_PROXIES.length) return;
+  diagDoneSeq = seq;
+  let key = "", code = "";
+  try {
+    const target = isProxiedStreamUrl(url) ? currentStreamOriginalUrl : workerTarget(url);
+    const { res, done } = await fetchViaWorker(target, 12000);
+    const type = (res.headers.get("content-type") || "").toLowerCase();
+    code = String(res.status);
+    done();
+    if (res.status === 429) key = "diagLimit";
+    else if (res.status >= 400 && res.status < 500) key = "diagRefused";
+    else if (res.status >= 500) key = "diagNoServer";
+    else if (type.startsWith("text/html")) key = "diagNotAudio";
+    else if (/ms-wma|ms-asf|ms-wmv|realaudio|pn-realaudio/.test(type)) key = "diagFormat";
+  } catch (e) { return; }                                        // недоступний сам воркер або інтернет — повторюємо як раніше
+  if (!key || seq !== selectionSeq || hasPlayedOnceForCurrent || navigator.onLine === false) return;
+  stopWithReason(key, code);
+}
+function startPlaybackAttempt(url, isRetry) {
+  if (!isRetry) { selectionSeq++; streamDiagMsg = ""; }
+  if (/^(rtsp|rtmp|mms|mmsh):/i.test(url || "")) { audioEl.pause(); audioEl.removeAttribute("src"); stopWithReason("diagFormat"); return; }
+  if (isPlaylistUrl(url)) {
+    if (playlistCache[url]) return startPlaybackAttemptCore(playlistCache[url], isRetry);
+    const seq = selectionSeq, wasPlaying = isPlaying;
+    audioEl.pause(); audioEl.removeAttribute("src");             // попередня станція не має грати, поки читаємо список
+    devLog("Список відтворення → читаю: " + url);
+    readPlaylist(url).then(stream => {
+      if (seq !== selectionSeq || (wasPlaying && !isPlaying)) return;
+      if (stream && !isPlaylistUrl(stream)) { playlistCache[url] = stream; devLog("Адреса зі списку: " + stream); startPlaybackAttemptCore(stream, false); }
+      else startPlaybackAttemptCore(url, isRetry);
+    });
+    return;
+  }
+  return startPlaybackAttemptCore(url, isRetry);
+}
+async function startPlaybackAttemptCore(url, isRetry) {
   if (!url || url === "null" || url === "undefined") return;
   if (castActive) { castLoad(url); return; }
   flushPauseFade(false);
@@ -8089,7 +8686,7 @@ async function startPlaybackAttempt(url, isRetry) {
   const mySeq = ++playAttemptSeq;
     // Нове відтворення (не продовження спроби) — скидаємо лічильник проксі-спроб
   const isTrialCall = !!(pendingDirectTrial && pendingDirectTrial.httpsUrl === url);
-  if (!isRetry) { hlsQuickRetries = 0; hlsForceJs = false; }
+  if (!isRetry) { hlsQuickRetries = 0; hlsForceJs = false; delete workerFallbackTried[url]; }
   if (!isRetry && !isProxiedStreamUrl(url) && !isTrialCall) {
     delete proxyAttemptsByUrl[url];
     currentStreamOriginalUrl = url;
@@ -8106,7 +8703,7 @@ async function startPlaybackAttempt(url, isRetry) {
   intentionalDisconnect = prevIntentional;
 
   // HTTPS не може вантажити http-аудіо → загортаємо у HTTPS-проксі.
-  if (isHttpsPage() && !isProxiedStreamUrl(url) && url.startsWith("http://")) {
+  if ((isHttpsPage() || getStreamRoute(url) === "worker") && !isProxiedStreamUrl(url) && url.startsWith("http://")) {
     // Спершу пробуємо той самий адрес по https напряму (без воркера), якщо для цієї станції
     // ще не відомо, що це не працює. Якщо за 5с немає звуку або помилка — перехід на воркер.
     if (state.settings.httpsFirst !== false && getStreamRoute(url) !== "worker") {
@@ -8118,14 +8715,14 @@ async function startPlaybackAttempt(url, isRetry) {
     const tried = proxyAttemptsByUrl[url] || 0;
     if (tried < STREAM_PROXIES.length) {
       proxyAttemptsByUrl[url] = tried + 1;
-      const proxied = STREAM_PROXIES[tried] + encodeURIComponent(url);
+      const proxied = STREAM_PROXIES[tried] + encodeURIComponent(workerTarget(url));
       devLog("HTTPS + HTTP → проксі #" + (tried + 1) + "/" + STREAM_PROXIES.length + ": " + STREAM_PROXIES[tried]);
       return startPlaybackAttempt(proxied, isRetry);
     }
     devLog("Усі проксі вичерпано — пробую напряму (на HTTPS-сторінці майже напевно не спрацює)");
   }
   // crossOrigin=anonymous вимагає ACAO від сервера станції, інакше звук глушиться.
-  const needsCorsEarly = needsAudioGraph();
+  const needsCorsEarly = needsCorsMode();
   if (needsCorsEarly && isHttpsPage() && !isProxiedStreamUrl(url)) {
     const hasCors = await checkStreamHasCors(url);
     if (mySeq !== playAttemptSeq) { if (isTrialCall) pendingDirectTrial = null; return; }
@@ -8134,7 +8731,7 @@ async function startPlaybackAttempt(url, isRetry) {
       // (відсутність CORS не означає, що в станції немає https).
       const target = isTrialCall ? pendingDirectTrial.original : url;
       pendingDirectTrial = null;
-      const proxied = STREAM_PROXIES[0] + encodeURIComponent(target);
+      const proxied = STREAM_PROXIES[0] + encodeURIComponent(workerTarget(target));
       devLog("Станція без CORS → проксі через воркер (потрібно для EQ/realViz): " + url);
       return startPlaybackAttempt(proxied, isRetry);
     }
@@ -8160,7 +8757,7 @@ async function startPlaybackAttempt(url, isRetry) {
   // CORS потрібен лише коли реально задіяні Web Audio-обробка (EQ) або
 // аналізатор (realViz). Фейковий візуалізатор — просто DOM-анімація,
 // він не потребує CORS і не має ламати plain-потоки.
-const needsCors = needsAudioGraph();
+const needsCors = needsCorsMode();
 if (needsCors) {
   corsAttemptState = "cors";
   try { audioEl.crossOrigin = "anonymous"; } catch (e) {}
@@ -8292,6 +8889,8 @@ function scheduleAutoRecover(token, url) {
     return;
   }
   if (state.settings.autoRecover && recoverAttempts < RECOVER_MAX_ATTEMPTS) {
+    // Станція жодного разу не заграла: після кількох спроб з’ясовуємо причину (якщо не ввімкнено автоперемикання).
+    if (!hasPlayedOnceForCurrent && recoverAttempts >= 3 && !state.settings.autoSwitchOnError) diagnoseStream(playlistCache[url] || url);
     if (recoverAttempts === 0) sessionStreamDrops++; // нова серія спроб = новий обрив
     setAudioState(AUDIO_STATE.RECOVERING);
     recoverAttempts++;
@@ -8346,7 +8945,7 @@ function beginAudioPlayback(token, url, isRetry) {
       directTrialSucceeded();
       playStartTs = Date.now();
       armSleepTimerIfNeeded();
-      if (state.settings.vizEnabled && !state.settings.psNoViz) startFakeVisualizer();
+      if (state.settings.vizEnabled && !psVizOff()) startFakeVisualizer();
       ensureAudioGraphOnPlay();
       setupTrackPolling();
       updatePlayUI();
@@ -8364,6 +8963,9 @@ function handlePlaybackFailure(token, url) {
   if (currentStationToken !== token) return;
   if (isPlaybackError) return;
   if (activeDirectTrial && activeDirectTrial.token === token && !intentionalDisconnect) { failDirectTrial("помилка"); return; }
+  url = playlistCache[url] || url;
+  if (trySlashFallback(url)) return;
+  if (tryCorsFallback(url)) return;
   if (isProxiedStreamUrl(url) && currentStreamOriginalUrl) {
     const original = currentStreamOriginalUrl;
     const tried = proxyAttemptsByUrl[original] || 0;
@@ -8384,7 +8986,8 @@ function handlePlaybackFailure(token, url) {
     // Якщо був CORS-режим, спробуємо без CORS — але ТІЛЬКИ коли EQ/realViz вимкнені.
   // Коли EQ увімкнений — не вимикаємо CORS: краще нехай спроби продовжуються через
   // проксі, ніж мовчки втратити еквалайзер.
-  if (corsAttemptState === "cors" && !needsAudioGraph()) {
+  if (tryWorkerFallback(url)) return;
+  if (corsAttemptState === "cors" && !needsCorsMode()) {
     corsAttemptState = "plain";
     try { audioEl.removeAttribute("crossorigin"); } catch (e) {}
     devLog("Перехід у plain-режим (без CORS)");
@@ -8551,6 +9154,9 @@ function playFromSearch(url, name, meta) {
   stopHeartbeat();
   audioEl.pause();
   isPlaying = false;
+  // Нова спроба з пошуку: скидаємо «вже грало» від попередньої станції, інакше запасні шляхи (https, воркер) пропускаються.
+  hasPlayedOnceForCurrent = false;
+  httpsFallbackTried = {};
   isSearchPlayback = true;
   searchPlaybackUrl = url;
   searchPlaybackName = name;
@@ -8594,7 +9200,7 @@ function setPulseState(mode) {
     pulse.style.opacity = "1";
     return;
   }
-  const hidePulse = state.settings.listViewEnabled;
+  const hidePulse = stageListHidden();
   if (hidePulse) {
     pulse.style.opacity = "0";
     return;
@@ -8678,7 +9284,8 @@ function onAudioWaiting() {
   devLog("Буферизація...");
 }
 
-function onAudioPlaying() {
+function onAudioPlaying(...args) { if (corsAttemptState === "cors" && currentStreamOriginalUrl) { corsEverPlayed[audioEl.src] = true; delete corsProxyTried[currentStreamOriginalUrl]; } return _onAudioPlaying(...args); }
+function _onAudioPlaying() {
   if (isPlaybackError) return;
   bindMediaSessionActions(true);
   clearConnectTimeout();
@@ -8697,7 +9304,7 @@ function onAudioPlaying() {
   playStartTs = Date.now();
   if (stallRecoveryTimer) { clearTimeout(stallRecoveryTimer); stallRecoveryTimer = null; }
   armSleepTimerIfNeeded();
-  if (state.settings.vizEnabled && !state.settings.psNoViz) startFakeVisualizer();
+  if (state.settings.vizEnabled && !psVizOff()) startFakeVisualizer();
   ensureAudioGraphOnPlay();
   startStationGainSetup();
   setupTrackPolling();
@@ -8893,12 +9500,15 @@ function onAudioError(e) {
   if (!silentHlsFirst) errLogPush("AUDIO: помилка елемента (код " + (audioEl.error ? audioEl.error.code : "?") + ", стан " + audioState + ")");
   if (activeDirectTrial && activeDirectTrial.token === currentStationToken) { failDirectTrial("помилка"); return; }
   const errToken = currentStationToken;
-  const url = isSearchPlayback ? searchPlaybackUrl : (activeIndex !== -1 ? state.stations[activeIndex].url : null);
+  let url = isSearchPlayback ? searchPlaybackUrl : (activeIndex !== -1 ? state.stations[activeIndex].url : null);
   if (!url) return;
   // Потік уже грав і обірвався посеред відтворення — це просто розрив з'єднання: не пробуємо
   // https/plain-фолбеки (вони для першого підключення), а йдемо одразу в перепідключення
   // з паузою. Маршрут (https чи воркер) знову обере кеш маршрутів у startPlaybackAttempt.
   const playedBefore = hasPlayedOnceForCurrent;
+  url = playlistCache[url] || url;
+  if (trySlashFallback(url)) return;
+  if (tryCorsFallback(url)) return;
     // Проксі не спрацював (це головний шлях для <audio>: подія 'error' на елементі,
   // а не проміс play()) — перемикаємось на наступний проксі зі списку.
   if (!playedBefore && currentStreamOriginalUrl) {
@@ -8917,6 +9527,7 @@ function onAudioError(e) {
   }
     // Якщо CORS-режим — пробуємо без CORS, але тільки коли EQ/realViz вимкнені.
   // При увімкненому EQ/realViz лишаємось у CORS-режимі (через проксі).
+  if (tryWorkerFallback(url)) return;
   if (!playedBefore && corsAttemptState === "cors" && !needsAudioGraph()) {
     corsAttemptState = "plain";
     try { audioEl.removeAttribute("crossorigin"); } catch (e) {}
@@ -9224,7 +9835,7 @@ function castMarkPlaying() {
   if ("mediaSession" in navigator) { try { navigator.mediaSession.playbackState = "playing"; } catch (e) {} }
   playStartTs = Date.now();
   armSleepTimerIfNeeded();
-  if (state.settings.vizEnabled && !state.settings.psNoViz) startFakeVisualizer();
+  if (state.settings.vizEnabled && !psVizOff()) startFakeVisualizer();
   setupTrackPolling();
 }
 function castOnPlayerState() {
@@ -10005,6 +10616,7 @@ function goToAdjacentStation(dir) {
 // пристроях вмикається автоматично, коли вимкнено свайп (бо інакше перемкнути станцію без списку
 // нічим), на мишкових.
 function usesPrevNextButtons() {
+  if (homeLayoutOn()) return true;
   return isTouchDevice ? !state.settings.swipeEnabled : !!state.settings.showPrevNextButtons;
 }
 // ===================== Праві іконки шапки: максимум hdrMaxVisible(), решта — в трей під стрілочкою =====================
@@ -10104,6 +10716,11 @@ function applyPrevNextButtonsMode() {
   document.getElementById("stopBtn").style.display = on ? "none" : "flex";
   document.getElementById("prevBtn").style.display = on ? "flex" : "none";
   document.getElementById("nextBtn").style.display = on ? "flex" : "none";
+  // Режим домашнього екрану на ПК: галочка «Показувати кнопки перемикання станції» теж діє.
+  if (homeLayoutOn() && !isTouchDevice && !state.settings.showPrevNextButtons) {
+    document.getElementById("prevBtn").style.display = "none";
+    document.getElementById("nextBtn").style.display = "none";
+  }
   document.getElementById("menuBtnTop").style.display = on ? "flex" : "none";
   // "Оновити" нікуди не зникає: у звичайному режимі лишається зліва сама, а коли зліва
   // з'являється "Меню" (prev/next-режим) — переїжджає праворуч (розкладка правої групи — layoutHeaderRight).
@@ -10327,7 +10944,7 @@ let touchStartX = null, touchStartY = null;
 // Свайп працює над центральною зоною (лого/пульс/візуалізатор) і над нижнім блоком кнопок
 // керування. Слухачі пасивні, а свайп потребує >120px по горизонталі — звичайні натискання кнопок
 // не зачіпаються.
-["stageWrap", "controls", "stationsDots"].forEach((zoneId) => {
+["stageWrap", "controls", "stationsDots", "nightScreen"].forEach((zoneId) => {
   const zone = document.getElementById(zoneId);
   if (!zone) return;
   zone.addEventListener("touchstart", (e) => {
@@ -10444,7 +11061,9 @@ const FESTIVE_CAP_MS = 3600000;     // замет росте до максиму
 const FESTIVE_MELT_X = 2;           // на паузі замет тане вдвічі швидше, ніж росте
 function festivePlaying() { return (typeof audioState !== "undefined") && audioState === AUDIO_STATE.PLAYING; }
 function festiveKick() { if (!FESTIVE.raf && FESTIVE.ctx && !snowPaused() && (festivePlaying() || FESTIVE.flakes.some(f => !f.dead))) FESTIVE.raf = requestAnimationFrame(snowFrame); }
-function festivePeriod() { const d = new Date(), m = d.getMonth(); return m === 11 || (m === 0 && d.getDate() <= 7); }
+function festivePeriod() { const m = new Date().getMonth(); return m === 11 || m === 0; } // увімкнено за замовчуванням: 1 грудня – 31 січня
+function festiveGarlandPeriod() { const d = new Date(), m = d.getMonth(); return m === 11 || (m === 0 && d.getDate() <= 9); } // гірлянда: 1 грудня – 9 січня
+function festiveOptionPeriod() { const d = new Date(), m = d.getMonth(); return m === 11 || m === 0 || (m === 1 && d.getDate() <= 27); } // галочка в налаштуваннях: 1 грудня – 27 лютого (з 28 лютого ховається)
 function festiveReduced() { try { return !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches); } catch (e) { return false; } }
 function snowPaused() { return document.hidden || psAnimOff() || festiveReduced(); }
 function festiveTop(cr) { // нижній край шапки в координатах canvas
@@ -10639,17 +11258,20 @@ document.addEventListener("click", (e) => {
 // Єдина точка синхронізації: період, налаштування, економія енергії, видимість вкладки.
 function festiveApply() {
   const app = document.getElementById("app"); if (!app) return;
-  const per = festivePeriod(), on = per && state.settings.festiveOn !== false;
+  // 1 грудня – 31 січня сніг увімкнений за замовчуванням (festiveOn); з 1 до 27 лютого галочка лишається, але за замовчуванням вимкнена (festiveLate) і вмикає тільки сніг.
+  // Гірлянда показується лише 1 грудня – 9 січня і підкоряється тій самій галочці.
+  const per = festiveOptionPeriod(), want = festivePeriod() ? state.settings.festiveOn !== false : state.settings.festiveLate === true;
+  const on = per && want, garland = on && festiveGarlandPeriod();
   app.classList.toggle("snow-on", on);
-  app.classList.toggle("garland-on", on);
+  app.classList.toggle("garland-on", garland);
   const blk = document.getElementById("festiveBlock");
   if (blk) {
     blk.style.display = per ? "block" : "none";
     const a = document.getElementById("festiveToggle");
-    if (a) a.checked = state.settings.festiveOn !== false;
+    if (a) a.checked = want;
   }
+  if (garland) garlandBuild();
   if (on) {
-    garlandBuild();
     if (!FESTIVE.lastTick) FESTIVE.lastTick = Date.now();
     festiveTick();
     if (!FESTIVE.capTimer) FESTIVE.capTimer = setInterval(festiveTick, 1000);
@@ -10679,7 +11301,7 @@ function festiveInit() {
   window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { FESTIVE.gw = 0; DRIFT.w = 0; festiveApply(); }, 250); });
   document.addEventListener("visibilitychange", festiveApply);
   setInterval(festiveApply, 30 * 60 * 1000); // перехід через 1 грудня / 8 січня без перезапуску
-  document.getElementById("festiveToggle").onchange = (e) => { state.settings.festiveNewSeen = true; updateFestiveNewBadge(); state.settings.festiveOn = e.target.checked; saveState(); festiveApply(); };
+  document.getElementById("festiveToggle").onchange = (e) => { state.settings.festiveNewSeen = true; updateFestiveNewBadge(); if (festivePeriod()) state.settings.festiveOn = e.target.checked; else state.settings.festiveLate = e.target.checked; saveState(); festiveApply(); };
   festiveApply();
 }
 // Плашка NEW біля «Святкового настрою» — так само: зникає назавжди після першого натискання на опцію.
@@ -10934,7 +11556,7 @@ function refitStageCenter() {
   const targets = [];
   try { refitVizLogo(); } catch (e) {}
   if (lw && !lw.classList.contains("hidden") && !lw.classList.contains("vizLogo") && getComputedStyle(lw).display !== "none") targets.push(lw);
-  if (pw && getComputedStyle(pw).display !== "none" && state.settings.pulseEnabled !== false && !state.settings.listViewEnabled) targets.push(pw);
+  if (pw && getComputedStyle(pw).display !== "none" && state.settings.pulseEnabled !== false && !stageListHidden()) targets.push(pw);
   if (!targets.length) return;
   targets.forEach(el => { el.style.width = "60px"; el.style.height = "60px"; el.style.maxWidth = "60px"; el.style.maxHeight = "60px"; });
   void stage.offsetHeight;
@@ -11125,13 +11747,14 @@ function startFakeVisualizer() {
     // Радіус заокруглення всередині самого clip-path: у неоморфних темах
     // смужки м'якші, тож верхній край теж має бути заокруглений. clip-path
     // малює прямий край, тому використовуємо модифікатор `round`.
-    const clipRound = document.getElementById("app").classList.contains("neumorphic") ? " round 3px" : "";
+    const _appCl = document.getElementById("app").classList; const clipRound = (_appCl.contains("neumorphic") || (_appCl.contains("home-mode") && _appCl.contains("landscape"))) ? " round 3px" : "";
     if (!isPlaying || isPlaybackError || !state.settings.vizEnabled) {
       vizWrap.classList.add("hidden");
       fakeVizInterval = null;
+      freezeHomeViz();
       return;
     }
-    if (state.settings.listViewEnabled) {
+    if (stageListHidden()) {
       vizWrap.classList.add("hidden");
       fakeVizInterval = null;
       return;
@@ -11268,13 +11891,27 @@ function startFakeVisualizer() {
   };
   fakeVizInterval = requestAnimationFrame(step);
 }
+// Режим домашнього екрану: коли нічого не грає, візуалізатор лишається на екрані застиглим.
+function freezeHomeViz() {
+  if (!homeLayoutOn() || !state.settings.vizEnabled || psVizOff() || stageListHidden()) return;
+  if (isPlaying && !isPlaybackError) return;
+  vizWrap.classList.remove("hidden");
+  bars.forEach((bar, i) => {
+    const x = (i + 0.5) / bars.length;
+    const v = Math.round(8 + 18 * Math.sin(Math.PI * x) + 5 * Math.sin(x * 21));
+    barCurrent[i] = v;
+    bar.style.transition = "clip-path 0.5s ease";
+    bar.style.clipPath = "inset(" + (52 - v) + "px 0 0 0 round 3px)";
+  });
+  caps.forEach(cap => { cap.style.opacity = "0"; });
+}
 function stopFakeVisualizer(keepVisible) {
   if (fakeVizInterval) { cancelAnimationFrame(fakeVizInterval); fakeVizInterval = null; }
   if (fakeVizHideTimeout) { clearTimeout(fakeVizHideTimeout); fakeVizHideTimeout = null; }
   // Плавно опускаємо стовпчики до нуля, і лише ПІСЛЯ завершення цієї анімації ховаємо блок —
   // якщо ховати одразу (display:none), перехід просто не встигає промалюватись, і візуалізатор
   // зникає різко, як стрибок, замість плавного спадання.
-    const stopRound = document.getElementById("app").classList.contains("neumorphic") ? " round 3px" : "";
+    const _appCl2 = document.getElementById("app").classList; const stopRound = (_appCl2.contains("neumorphic") || (_appCl2.contains("home-mode") && _appCl2.contains("landscape"))) ? " round 3px" : "";
     bars.forEach((bar, i) => {
     bar.style.transition = "clip-path 0.5s ease";
     bar.style.clipPath = "inset(48px 0 0 0" + stopRound + ")";
@@ -11294,6 +11931,7 @@ function stopFakeVisualizer(keepVisible) {
     caps.forEach(cap => { cap.style.transition = ""; });
     if (!keepVisible) vizWrap.classList.add("hidden");
     fakeVizHideTimeout = null;
+    freezeHomeViz();
   }, 750);
   return;
 }
@@ -12324,7 +12962,7 @@ document.addEventListener("visibilitychange", () => {
     bindMediaSessionActions(true);
     recoverOnWake("екран/вкладка активні");
     applyWakeLock();
-    if (state.settings.vizEnabled && isPlaying && !isPlaybackError && !state.settings.psNoViz) startFakeVisualizer();
+    if (state.settings.vizEnabled && isPlaying && !isPlaybackError && !psVizOff()) startFakeVisualizer();
   } else {
     // Прихована вкладка: зупиняємо цикл візуалізатора явно — хоч rAF і не викликається
     // сам, cancel звільняє зайві композитні шари й не дає браузеру "підвішувати" їх у фоні.
@@ -12736,7 +13374,7 @@ function openModal() {
     b.classList.toggle('active', b.dataset.view === view);
   });
   document.getElementById("altStyleContainer").style.display = state.settings.listViewEnabled ? 'none' : 'block';
-  document.getElementById("centerElementBlock").style.display = state.settings.listViewEnabled ? 'none' : '';
+  document.getElementById("centerElementBlock").style.display = stageListHidden() ? 'none' : '';
   document.getElementById("altStationStyleToggle").checked = state.settings.altStationStyle;
   document.getElementById("powerSaveToggle").checked = !!state.settings.powerSaveMode;
   { const ft = document.getElementById("foldersToggle"); if (ft) ft.checked = !!state.settings.foldersEnabled; updateFolderToolbar(); }
@@ -12825,6 +13463,7 @@ function openModal() {
     // Якщо увімкнено перемикання станцій свайпом — жест витягування панелі
     // вимкнено повністю, інакше свайп вправо на сцені конфліктував би з
     // перемиканням станцій.
+    if (homeLayoutOn() && state.settings.homeNoSwipe !== false) return; // режим домашнього екрану (працює в горизонтальному вигляді): бічний жест відкриття меню вимкнено — меню відкривається кнопкою (опція в «Ще»)
     if (state.settings.swipeEnabled && !e.target.closest("#headerBand")) return;
 
     // Ігноруємо інтерактивні елементи (поля вводу, селекти, посилання) та інші
@@ -13094,7 +13733,7 @@ const previewAudio = document.getElementById("previewAudio");
 // Зсув головного контенту при витягуванні панелі налаштувань: кожен з цих елементів
 // отримує transform: translateX(...), завдяки чому вся "сторінка" їде вправо, а панель
 // ніби виповзає з-під неї. Працює лише під час drawer-жесту на тач-пристроях.
-const DRAWER_SHIFT_IDS = ["headerBand", "trackInfo", "messageLine", "connStatus", "stageWrap", "stationsWrap", "volRow", "controls"];
+const DRAWER_SHIFT_IDS = ["headerBand", "trackInfo", "messageLine", "connStatus", "stageWrap", "stationsWrap", "volRow", "controls", "homeClock", "homeMenuBtn", "homeNightBtn"];
 let drawerShiftActive = false;
 let drawerNoFx = false, drawerNoFxTimer = 0;
 function setDrawerNoFx(on) {
@@ -13213,6 +13852,9 @@ function closeModalFn() {
 }
 document.getElementById("menuBtn").onclick = openModal;
 document.getElementById("modalCloseX").onclick = closeModalFn;
+document.getElementById("homeAddBtn").onclick = openAddStationFocus;
+document.getElementById("homeRestartBtn").innerHTML = document.querySelector("#reloadBtn svg").outerHTML;
+document.getElementById("homeRestartBtn").onclick = () => document.getElementById("reloadBtn").click();
 // Шар-«стрілка назад» у лівих кнопках шапки (оновити / меню): проявляється, коли відкривається панель.
 ["reloadBtn", "menuBtnTop"].forEach(id => {
   const b = document.getElementById(id);
@@ -13256,11 +13898,15 @@ document.getElementById("topbarLeft").addEventListener("click", (e) => {
     if (e.target.closest("#topbarLeft > button:first-child")) return;
     e.stopImmediatePropagation();
     e.preventDefault();
+    if (evName === "click" && homeLayoutOn()) closeModalFn();
   }, true);
 });
+let _bgDownTarget = null;
+modalBg.addEventListener("pointerdown", (e) => { _bgDownTarget = e.target; }, true);
 modalBg.addEventListener("click", (e) => {
   if (e.target !== modalBg) return;
-  if (isTouchDevice) {
+  if (homeLayoutOn() && _bgDownTarget !== modalBg) return; // виділення тексту, відпущене за вікном, не закриває
+  if (isTouchDevice || homeLayoutOn()) {
     closeModalFn();
   } else {
     showCloseHint(modalBg);
@@ -14563,7 +15209,7 @@ function setCenterMode(mode) {
   renderStations();
   try { fitStage(); } catch (e) {}
   if (mode === "viz") { try { applyRealVizToCurrentStream(); } catch (e) {} }
-  if (mode === "viz" && isPlaying && !isPlaybackError && !state.settings.psNoViz) {
+  if (mode === "viz" && isPlaying && !isPlaybackError && !psVizOff()) {
     startFakeVisualizer();
   } else {
     stopFakeVisualizer();
@@ -14595,7 +15241,7 @@ document.querySelectorAll("#viewToggle button").forEach(btn => {
     setTimeout(() => {
       state.settings.listViewEnabled = (view === 'list');
       document.getElementById("altStyleContainer").style.display = state.settings.listViewEnabled ? 'none' : 'block';
-  document.getElementById("centerElementBlock").style.display = state.settings.listViewEnabled ? 'none' : '';
+  document.getElementById("centerElementBlock").style.display = stageListHidden() ? 'none' : '';
       document.getElementById("altStationStyleToggle").checked = state.settings.altStationStyle;
       saveState();
       renderStations();
@@ -14795,7 +15441,7 @@ function applyRealVizToCurrentStream() {
   if (!realVizWanted()) return;
   if (!isPlaying || isPlaybackError) return;
   const currentUrl = isSearchPlayback ? searchPlaybackUrl : (activeIndex !== -1 ? state.stations[activeIndex].url : null);
-  if (currentUrl && corsAttemptState !== "cors") {
+  if (currentUrl && corsAttemptState !== "cors" && !corsBlocked[currentUrl]) {
     startPlaybackAttempt(currentUrl);
   } else if (audioCtx) {
     setupEqualizer();
@@ -15715,6 +16361,7 @@ function fillSettingsUI() {
   document.querySelectorAll("#centerModeToggle button").forEach(b => b.classList.toggle("active", b.dataset.mode === (state.settings.centerMode || "pulse")));
   document.getElementById("wakeLock").checked = state.settings.wakeLock;
   applyLandscape();
+  applyHomeMode();
   updateForceViewRows();
   document.getElementById("adaptiveThemeToggle").checked = !!state.settings.adaptiveTheme;
   updateAdaptiveNewBadge();
@@ -15762,7 +16409,7 @@ function fillSettingsUI() {
     b.classList.toggle('active', b.dataset.view === view);
   });
   document.getElementById("altStyleContainer").style.display = state.settings.listViewEnabled ? 'none' : 'block';
-  document.getElementById("centerElementBlock").style.display = state.settings.listViewEnabled ? 'none' : '';
+  document.getElementById("centerElementBlock").style.display = stageListHidden() ? 'none' : '';
   document.getElementById("swipeToggle").checked = state.settings.swipeEnabled;
   document.getElementById("prevNextToggle").checked = !!state.settings.showPrevNextButtons;
   document.getElementById("gridLongPressEditToggle").checked = !!state.settings.gridLongPressEdit;
@@ -17763,7 +18410,7 @@ if (myToken !== trackFetchToken || activeIndex !== requestedIndex) return;
     stationTitle.textContent = t("appName");
   }
   updateMediaSession(result, s.name, s.favicon);
-  if (state.settings.listViewEnabled && activeIndex !== -1) {
+  if (stageListHidden() && activeIndex !== -1) {
     const titleEl = document.getElementById("stationTitle");
     titleEl.textContent = result ? result : (s.fullName || s.name).toLowerCase();
     // marquee перерахує MutationObserver → updateStationTitleMarquee
@@ -18479,32 +19126,50 @@ function updateVisitorCountUI() {
 const SCALE_MIN = 50;
 const SCALE_MAX = 150;
 const SCALE_STEP = 5;
+const HOME_SCALE_MAX = 125; // у режимі домашнього екрану більше не вміщується (по висоті й ширині)
 
 function scaleKey() {
   const app = document.getElementById("app");
+  if (homeLayoutOn()) return "appScaleH"; // режим домашнього екрану має власний масштаб: 100% = вписано у вікно
   return (app && app.classList.contains("landscape")) ? "appScaleL" : "appScaleP";
 }
 function getAppScaleCur() {
   const st = state.settings, k = scaleKey();
   const v = st[k];
+  if (k === "appScaleH") return Number(v) || 100;
   return Number(v) || Number(st.appScale) || 100;
 }
 function applyAppScale(v) {
   const app = document.getElementById("app");
   if (!app) return;
-  const pct = Math.max(SCALE_MIN, Math.min(SCALE_MAX, Math.round((Number(v) || 100) / SCALE_STEP) * SCALE_STEP));
+  const maxPct = homeLayoutOn() ? HOME_SCALE_MAX : SCALE_MAX;
+  const pct = Math.max(SCALE_MIN, Math.min(maxPct, Math.round((Number(v) || 100) / SCALE_STEP) * SCALE_STEP));
   state.settings[scaleKey()] = pct;
   // Множимо конкретні розміри через CSS-змінну --app-scale. Значення 1 = 100%
   // (базовий вигляд, усі calc(...*1) = базові значення — layout не змінюється).
   app.style.setProperty("--app-scale", (pct / 100).toFixed(2));
+  try { updateHomeScale(); fitHomeExtras(); } catch (e) {}
+  const all = !!state.settings.scaleAll;
+  document.documentElement.classList.toggle("ui-scale-all", all);
+  document.documentElement.style.setProperty("--uiz", all ? (pct / 100).toFixed(2) : "1");
+  const allBox = document.getElementById("scaleAllToggle"); if (allBox) allBox.checked = all;
   const label = document.getElementById("scaleValue");
   if (label) label.textContent = pct + "%";
   const minusBtn = document.getElementById("scaleMinus");
   const plusBtn = document.getElementById("scalePlus");
   if (minusBtn) minusBtn.disabled = pct <= SCALE_MIN;
-  if (plusBtn) plusBtn.disabled = pct >= SCALE_MAX;
+  if (plusBtn) plusBtn.disabled = pct >= maxPct;
+  try {
+    if (homeLayoutOn()) {
+      const ps = pageSizeGrid();
+      if (ps !== _homePageSize) { _homePageSize = ps; lastRenderedStationsSignature = null; renderStations(); }
+      requestAnimationFrame(() => { try { fitStage(); fitHomeClockDate(); } catch (e) {} });
+    }
+  } catch (e) {}
 }
 
+document.getElementById("scaleAllToggle").onchange = (e) => { state.settings.scaleAll = e.target.checked; applyAppScale(getAppScaleCur()); saveState(); };
+window.addEventListener("resize", () => setTimeout(() => { try { fitHomeExtras(); } catch (e) {} }, 200));
 document.getElementById("scaleMinus").onclick = () => {
   applyAppScale(getAppScaleCur() - SCALE_STEP);
   saveState();
