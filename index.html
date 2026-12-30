@@ -2272,10 +2272,15 @@ html.lc .tabs button {
   #app.home-mode.landscape.ios-no-vol > #volRow { display: none !important; } /* опція «показувати слайдер гучності» */
   #app.home-mode.landscape.list-mode #stations.listStyle .stationBtn { min-height: calc(42px * var(--hs, 1)) !important; max-height: calc(42px * var(--hs, 1)) !important; }
   #app.home-mode.landscape #stationsDots .dot { scale: 1.7; } /* scale не змінює місце й відступи */
-  /* стрілки: центр на одній горизонталі з крапками */
-  #app.home-mode.landscape #stationsDots .stPageArrow { top: 50% !important; }
-  #app.home-mode.landscape.no-touch #stationsDots .stPageArrow { width: calc(34px * var(--hs, 1)) !important; height: calc(34px * var(--hs, 1)) !important; }
-  #app.home-mode.landscape.no-touch #stationsDots .stPageArrow svg { width: calc(28px * var(--hs, 1)) !important; height: calc(28px * var(--hs, 1)) !important; }
+  /* стрілки сторінок: невеликі овальні «squircle» (прямі боки, м’які кути) обабіч блоку станцій (розмір самого блоку не змінюється) */
+  #app.home-mode.landscape #stationsDots { position: static; }
+  #app.home-mode.landscape #stationsDots .stPageArrow { display: flex !important; top: calc(50% - 14px * var(--hs, 1)) !important; transform: translateY(-50%) !important; width: 28px !important; height: 44px !important; border-radius: 13px; background: rgba(255,255,255,0.14); opacity: 0.85; z-index: 4; }
+  #app.home-mode.landscape #stationsDots .stPageArrow:first-child { left: -29px !important; right: auto !important; }
+  #app.home-mode.landscape #stationsDots .stPageArrow:last-child { right: -29px !important; left: auto !important; }
+  #app.home-mode.landscape #stationsDots .stPageArrow::before { content: ""; position: absolute; inset: -12px -3px; } /* зона дотику більша за саму кнопку */
+  #app.home-mode.landscape #stationsDots .stPageArrow svg { width: 22px !important; height: 22px !important; }
+  #app.home-mode.landscape #stationsDots .stPageArrow:disabled, #app.home-mode.landscape #stationsDots .stPageArrow.disabled { opacity: 0.25; }
+  #app.home-mode.landscape.neumorphic #stationsDots .stPageArrow { background: var(--neuBg); box-shadow: 3px 3px 7px var(--neuDark), -3px -3px 7px var(--neuLight); }
   /* v3.74 */
   #homeAddBtn, #homeRestartBtn { display: none; }
   #app.home-mode.landscape #homeAddBtn, #app.home-mode.landscape #homeRestartBtn { display: flex; }
@@ -2288,8 +2293,16 @@ html.lc .tabs button {
   /* трохи нижче, щоб гірлянда вміщалась під шапкою (top, а не translate: translate використовує зсув бічної панелі) */
   #app.home-mode.landscape > #stationsWrap, #app.home-mode.landscape > #volRow { position: relative; top: calc(10px * var(--hs, 1)); }
   /* сторінки сітки: блок однакового розміру на кожній, кнопки знизу; 1.5px по краях обрізаємо, щоб не визирала сусідня сторінка */
-  #app.home-mode.landscape #stations:not(.listStyle) { align-items: stretch !important; clip-path: inset(0 1.5px); }
+  #app.home-mode.landscape #stations:not(.listStyle) { align-items: stretch !important; clip-path: inset(0 1.5px round 18px); }
+  #app.home-mode.landscape #stationsDots .stPageArrow { transition: translate 0.35s ease-out, opacity 0.2s; }
+  #app.home-mode.landscape #stationsDots .stPageArrow.pulled { transition: opacity 0.2s; } /* поки палець тягне — без запізнення */
+  /* під час гортання краї плавно згасають, а не обрізаються рівною лінією */
+  #app.home-mode.landscape #stations.paging:not(.listStyle) { -webkit-mask-image: linear-gradient(to right, transparent 0, #000 var(--fade, 0px), #000 calc(100% - var(--fade, 0px)), transparent 100%); mask-image: linear-gradient(to right, transparent 0, #000 var(--fade, 0px), #000 calc(100% - var(--fade, 0px)), transparent 100%); }
   #app.home-mode.landscape #stations:not(.listStyle) .stationsPage { align-content: end !important; }
+  /* висота блоку станцій і місце під крапки сталі, навіть коли рядів мало, тож гучність не «підстрибує» */
+  #app.home-mode.landscape:not(.list-mode) #stations:not(.listStyle) { min-height: calc(var(--pageH, 0px) + 6px * var(--hs, 1)); }
+  #app.home-mode.landscape:not(.list-mode) #stations:not(.listStyle) .stationsPage:first-child { align-self: flex-end; } /* перша сторінка: блок за кількістю рядів, притиснутий донизу */
+  #app.home-mode.landscape:not(.list-mode) #stationsDots.hidden { display: flex !important; visibility: hidden; }
   /* світіння під кнопками: на всіх темах центральне, як на світлих */
   /* #controls розтягнутий на всю колонку й не повинен перехоплювати натискання на «Меню» і «Ніч» */
   #app.home-mode.landscape > #controls { pointer-events: none; }
@@ -2742,7 +2755,7 @@ html.lc .tabs button {
 
           <a class="ghostBtn" id="contactLink" href="mailto:tsuand@gmail.com" style="display:flex; align-items:center; justify-content:center; gap:8px; margin-top:14px;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg><span data-i18n="contactLabel">Контакт з розробником</span></a>
           <!-- УВАГА: версія вказується у ДВОХ місцях — тут і в const APP_VERSION (JS). Міняти обидва. -->
-          <div class="hint" id="versionLine" style="margin-top:12px;">Версія 3.65</div>
+          <div class="hint" id="versionLine" style="margin-top:12px;">Версія 3.66</div>
           <div class="authorLine">ATsuAnd © 2026</div>
         </div>
 
@@ -3756,7 +3769,7 @@ const DEFAULT_CONTACT_EMAIL = "tsuand@gmail.com";
 // Сторінка, що відкривається кліком на підпис автора; можна замінити тегом <author_site> у Google-файлі.
 const DEFAULT_AUTHOR_SITE = "https://github.com/MojeRadio/MojeRadio.github.io";
 // УВАГА: версія вказується у ДВОХ місцях — тут і в тексті «Версія …» (#versionLine) у HTML. Міняти обидва.
-const APP_VERSION = "3.65";
+const APP_VERSION = "3.66";
 // Проксі для тексту/JSON (синк списку станцій, опитування назви треку тощо).
 // Твій воркер — завжди перший (швидший і стабільніший за публічні), решта — резервні.
 const DEFAULT_WORKER_BASE = "https://mojeradio-proxy.tsuand.workers.dev";
@@ -6532,6 +6545,8 @@ function fitHomeExtras() {
   const rows = homeRowCount();
   const h = Math.floor((app.clientHeight / hs - 246 - (app.classList.contains("ios-no-vol") ? 0 : 24 / hs + 6) - (rows - 1) * 8) / rows);
   app.style.setProperty("--stH", (Math.max(38, Math.min(56, h)) * hs).toFixed(1) + "px");
+  const stPx = parseFloat(app.style.getPropertyValue("--stH")) || 56 * hs;
+  app.style.setProperty("--pageH", (rows * stPx + (rows - 1) * 8 * hs + 20 * hs).toFixed(1) + "px");
   const ps = pageSizeGrid();
   if (ps !== _homePageSize) { _homePageSize = ps; lastRenderedStationsSignature = null; renderStations(); }
 }
@@ -6561,6 +6576,43 @@ function updateGridScrollLimit() {
   updateStagePulseOffset();
 }
 
+// М’які краї сітки: ширина згасання прямо залежить від того, наскільки сітка відійшла від сторінки (без таймерів).
+document.addEventListener("scroll", (e) => {
+  const el = e.target;
+  if (!el || el.id !== "stations" || el.classList.contains("listStyle")) return;
+  const pages = el.querySelectorAll(".stationsPage");
+  let d = Infinity;
+  pages.forEach(p => { d = Math.min(d, Math.abs(el.scrollLeft - (p.offsetLeft - pages[0].offsetLeft))); });
+  const fade = d > 2 && d < Infinity ? Math.min(44, (d - 2) * 0.8) : 0;
+  el.style.setProperty("--fade", fade.toFixed(1) + "px");
+  el.classList.toggle("paging", fade > 0);
+}, true);
+// Еластичне розтягування (Android): браузер не повідомляє його величину, тому стрілку з боку розтягування
+// відсуваємо за рухом пальця. Остання сторінка + тяга вліво → блок росте вліво; перша + вправо → вправо.
+let pullStart = null;
+document.addEventListener("touchstart", (e) => {
+  const el = e.target.closest && e.target.closest("#stations");
+  pullStart = (el && homeLayoutOn() && !el.classList.contains("listStyle") && e.touches.length === 1)
+    ? { el, x: e.touches[0].clientX, left: el.scrollLeft } : null;
+}, { passive: true });
+document.addEventListener("touchmove", (e) => {
+  if (!pullStart) return;
+  const { el, x, left } = pullStart;
+  const dx = e.touches[0].clientX - x, max = el.scrollWidth - el.clientWidth;
+  if (max <= 0) return;
+  const overLast = -dx - (max - left), overFirst = dx - left;   // скільки палець пройшов уже за край
+  const shift = (d) => 14 * (1 - Math.exp(-Math.max(0, d) / 110));
+  const arrows = document.querySelectorAll("#stationsDots .stPageArrow");
+  if (arrows.length < 2) return;
+  [[arrows[0], -shift(overLast)], [arrows[arrows.length - 1], shift(overFirst)]].forEach(([a, px]) => {
+    a.classList.toggle("pulled", px !== 0);
+    a.style.translate = px ? px.toFixed(1) + "px 0" : "";
+  });
+}, { passive: true });
+["touchend", "touchcancel"].forEach(ev => document.addEventListener(ev, () => {
+  pullStart = null;
+  document.querySelectorAll("#stationsDots .stPageArrow").forEach(a => { a.classList.remove("pulled"); a.style.translate = ""; });
+}, { passive: true }));
 function renderStationsDots(totalPages) {
   const dotsWrap = document.getElementById("stationsDots");
   const dotsInner = document.getElementById("stationsDotsInner");
